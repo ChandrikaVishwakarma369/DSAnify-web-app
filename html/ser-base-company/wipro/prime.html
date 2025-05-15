@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prime Number Checker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1e293b;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+    h1 {
+      color: cyan;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      width: 100px;
+    }
+    button {
+      background-color: cyan;
+      color: #1e293b;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .output, .steps, .pseudocode, .result-box {
+      margin-top: 20px;
+      background-color: #334155;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #0ff2;
+    }
+    .highlight {
+      color: red;
+      font-weight: bold;
+    }
+    .true {
+      color: lightgreen;
+    }
+    .false {
+      color: red;
+    }
+    .word {
+      display: inline-block;
+      margin-right: 5px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Check Prime Number</h1>
+  <div>
+    <label>Enter Number: </label>
+    <input type="number" id="numInput" />
+    <button onclick="checkPrime()">Check</button>
+  </div>
+
+  <div class="result-box" id="result"></div>
+  <div class="steps" id="steps"></div>
+
+  <div class="pseudocode">
+    <h3>📜 Pseudocode</h3>
+    <pre>
+function isPrime(n):
+    if n ≤ 1:
+        return false
+    for i from 2 to √n:
+        if n % i == 0:
+            return false
+    return true
+    </pre>
+    <p><strong>Time Complexity:</strong> O(√n)</p>
+  </div>
+  <a href="https://www.geeksforgeeks.org/check-for-prime-number/" style="color: white;">Go to Practice</a>
+  <script>
+    function checkPrime() {
+      const num = parseInt(document.getElementById("numInput").value);
+      const resultDiv = document.getElementById("result");
+      const stepsDiv = document.getElementById("steps");
+      stepsDiv.innerHTML = "";
+      resultDiv.innerHTML = "";
+
+      const steps = [];
+
+      if (num <= 1) {
+        steps.push(`${num} is not a prime number because it's less than or equal to 1.`);
+        steps.push("By definition, primes are numbers greater than 1 with exactly two divisors.");
+        showSteps(steps, false);
+        return;
+      }
+
+      let isPrime = true;
+      for (let i = 2; i <= Math.floor(Math.sqrt(num)); i++) {
+        if (num % i === 0) {
+          isPrime = false;
+          steps.push(`${num} is divisible by ${i}`);
+          break;
+        } else {
+          steps.push(`${num} is not divisible by ${i}.`);
+        }
+      }
+
+      if (isPrime) {
+        steps.push(`${num} has no divisors other than 1 and itself.`);
+        steps.push(`${num} is a prime number ✅`);
+      } else {
+        steps.push(`${num} is not a prime number ❌`);
+      }
+
+      showSteps(steps, isPrime);
+    }
+
+    function showSteps(stepArray, isPrime) {
+      const resultDiv = document.getElementById("result");
+      const stepsDiv = document.getElementById("steps");
+      let index = 0;
+      stepsDiv.innerHTML = "";
+
+      function showNext() {
+        if (index < stepArray.length) {
+          const para = document.createElement("p");
+          const words = stepArray[index].split(" ");
+          words.forEach((word, i) => {
+            const span = document.createElement("span");
+            span.textContent = word + " ";
+            span.classList.add("word");
+            para.appendChild(span);
+            setTimeout(() => {
+              span.classList.add("visible");
+            }, i * 50);
+          });
+          stepsDiv.appendChild(para);
+          index++;
+          setTimeout(showNext, 500 + words.length * 50);
+        } else {
+          resultDiv.innerHTML = `<strong>✅ Final Verdict:</strong> <span class="${isPrime ? 'true' : 'false'}">${isPrime ? 'Prime Number' : 'Not a Prime Number'}</span>`;
+        }
+      }
+
+      showNext();
+    }
+  </script>
+</body>
+</html>

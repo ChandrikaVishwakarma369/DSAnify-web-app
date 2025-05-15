@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armstrong Number Check</title>
+    <link rel="icon" href="../../../11zon_cropped.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1E293B;
+            color: cyan;
+            padding: 20px;
+            overscroll-behavior: none; /* Disable overscroll behavior */
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #334155;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        input {
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        p {
+            font-size: 18px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .explanation {
+            font-size: 14px;
+            color: #e0e0e0;
+            margin-top: 20px;
+        }
+        .explanation pre {
+            white-space: pre-wrap; /* Ensure the pseudocode wraps within the box */
+            word-wrap: break-word;
+            margin: 10px 0;
+        }
+        .explanation h3 {
+            margin-top: 10px;
+            font-size: 16px;
+            color: cyan;
+        }
+        .explanation h4 {
+            margin-top: 15px;
+            font-size: 14px;
+            color: cyan;
+        }
+        .explanation p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Check Armstrong Number</h2>
+        <input type="number" id="numberInput" placeholder="Enter a number">
+        <button onclick="checkArmstrong()">Check</button>
+        <p id="result"></p>
+
+        <!-- Explanation Section -->
+        <div class="explanation">
+            <h3>Pseudocode & Explanation:</h3>
+            <pre>
+1. Get the input number from the user.
+2. Convert the number to a string to get each digit.
+3. Determine the number of digits (order).
+4. Initialize a variable to sum the powers of digits.
+5. Loop through each digit:
+   a. Convert the digit to a number.
+   b. Raise the digit to the power of the order.
+   c. Add the result to the sum.
+6. If the sum equals the original number, it's an Armstrong number.
+7. Display the result as "Yes" or "No".
+            </pre>
+
+            <h4>Time Complexity:</h4>
+            <p>
+                The time complexity is O(d), where "d" is the number of digits in the input number. This is because we are iterating through each digit to compute the sum of powers.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkArmstrong() {
+            // Step 1: Get the number input
+            let number = document.getElementById("numberInput").value;
+
+            // Step 2: Convert the number to a string to easily access digits
+            let numStr = number.toString();
+            
+            // Step 3: Find the number of digits (order)
+            let order = numStr.length;
+
+            // Step 4: Initialize a variable to hold the sum of powers of digits
+            let sum = 0;
+
+            // Step 5: Loop through each digit and add its power to the sum
+            for (let i = 0; i < order; i++) {
+                let digit = parseInt(numStr[i]);
+                sum += Math.pow(digit, order);
+            }
+
+            // Step 6: Compare the sum with the original number
+            let result = (sum === parseInt(number)) ? "Yes" : "No";
+
+            // Step 7: Display the result
+            document.getElementById("result").innerText = result;
+        }
+    </script>
+
+</body>
+</html>

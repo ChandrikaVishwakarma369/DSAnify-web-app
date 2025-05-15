@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Majority Element</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #ff6f00;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #ff6f00;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff8f00;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    pre {
+      background-color: #3c3c3c;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    a {
+      color: #ff6f00;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍽️ Swiggy - Majority Element</h2>
+    <div class="desc">
+      <strong>Find the Majority Element:</strong><br>
+      Identify the element that appears more than n/2 times.<br>
+      <a href="https://leetcode.com/problems/majority-element/" target="_blank">Problem Link</a>
+    </div>
+
+    <input type="text" id="inputArray" placeholder="Enter array like: [3, 2, 3]" />
+    <button onclick="findMajority()">🔍 Find Majority Element</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>O(n) - Linear pass using Boyer-Moore Voting Algorithm</p>
+
+      <strong>Pseudocode:</strong>
+      <pre>
+function findMajorityElement(arr):
+    count = 0
+    candidate = None
+
+    for num in arr:
+        if count == 0:
+            candidate = num
+        count += (1 if num == candidate else -1)
+
+    if arr.count(candidate) > len(arr) // 2:
+        return candidate
+    return "No Majority Element"
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findMajority() {
+      const input = document.getElementById('inputArray').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let arr;
+      try {
+        arr = JSON.parse(input);
+        if (!Array.isArray(arr)) throw new Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid array like [3, 2, 3]</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Boyer-Moore Voting Algorithm
+      let count = 0;
+      let candidate = null;
+
+      for (let num of arr) {
+        if (count === 0) {
+          candidate = num;
+        }
+        count += (num === candidate) ? 1 : -1;
+      }
+
+      const actualCount = arr.filter(x => x === candidate).length;
+      const majority = actualCount > Math.floor(arr.length / 2) ? candidate : 'No Majority Element';
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Majority Element: ${majority}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

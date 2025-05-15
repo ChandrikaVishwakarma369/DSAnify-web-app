@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>0/1 Knapsack Problem</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    table {
+      margin: auto;
+      border-collapse: collapse;
+    }
+    td {
+      width: 30px;
+      height: 30px;
+      text-align: center;
+      border: 1px solid #555;
+      font-size: 14px;
+      padding: 4px;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎒 0/1 Knapsack Problem</h2>
+    <div class="desc">
+      Given weights and values of n items, put these items in a knapsack of capacity W to get the maximum total value.<br>
+      Input weights and values as comma-separated lists.
+    </div>
+
+    <input type="text" id="weights" placeholder="Enter weights (e.g., 2,3,4,5)" />
+    <input type="text" id="values" placeholder="Enter values (e.g., 3,4,5,6)" />
+    <input type="number" id="capacity" placeholder="Enter knapsack capacity" />
+    <button onclick="solveKnapsack()">📦 Solve Knapsack</button>
+
+    <div id="result" class="output"></div>
+    <div id="tableContainer" style="overflow-x:auto; margin-top:20px;"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> O(n * W), where n = number of items, W = capacity<br/>
+      <strong>Space Complexity:</strong> O(n * W)<br/>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function knapsack(weights, values, capacity):
+    n = length(weights)
+    dp = 2D array of size (n+1) x (capacity+1)
+
+    for i in 0 to n:
+        for w in 0 to capacity:
+            if i == 0 or w == 0:
+                dp[i][w] = 0
+            else if weights[i-1] <= w:
+                dp[i][w] = max(values[i-1] + dp[i-1][w - weights[i-1]], dp[i-1][w])
+            else:
+                dp[i][w] = dp[i-1][w]
+
+    return dp[n][capacity]
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function solveKnapsack() {
+      const wInput = document.getElementById("weights").value.trim();
+      const vInput = document.getElementById("values").value.trim();
+      const cap = parseInt(document.getElementById("capacity").value);
+      const resultDiv = document.getElementById("result");
+      const tableDiv = document.getElementById("tableContainer");
+
+      if (!wInput || !vInput || isNaN(cap)) {
+        resultDiv.className = "output invalid";
+        resultDiv.innerHTML = "❌ Please provide valid weights, values, and capacity.";
+        resultDiv.style.animation = "fadeIn 1s forwards";
+        return;
+      }
+
+      const weights = wInput.split(",").map(Number);
+      const values = vInput.split(",").map(Number);
+      const n = weights.length;
+
+      if (n !== values.length) {
+        resultDiv.className = "output invalid";
+        resultDiv.innerHTML = "❌ Weights and values must have same length.";
+        resultDiv.style.animation = "fadeIn 1s forwards";
+        return;
+      }
+
+      const dp = Array(n + 1).fill(0).map(() => Array(cap + 1).fill(0));
+
+      for (let i = 1; i <= n; i++) {
+        for (let w = 0; w <= cap; w++) {
+          if (weights[i - 1] <= w) {
+            dp[i][w] = Math.max(values[i - 1] + dp[i - 1][w - weights[i - 1]], dp[i - 1][w]);
+          } else {
+            dp[i][w] = dp[i - 1][w];
+          }
+        }
+      }
+
+      // Show result
+      resultDiv.className = "output valid";
+      resultDiv.innerHTML = `✅ Maximum value in knapsack: <strong>${dp[n][cap]}</strong>`;
+      resultDiv.style.animation = "fadeIn 1s forwards";
+
+      // Render DP table
+      const table = document.createElement("table");
+      for (let i = 0; i <= n; i++) {
+        const row = document.createElement("tr");
+        for (let w = 0; w <= cap; w++) {
+          const cell = document.createElement("td");
+          cell.textContent = dp[i][w];
+          row.appendChild(cell);
+        }
+        table.appendChild(row);
+      }
+
+      tableDiv.innerHTML = "";
+      tableDiv.appendChild(table);
+    }
+  </script>
+</body>
+</html>

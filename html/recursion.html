@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Recursion Problems Animation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #1E293B; 
+            color: white;
+        }
+        .tree-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        .node {
+            display: inline-block;
+            padding: 10px;
+            margin: 5px;
+            background-color: cyan;
+            color: black;
+            border-radius: 50%;
+            border: 2px solid white;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.5s ease-in-out;
+        }
+        .log {
+            margin-top: 20px;
+            padding: 10px;
+            text-align: center;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+           
+            font-size: 18px;
+            font-weight: bold;
+            color: lightgray;
+        }
+    </style>
+</head>
+<body>
+    <h1>Recursion Problems Animation</h1>
+    <button onclick="startTraversal('preorder')">Preorder</button>
+    <button onclick="startTraversal('inorder')">Inorder</button>
+    <button onclick="startTraversal('postorder')">Postorder</button>
+    <div class="tree-container" id="treeContainer"></div>
+    <div class="log" id="logContainer">Traversal Steps: </div>
+    <div class="log" id="timeComplexity">Time Complexity: O(n)</div>
+
+    <script>
+        class TreeNode {
+            constructor(value) {
+                this.value = value;
+                this.left = null;
+                this.right = null;
+            }
+        }
+
+        function createSampleTree() {
+            let root = new TreeNode(1);
+            root.left = new TreeNode(2);
+            root.right = new TreeNode(3);
+            root.left.left = new TreeNode(4);
+            root.left.right = new TreeNode(5);
+            root.right.left = new TreeNode(6);
+            root.right.right = new TreeNode(7);
+            return root;
+        }
+
+        function startTraversal(type) {
+            const treeContainer = document.getElementById("treeContainer");
+            const logContainer = document.getElementById("logContainer");
+            const timeComplexity = document.getElementById("timeComplexity");
+            treeContainer.innerHTML = "";
+            logContainer.textContent = "Traversal Steps: ";
+            timeComplexity.textContent = "Time Complexity: O(n)";
+            let root = createSampleTree();
+            visualizeTree(root, treeContainer, () => {
+                let nodes = [];
+                if (type === 'preorder') preorder(root, nodes);
+                else if (type === 'inorder') inorder(root, nodes);
+                else if (type === 'postorder') postorder(root, nodes);
+                animateTraversal(nodes);
+            });
+        }
+
+        function logStep(step) {
+            const logContainer = document.getElementById("logContainer");
+            logContainer.textContent = `Traversal Steps: ${step}`;
+        }
+
+        function preorder(node, nodes) {
+            if (!node) return;
+            nodes.push(node.value);
+            setTimeout(() => `logStep(Preorder visiting: ${node.value}), 500 * nodes.length`);
+            preorder(node.left, nodes);
+            preorder(node.right, nodes);
+        }
+
+        function inorder(node, nodes) {
+            if (!node) return;
+            inorder(node.left, nodes);
+            nodes.push(node.value);
+            setTimeout(() => `logStep(Inorder visiting: ${node.value}), 500 * nodes.length`);
+            inorder(node.right, nodes);
+        }
+
+        function postorder(node, nodes) {
+            if (!node) return;
+            postorder(node.left, nodes);
+            postorder(node.right, nodes);
+            nodes.push(node.value);
+            setTimeout(() =>` logStep(Postorder visiting:  ${node.value}), 500 * nodes.length`);
+        }
+
+        function visualizeTree(root, container, callback) {
+            if (!root) return;
+            setTimeout(() => {
+                buildTreeStructure(root, container);
+                setTimeout(callback, 1000);
+            }, 500);
+        }
+
+        function buildTreeStructure(root, container) {
+            if (!root) return;
+            const nodeElement = document.createElement("div");
+            nodeElement.className = "node";
+            nodeElement.textContent = root.value;
+            container.appendChild(nodeElement);
+            
+            const childrenContainer = document.createElement("div");
+            childrenContainer.style.display = "flex";
+            childrenContainer.style.justifyContent = "center";
+            container.appendChild(childrenContainer);
+            
+            if (root.left) buildTreeStructure(root.left, childrenContainer);
+            if (root.right) buildTreeStructure(root.right, childrenContainer);
+        }
+
+        function animateTraversal(nodes) {
+            nodes.forEach((value, index) => {
+                setTimeout(() => {
+                    const nodeElements = document.getElementsByClassName("node");
+                    for (let el of nodeElements) {
+                        if (el.textContent == value) {
+                            el.style.backgroundColor = "#1E293B";
+                            setTimeout(() => el.style.backgroundColor = "cyan", 500);
+                        }
+                    }
+                }, 500 * index);
+            });
+        }
+    </script>
+</body>
+</html>

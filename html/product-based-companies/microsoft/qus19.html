@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microsoft DSA - Detect Cycle in Directed Graph</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌐 Microsoft Interview Question</h2>
+    <div class="desc">
+      <strong>Detect Cycle in Directed Graph</strong><br />
+      Given a directed graph, determine if the graph contains a cycle. A directed graph has a cycle if there exists a path from some node back to itself.<br />
+      <a href="https://leetcode.com/problems/course-schedule-ii/" style="color: #e8eaed;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="graphInput" placeholder="Enter directed graph as adjacency list (e.g. [[1,2], [2,3], [3,1]])" />
+    <button onclick="detectCycle()">🔍 Detect Cycle</button>
+
+    <div id="result" class="output"></div>
+
+    <!-- Time Complexity and Pseudo Code Explanation -->
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>The time complexity is <strong>O(V + E)</strong>, where `V` is the number of vertices and `E` is the number of edges in the graph. We perform a Depth-First Search (DFS) over all vertices and edges.</p>
+
+      <strong>Pseudo Code:</strong><br />
+      <pre>
+function detectCycle(graph):
+    visited = set()
+    onStack = set()  # To track recursion stack
+
+    for node in graph:
+        if node is not in visited:
+            if dfs(graph, node, visited, onStack):
+                return true
+
+    return false
+
+function dfs(graph, node, visited, onStack):
+    visited.add(node)
+    onStack.add(node)
+
+    for neighbor in graph[node]:
+        if neighbor in onStack:
+            return true
+        if neighbor not in visited and dfs(graph, neighbor, visited, onStack):
+            return true
+
+    onStack.remove(node)
+    return false
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function detectCycle() {
+      const graphInput = document.getElementById('graphInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let graph;
+      try {
+        graph = JSON.parse(graphInput);
+        if (!Array.isArray(graph)) throw Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid adjacency list for the graph.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Initialize visited set and recursion stack
+      let visited = new Set();
+      let onStack = new Set();
+
+      for (let node = 0; node < graph.length; node++) {
+        if (!visited.has(node)) {
+          if (dfs(graph, node, visited, onStack)) {
+            result.className = 'output valid';
+            result.innerHTML = '✅ <span class="valid">The graph contains a cycle.</span>';
+            result.style.animation = 'fadeIn 1s forwards';
+            return;
+          }
+        }
+      }
+
+      result.className = 'output invalid';
+      result.innerHTML = '❌ <span class="invalid">The graph does not contain any cycles.</span>';
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+
+    function dfs(graph, node, visited, onStack) {
+      visited.add(node);
+      onStack.add(node);
+
+      for (let neighbor of graph[node]) {
+        if (onStack.has(neighbor)) {
+          return true; // Found a cycle
+        }
+        if (!visited.has(neighbor) && dfs(graph, neighbor, visited, onStack)) {
+          return true; // Found a cycle in recursion
+        }
+      }
+
+      onStack.delete(node); // Remove from recursion stack
+      return false;
+    }
+  </script>
+</body>
+</html>

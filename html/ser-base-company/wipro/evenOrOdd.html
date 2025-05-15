@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Even or Odd Checker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overscroll-behavior: none;
+      padding: 2rem;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #00bcd4;
+      color: #fff;
+      cursor: pointer;
+    }
+    .step-card {
+      background-color: #334155;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+      width: 300px;
+      text-align: center;
+      transition: 0.3s ease-in-out;
+    }
+    .highlight {
+      background-color: #0ea5e9;
+      color: black;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+    }
+    pre {
+      text-align: left;
+      background-color: #0f172a;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      width: 300px;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔢 Even or Odd Checker</h1>
+  <input type="number" id="numInput" placeholder="Enter a number" />
+  <button onclick="checkEven()">Check</button>
+
+  <div class="step-card" id="step1"></div>
+  <div class="step-card" id="step2"></div>
+  <div class="step-card" id="result"></div>
+
+  <!-- ✅ Pseudocode Section -->
+  <pre><b>Pseudocode:</b>
+function isEven(n):
+    if n % 2 == 0:
+        return true
+    else:
+        return false
+  </pre>
+
+  <!-- ⏱️ Time & Space Complexity -->
+  <pre><b>Time Complexity:</b> O(1)
+<b>Space Complexity:</b> O(1)</pre>
+<a href="https://www.geeksforgeeks.org/check-whether-given-number-even-odd/" style="color: white;">Go to Practice</a>
+  <script>
+    function checkEven() {
+      const num = parseInt(document.getElementById("numInput").value);
+      const step1 = document.getElementById("step1");
+      const step2 = document.getElementById("step2");
+      const result = document.getElementById("result");
+
+      if (isNaN(num)) {
+        result.innerHTML = "❗ Please enter a valid number.";
+        step1.innerHTML = "";
+        step2.innerHTML = "";
+        return;
+      }
+
+      // Step-by-step explanation
+      step1.innerHTML = `➡ Step 1: Calculating <span class="highlight">${num} % 2</span> = ${num % 2}`;
+      
+      if (num % 2 === 0) {
+        step2.innerHTML = `✅ Step 2: Remainder is 0, so number is <span class="highlight">Even</span>`;
+        result.innerHTML = `✔️ Output: <span class="highlight">true</span>`;
+      } else {
+        step2.innerHTML = `⚠️ Step 2: Remainder is not 0, so number is <span class="highlight">Odd</span>`;
+        result.innerHTML = `❌ Output: <span class="highlight">false</span>`;
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Middle Node in Linked List</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .list-vis {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .node {
+      background: #61a4ff;
+      color: #000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      position: relative;
+      font-weight: bold;
+    }
+    .node::after {
+      content: '→';
+      margin-left: 10px;
+      color: #e8eaed;
+    }
+    .node:last-child::after {
+      content: '';
+    }
+    .highlight {
+      background: #fbbc05 !important;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔗 Middle Node of Linked List</h2>
+    <div class="desc">
+      Given a singly linked list, find and return the middle node.<br>
+      If even number of nodes, return the second middle node.
+    </div>
+
+    <input type="text" id="linkedList" placeholder="Enter linked list values (e.g., 1 2 3 4 5)" />
+    <button onclick="findMiddleNode()">🔍 Find Middle Node</button>
+
+    <div id="result" class="output"></div>
+    <div id="visual" class="list-vis"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong>
+      <p>O(N), where N is the number of nodes in the linked list.</p>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function findMiddle(head):
+    if head is null:
+        return null
+
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    return slow
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findMiddleNode() {
+      const input = document.getElementById('linkedList').value.trim();
+      const resultDiv = document.getElementById('result');
+      const visualDiv = document.getElementById('visual');
+
+      if (!input) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ <span>Please enter the linked list values.</span>';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        visualDiv.innerHTML = '';
+        return;
+      }
+
+      const values = input.split(/\s+/).map(Number);
+      const nodes = values.map((val, i) => {
+        const node = document.createElement('div');
+        node.className = 'node';
+        node.textContent = val;
+        return node;
+      });
+
+      visualDiv.innerHTML = '';
+      nodes.forEach(n => visualDiv.appendChild(n));
+
+      let slow = 0, fast = 0;
+      while (fast < values.length && fast + 1 < values.length) {
+        slow++;
+        fast += 2;
+      }
+
+      nodes[slow].classList.add('highlight');
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = `✅ <span>Middle node value: ${values[slow]}</span>`;
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

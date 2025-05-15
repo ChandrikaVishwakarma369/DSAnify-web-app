@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Selection Sort Visualizer</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+    h1 {
+      color: #00bcd4;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    input {
+      width: 300px;
+    }
+    button {
+      background-color: #00bcd4;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #007b7f;
+    }
+    .bar-container {
+      margin: 30px auto;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bar {
+      width: 40px;
+      background-color: #334155;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .highlight {
+      background-color: #ff6347 !important;
+    }
+    .selected {
+      background-color: #00bcd4 !important;
+    }
+    .step {
+      margin-top: 10px;
+      background-color: #334155;
+      padding: 10px;
+      border-radius: 5px;
+      animation: fadeIn 0.5s ease-in;
+    }
+    .final-output {
+      font-size: 1.2em;
+      margin-top: 20px;
+      color: #00ffcc;
+    }
+    pre {
+      background-color: #0f172a;
+      padding: 15px;
+      max-width: 700px;
+      margin: 30px auto;
+      border-left: 5px solid #00bcd4;
+      border-radius: 5px;
+      text-align: left;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Selection Sort Visualizer</h1>
+  
+  <label for="array-input">Enter numbers (comma separated):</label><br>
+  <input type="text" id="array-input" value="64, 25, 12, 22, 11" />
+  <br><br>
+  <button onclick="startSelectionSort()">🔁 Start Sorting</button>
+
+  <div class="bar-container" id="bars"></div>
+  <div id="steps"></div>
+  <div class="final-output" id="final"></div>
+
+  <h2 style="color:#00bcd4;">🌍 Real-world Example</h2>
+  <p>Imagine selecting the shortest student from a line and moving them to the front, then repeating the process for the rest. This is how selection sort works.</p>
+
+  <h2 style="color:#00bcd4;">🧠 Pseudocode</h2>
+  <pre><code>
+for i from 0 to n-1:
+    min_index = i
+    for j from i+1 to n:
+        if arr[j] < arr[min_index]:
+            min_index = j
+    swap arr[i] and arr[min_index]
+  </code></pre>
+
+  <h2 style="color:#00bcd4;">⏱️ Time Complexity</h2>
+  <pre><code>
+Best Case:    O(n²)
+Average Case: O(n²)
+Worst Case:   O(n²)
+
+🔁 Always does n(n-1)/2 comparisons regardless of order.
+  </code></pre>
+  <a href="https://www.geeksforgeeks.org/selection-sort-algorithm-2/" style="color: white;">Go to Practice</a>
+  <script>
+    async function startSelectionSort() {
+      const input = document.getElementById("array-input").value.trim();
+      const arr = input.split(",").map(Number);
+      const barsContainer = document.getElementById("bars");
+      const stepsContainer = document.getElementById("steps");
+      const final = document.getElementById("final");
+
+      barsContainer.innerHTML = '';
+      stepsContainer.innerHTML = '';
+      final.innerHTML = '';
+
+      if (arr.some(isNaN)) {
+        final.innerHTML = "❌ Please enter a valid numeric array.";
+        return;
+      }
+
+      const bars = [];
+
+      // Create bars
+      for (let i = 0; i < arr.length; i++) {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.innerText = arr[i];
+        barsContainer.appendChild(bar);
+        bars.push(bar);
+      }
+
+      // Selection sort with step-by-step highlighting
+      for (let i = 0; i < arr.length - 1; i++) {
+        let minIdx = i;
+        bars[minIdx].classList.add("selected");
+
+        for (let j = i + 1; j < arr.length; j++) {
+          bars[j].classList.add("highlight");
+          await sleep(500);
+
+          if (arr[j] < arr[minIdx]) {
+            bars[minIdx].classList.remove("selected");
+            minIdx = j;
+            bars[minIdx].classList.add("selected");
+          }
+
+          bars[j].classList.remove("highlight");
+        }
+
+        if (minIdx !== i) {
+          [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+          [bars[i].innerText, bars[minIdx].innerText] = [bars[minIdx].innerText, bars[i].innerText];
+        }
+
+        bars[i].classList.remove("selected");
+        bars[minIdx].classList.remove("selected");
+
+        logStep(`Step ${i + 1}: Swap index ${i} and ${minIdx}`, [...arr]);
+        await sleep(600);
+      }
+
+      final.innerHTML = `✅ <b>Sorted Output:</b> ${arr.join(", ")}`;
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function logStep(title, array) {
+      const stepDiv = document.createElement("div");
+      stepDiv.className = "step";
+      stepDiv.innerHTML = `<div class="highlight">${title}</div><div>${array.join(", ")}</div>`;
+      document.getElementById("steps").appendChild(stepDiv);
+    }
+  </script>
+
+</body>
+</html>

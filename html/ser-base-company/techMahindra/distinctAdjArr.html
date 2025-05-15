@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Distinct Adjacent Elements</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+    .card {
+      width: 60px;
+      height: 90px;
+      background-color: #e293b0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #1E293B;
+      transition: all 0.3s ease;
+    }
+    .highlight {
+      background-color: #00ffff !important;
+      transform: scale(1.1);
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #1E293B;
+      cursor: pointer;
+    }
+    .steps-box {
+      background-color: #334155;
+      padding: 15px;
+      margin: 20px auto;
+      border-radius: 8px;
+      max-width: 600px;
+      text-align: left;
+    }
+    .steps-box p {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+    .result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #00ffff;
+    }
+    .pseudocode-box {
+      margin-top: 30px;
+      background-color: #0f172a;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      font-family: monospace;
+      color: #00ffff;
+      box-shadow: 0 0 10px rgba(0,255,255,0.2);
+    }
+    .pseudocode-box h3 {
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔁 Distinct Adjacent Elements Checker</h1>
+  <p>Can we make all neighbours distinct by swapping adjacent elements?</p>
+
+  <div class="card-container" id="cardContainer"></div>
+  <button onclick="checkDistinctNeighbours()">Check Possibility</button>
+
+  <div class="steps-box" id="stepBox">
+    <h3>🔍 Steps:</h3>
+  </div>
+  <div class="result" id="resultBox"></div>
+
+  <div class="pseudocode-box">
+    <h3>📌 Pseudocode:</h3>
+    <pre>
+function isPossible(arr):
+    freqMap = {}
+    for element in arr:
+        freqMap[element] += 1
+    maxFreq = max(freqMap.values())
+    if maxFreq <= (n + 1) / 2:
+        return YES
+    else:
+        return NO
+    </pre>
+    <h3>🧮 Time Complexity:</h3>
+    <p>O(n) — where n is the number of elements in the array.</p>
+  </div>
+<a href="https://www.geeksforgeeks.org/distinct-adjacent-elements-array/" style="color: white;">Go to Practice</a>
+<script>
+  const arr = [1, 1, 2]; // You can change this array
+
+  function displayCards(array) {
+    const container = document.getElementById('cardContainer');
+    container.innerHTML = '';
+    array.forEach(num => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.textContent = num;
+      container.appendChild(card);
+    });
+  }
+
+  function sleep(ms) {
+    return new Promise(res => setTimeout(res, ms));
+  }
+
+  async function checkDistinctNeighbours() {
+    displayCards(arr);
+    const stepBox = document.getElementById('stepBox');
+    const resultBox = document.getElementById('resultBox');
+    stepBox.innerHTML = '<h3>🔍 Steps:</h3>';
+    resultBox.textContent = '';
+
+    const freqMap = {};
+    for (let num of arr) {
+      freqMap[num] = (freqMap[num] || 0) + 1;
+    }
+
+    Object.entries(freqMap).forEach(([num, count]) => {
+      stepBox.innerHTML += `<p>Element ${num} appears ${count} time(s).</p>`;
+    });
+
+    const maxFreq = Math.max(...Object.values(freqMap));
+    const n = arr.length;
+    const condition = Math.floor((n + 1) / 2);
+
+    stepBox.innerHTML += `<p>Maximum frequency is ${maxFreq}.</p>`;
+    stepBox.innerHTML += `<p>We compare it with (n+1)/2 = ${condition}.</p>`;
+
+    // Highlight max frequency number
+    const index = arr.findIndex(x => freqMap[x] === maxFreq);
+    if (index !== -1) {
+      document.querySelectorAll('.card')[index].classList.add('highlight');
+    }
+
+    await sleep(1000);
+
+    if (maxFreq <= condition) {
+      stepBox.innerHTML += `<p>✅ Since ${maxFreq} ≤ ${condition}, YES — It is possible!</p>`;
+      resultBox.textContent = '✅ YES — Distinct Neighbours Possible!';
+    } else {
+      stepBox.innerHTML += `<p>❌ Since ${maxFreq} > ${condition}, NO — Not Possible!</p>`;
+      resultBox.textContent = '❌ NO — Cannot make all neighbours distinct!';
+    }
+  }
+
+  // Show cards on page load
+  displayCards(arr);
+</script>
+</body>
+</html>

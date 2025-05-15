@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>DSA True/False Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 20px;
+            overflow-y: auto;
+            overscroll-behavior: none;
+        }
+        #quiz-container {
+            background: #3a475e;
+            color: cyan;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+            text-align: left;
+            
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .options label {
+            cursor: pointer;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            background: #1E293B;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #0d946c;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: cyan;">DSA True/False Quiz</h1>
+    <div id="quiz-container">
+        <form id="quiz-form">
+            <div id="questions"></div>
+            <button type="button" onclick="submitQuiz()">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        const allQuestions = [
+            { question: "A stack follows FIFO order.", answer: "false" },
+            { question: "A queue follows LIFO order.", answer: "false" },
+            { question: "Binary search can be applied to a sorted array.", answer: "true" },
+            { question: "The time complexity of Merge Sort is O(n log n).", answer: "true" },
+            { question: "A linked list uses contiguous memory allocation.", answer: "false" },
+            // --- add 50 questions ---
+            { question: "A singly linked list allows traversal in both directions.", answer: "false" },
+            { question: "A doubly linked list requires more memory per node than a singly linked list.", answer: "true" },
+            { question: "The time complexity of inserting a node at the beginning of a linked list is O(1)", answer: "true" },
+            { question: "Deleting a node from a linked list requires knowing only the head pointer.", answer: "false" },
+            { question: "Circular linked lists can be singly or doubly linked.", answer: "true" },
+            { question: "A stack follows LIFO (Last In, First Out) order.", answer: "true" },
+            { question: "A queue follows LIFO order.", answer: "false" },
+            { question: "The time complexity of push and pop operations in a stack is O(1).", answer: "true" },
+            { question: "A queue allows insertion and deletion from the same end. ", answer: "false" },
+            { question: "A deque (double-ended queue) allows insertion and deletion from both ends. ", answer: "true" },
+            { question: "Every recursive function can be converted into an iterative function.", answer: "true" },
+            { question: "Recursion always reduces the time complexity of an algorithm. ", answer: "false" },
+            { question: "The base case in recursion is optional. ", answer: "false" },
+            { question: "Recursion can lead to stack overflow if not properly handled.", answer: "true" },
+            { question: "Tail recursion is optimized by compilers to avoid stack overflow.", answer: "true" },
+            { question: "The worst-case time complexity of Quick Sort is O(n log n).", answer: "false" },
+            { question: "Bubble Sort is an efficient sorting algorithm for large datasets.", answer: "false" },
+            { question: "Merge Sort is a divide and conquer algorithm.", answer: "true" },
+            { question: "Insertion Sort has the best case time complexity of O(n).", answer: "true" },
+            { question: "Heap Sort uses a binary heap data structure.", answer: "true" },
+            { question: "Linear search is faster than binary search for large sorted arrays.", answer: "false" },
+            { question: "The time complexity of binary search is O(log n).", answer: "true" },
+            { question: "Interpolation search is more efficient than binary search for uniformly distributed data", answer: "true" },
+            { question: "A hash table allows searching in O(1) time complexity in the best case. ", answer: "true" },
+            { question: "Depth-First Search (DFS) uses a queue for traversal.", answer: "false" },
+            { question: "A graph can have both directed and undirected edges.", answer: "true" },
+            { question: " A tree is a special type of graph." ,answer: "true" },
+            { question: "In a weighted graph, all edges have the same weight.", answer: "false" },
+            { question: "The shortest path in an unweighted graph can be found using BFS. ", answer: "true" },
+            { question: "A cycle can exist in a directed graph but not in an undirected graph.", answer: "false" },
+            { question: "A binary tree is always balanced. ", answer: "false" },
+            { question: "A trie is a tree-based data structure used for fast searching. ", answer: "true" },
+            { question: "The best-case time complexity of a hash table lookup is O(1). ", answer: "true" },
+            { question: "The time complexity of finding the height of a binary tree is O(n).", answer: "true" },
+            { question: "An array stores elements in contiguous memory locations. ", answer: "true" },
+            { question: "The time complexity of accessing an element in an array is O(n). ", answer: "false" },
+            { question: "Strings in JavaScript are mutable. ", answer: "false" },
+            { question: "The space complexity of an array of size n is O(n).", answer: "true" },
+            { question: "A dynamic array increases its size automatically when full.", answer: "true" },
+            
+        ];
+
+        function getRandomQuestions(num) {
+            const shuffled = allQuestions.sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, num);
+        }
+
+        const questions = getRandomQuestions(25);
+
+        function displayQuestions() {
+            const questionContainer = document.getElementById("questions");
+            questionContainer.innerHTML = "";
+            
+            questions.forEach((q, index) => {
+                questionContainer.innerHTML += `
+                    <div class='question'>
+                        <label>${index + 1}. ${q.question}</label>
+                        <div class='options'>
+                            <input type='radio' id='true-${index}' name='answer-${index}' value='true'>
+                            <label for='true-${index}'>True</label>
+                            
+                            <input type='radio' id='false-${index}' name='answer-${index}' value='false'>
+                            <label for='false-${index}'>False</label>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let resultHtml = "<h2>Quiz Results</h2>";
+            
+            questions.forEach((q, index) => {
+                let userAnswer = document.querySelector(`input[name='answer-${index}']:checked`);
+                let correct = userAnswer && userAnswer.value.toLowerCase() === q.answer;
+                if (correct) score++;
+                
+                resultHtml += `<p>${index + 1}. ${q.question} <br>
+                               Your Answer: <b>${userAnswer ? userAnswer.value : "Not Answered"}</b> <br>
+                               Correct Answer: <b>${q.answer}</b> </p>`;
+            });
+            
+            resultHtml += `<h3>Your Score: ${score} / ${questions.length}</h3>`;
+            resultHtml += `<button onclick='restartQuiz()'>Play Again</button>`;
+            document.getElementById("quiz-container").innerHTML = resultHtml;
+        }
+
+        function restartQuiz() {
+            document.getElementById("quiz-container").innerHTML = `
+                <h2>DSA True/False Quiz</h2>
+                <form id='quiz-form'>
+                    <div id='questions'></div>
+                    <button type='button' onclick='submitQuiz()'>Submit</button>
+                </form>
+            `;
+            displayQuestions();
+        }
+
+        document.addEventListener("DOMContentLoaded", displayQuestions);
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Equilibrium Index Visualizer</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      transition: background-color 0.5s ease;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+      transition: transform 0.5s ease-in-out;
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .box-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+      transition: all 0.3s ease-in-out;
+    }
+    .box {
+      background-color: #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 60px;
+      font-size: 18px;
+      transition: transform 0.3s ease-in-out;
+      transform: scale(1);
+    }
+    .box:hover {
+      transform: scale(1.1);
+    }
+    .equilibrium {
+      background-color: #16a34a;
+      color: white;
+      font-weight: bold;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    .step-log {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #e0e0e0;
+    }
+    .step-log span {
+      color: #22d3ee;
+    }
+    .highlight {
+      color: #f87171;
+    }
+    a{
+  color : #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎯 Equilibrium Index Visualizer</h2>
+    <p class="desc">
+      Imagine you are loading a delivery van with boxes of various weights.<br />
+      The point where the weight on both sides is the same is called the <strong>Equilibrium Index</strong>.<br />
+      Let's visualize it! 🔍
+    </p>
+
+    <input type="text" id="arrayInput" placeholder="Enter weights like: 10,20,30,20,10" />
+    <button onclick="findEquilibrium()">Check Balance</button>
+
+    <div class="box-container" id="visualArea"></div>
+    <div class="step-log" id="stepsArea"></div>
+      <a href="https://www.geeksforgeeks.org/equilibrium-index-of-an-array/">Go for solution</a>
+    
+  </div>
+
+  <script>
+    function findEquilibrium() {
+      const input = document.getElementById("arrayInput").value;
+      const arr = input.split(",").map(Number);
+      const visual = document.getElementById("visualArea");
+      const steps = document.getElementById("stepsArea");
+      visual.innerHTML = "";
+      steps.innerHTML = "";
+
+      let found = false;
+
+      for (let i = 0; i < arr.length; i++) {
+        const leftSum = arr.slice(0, i).reduce((a, b) => a + b, 0);
+        const rightSum = arr.slice(i + 1).reduce((a, b) => a + b, 0);
+
+        const box = document.createElement("div");
+        box.className = "box";
+        if (leftSum === rightSum) {
+          box.classList.add("equilibrium");
+          found = true;
+        }
+        box.innerHTML = `${arr[i]}kg<br/><small>Index ${i}</small>`;
+        visual.appendChild(box);
+
+        steps.innerHTML += `<div><span>Step ${i}:</span> Left = ${leftSum}kg, Right = ${rightSum}kg ${leftSum === rightSum ? "✔️ Balanced" : ""}</div>`;
+      }
+
+      if (!found) {
+        steps.innerHTML += `<div class="highlight">❌ No Equilibrium Index Found. Try another array.</div>`;
+      } else {
+        steps.innerHTML += `<div class="highlight">✅ Equilibrium Index Found!</div>`;
+      }
+    }
+  </script>
+</body>
+</html>

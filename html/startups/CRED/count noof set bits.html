@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Count Set Bits Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #2d2d44;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 14px rgba(0, 150, 255, 0.3);
+    }
+    h2 {
+      color: #4fc3f7;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3b3b55;
+      color: #fff;
+    }
+    button {
+      background-color: #4fc3f7;
+      color: #1c1c2e;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #29b6f6;
+    }
+    .output {
+      font-size: 17px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .valid { color: #00e676; }
+    .invalid { color: #ff5252; }
+    .binary {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 10px;
+      letter-spacing: 3px;
+    }
+    .bit {
+      display: inline-block;
+      padding: 6px 10px;
+      margin: 2px;
+      background: #424264;
+      border-radius: 5px;
+    }
+    .bit.one {
+      background: #00e676;
+      color: #000;
+    }
+    pre {
+      background: #1a1a2e;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💡 Count Set Bits (1s)</h2>
+    <div class="desc">
+      Enter a positive integer to see its binary representation and count the number of 1s (set bits).
+    </div>
+
+    <input type="number" id="numInput" placeholder="Enter an integer (e.g., 29)" min="0"/>
+    <button onclick="countSetBits()">🧮 Count Set Bits</button>
+
+    <div id="binaryDisplay" class="binary"></div>
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> O(log n)<br/>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function countSetBits(n):
+    count = 0
+    while n > 0:
+        if n & 1 == 1:
+            count += 1
+        n = n >> 1
+    return count
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function countSetBits() {
+      const input = document.getElementById("numInput").value.trim();
+      const resultDiv = document.getElementById("result");
+      const binaryDiv = document.getElementById("binaryDisplay");
+
+      if (input === "" || isNaN(input) || input < 0) {
+        resultDiv.className = "output invalid";
+        resultDiv.innerHTML = "❌ Please enter a valid non-negative integer.";
+        binaryDiv.innerHTML = '';
+        return;
+      }
+
+      const n = parseInt(input);
+      const binary = n.toString(2);
+      let count = 0;
+
+      binaryDiv.innerHTML = "";
+      for (let bit of binary) {
+        const span = document.createElement("span");
+        span.className = "bit" + (bit === "1" ? " one" : "");
+        span.textContent = bit;
+        binaryDiv.appendChild(span);
+        if (bit === "1") count++;
+      }
+
+      resultDiv.className = "output valid";
+      resultDiv.innerHTML = `✅ Number of set bits: <strong>${count}</strong>`;
+    }
+  </script>
+</body>
+</html>

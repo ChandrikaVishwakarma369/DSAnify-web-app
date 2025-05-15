@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detect Cycle in Linked List</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔄 Detect Cycle in Linked List</h2>
+    <div class="desc">
+      Given a linked list, determine if it has a cycle in it.
+    </div>
+
+    <input type="text" id="linkedList" placeholder="Enter linked list values (comma separated)" />
+    <button onclick="detectCycle()">🔍 Detect Cycle</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> O(n), where n is the number of nodes in the list.<br />
+      <strong>Space Complexity:</strong> O(1), constant space.
+      <strong>Pseudo Code:</strong>
+      <pre>
+function detectCycle(head):
+    slowPointer = head
+    fastPointer = head
+
+    while fastPointer != null and fastPointer.next != null:
+        slowPointer = slowPointer.next
+        fastPointer = fastPointer.next.next
+        
+        if slowPointer == fastPointer:
+            return true
+
+    return false
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function detectCycle() {
+      const linkedListInput = document.getElementById('linkedList').value.trim();
+      const resultDiv = document.getElementById('result');
+      
+      if (!linkedListInput) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ Please enter linked list values.';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Convert input into a linked list (no real nodes, just for illustration)
+      const values = linkedListInput.split(',').map(value => parseInt(value.trim()));
+      
+      // Detect cycle using Floyd’s Tortoise and Hare algorithm (Fast & Slow pointers)
+      let hasCycle = false;
+
+      let slow = 0, fast = 0;
+      
+      while (fast < values.length - 1 && fast + 1 < values.length) {
+        slow = values[slow];
+        fast = values[values[fast + 1]];  // fast moves two steps
+        
+        if (slow === fast) {
+          hasCycle = true;
+          break;
+        }
+      }
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = hasCycle 
+        ? `✅ Cycle detected in the linked list.`
+        : `❌ No cycle detected in the linked list.`;
+      
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

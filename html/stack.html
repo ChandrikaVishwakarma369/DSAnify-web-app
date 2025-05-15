@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Stack Visualizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #1E293B;
+            color: white;
+            margin: 50px;
+            overscroll-behavior: none;
+        }
+        .stack-container {
+            width: 150px;
+            margin: auto;
+            border: 2px solid white;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            padding: 10px;
+            background-color: #334155;
+        }
+        .stack-item {
+            width: 80px;
+            padding: 10px;
+            margin: 5px 0;
+            text-align: center;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #1E293B;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+            text-align: center;
+        }
+        .history {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #334155;
+            display: inline-block;
+            text-align: left;
+            max-width: 300px;
+            border-radius: 5px;
+        }
+        .complexity {
+            margin-top: 10px;
+            font-size: 14px;
+            color: cyan;
+        }
+    </style>
+</head>
+<body>
+    <h2>Stack Visualizer</h2>
+    <div class="stack-container" id="stackContainer"></div>
+    <div class="controls">
+        <input type="text" id="stackInput" placeholder="Enter Value">
+        <button id="pushBtn">Push</button>
+        <button id="popBtn">Pop</button>
+    </div>
+    <div class="history" id="history">
+        <h3>Operations History</h3>
+    </div>
+    <div class="complexity" id="complexity">Time Complexity: O(1) for Push & Pop</div>
+    
+    <script>
+        class Stack {
+            constructor() {
+                this.items = [];
+            }
+            push(element) {
+                this.items.push(element);
+                this.render();
+                this.addToHistory(`Push ${element}`);
+            }
+            pop() {
+                if (this.isEmpty()) {
+                    alert("Stack is empty!");
+                    return;
+                }
+                let removedElement = this.items.pop();
+                this.render();
+                this.addToHistory(`Pop ${removedElement}`);
+            }
+            isEmpty() {
+                return this.items.length === 0;
+            }
+            render() {
+                const stackContainer = document.getElementById("stackContainer");
+                stackContainer.innerHTML = "";
+                this.items.slice().reverse().forEach((item, index) => {
+                    let element = document.createElement("div");
+                    element.classList.add("stack-item");
+                    element.innerText = item;
+                    element.style.backgroundColor = "cyan";
+                    stackContainer.appendChild(element);
+                });
+                if (this.isEmpty()) {
+                    stackContainer.innerHTML = "<p>Stack is Empty</p>";
+                }
+            }
+            addToHistory(operation) {
+                const historyDiv = document.getElementById("history");
+                let newEntry = document.createElement("p");
+                newEntry.innerText = operation;
+                historyDiv.appendChild(newEntry);
+            }
+        }
+        const stack = new Stack();
+        document.getElementById("pushBtn").addEventListener("click", () => {
+            const value = document.getElementById("stackInput").value;
+            if (value) {
+                stack.push(value);
+                document.getElementById("stackInput").value = "";
+            }
+        });
+        document.getElementById("popBtn").addEventListener("click", () => {
+            stack.pop();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>DSA Fill in the Blanks Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 20px;
+            overscroll-behavior: none;
+        }
+        #quiz-container {
+            background: #2D3748;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+            text-align: left;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .answer-input {
+            display: inline;
+            width: 120px;
+            padding: 5px;
+            font-size: 16px;
+            text-align: center;
+            border-radius: 5px;
+            border: none;
+            margin: 0 5px;
+            background-color: #ffffff;
+            color: black;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: cyan;">DSA Fill in the Blanks Quiz</h1>
+    <div id="quiz-container">
+                <form id="quiz-form">
+            <div id="questions"></div>
+            <button type="button" onclick="submitQuiz()">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        //add questions by geeksforgeeks
+        const allQuestions = [
+            { question: "The time complexity of Binary Search is", answer: "o(log n)" },
+            { question: "A", answer: "queue", suffix: "follows the FIFO order." },
+            { question: "The worst-case time complexity of QuickSort is", answer: "o(n^2)" },
+            { question: "A", answer: "stack", suffix: "follows the LIFO order." },
+            { question: "The data structure used in recursion is", answer: "stack" },
+            { question: "Heap sort has a time complexity of", answer: "o(n log n)" },
+            { question: "A", answer: "linked list", suffix: "is a dynamic data structure." },
+            { question: "The best case time complexity of Merge Sort is", answer: "o(n log n)" },
+            { question: "A", answer: "graph", suffix: "is used in shortest path algorithms." },
+            { question: "The function used to insert an element in a BST is", answer: "insert()" },  
+            { question: "The data structure used for implementing LRU cache is", answer: "hashmap and doubly linked list" },
+            { question: "A", answer: "Trie", suffix: "is used for efficient prefix-based searching." },
+            { question: "The time complexity of Breadth-First Search (BFS) is", answer: "o(V + E)" },
+            { question: "A", answer: "heap", suffix: "is used to implement priority queues." },
+            { question: "The worst-case time complexity of Insertion Sort is", answer: "o(n^2)" },
+            { question: "The data structure used for Backtracking is", answer: "stack" },
+            { question: "A", answer: "binary tree", suffix: "has at most two children per node." },
+            { question: "The best case time complexity of QuickSort is", answer: "o(n log n)" },
+            { question: "A", answer: "disjoint set", suffix: "is used in Kruskal’s algorithm." },
+            { question: "The function used to delete a node from a BST is", answer: "delete()" }
+
+
+        ];
+
+        let questions = [];
+
+        function getRandomQuestions() {
+            const shuffled = allQuestions.sort(() => 0.5 - Math.random());
+            questions = shuffled.slice(0, 25); //  Sirf 25 random questions select honge
+        }
+
+        function displayQuestions() {
+            const questionContainer = document.getElementById("questions");
+            questionContainer.innerHTML = "";
+
+            questions.forEach((q, index) => {
+                let suffix = q.suffix ? ` ${q.suffix}` : "";
+                questionContainer.innerHTML += `
+                    <div class='question'>
+                        <label>${index + 1}. ${q.question} 
+                            <input type='text' class='answer-input' id='answer-${index}'>${suffix}
+                        </label>
+                    </div>
+                `;
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let resultHtml = "<h2>Quiz Results</h2>";
+
+            questions.forEach((q, index) => {
+                let userAnswer = document.getElementById(`answer-${index}`).value.trim().toLowerCase();
+                let correctAnswer = q.answer.toLowerCase();
+                let correct = userAnswer === correctAnswer;
+                if (correct) score++;
+
+                resultHtml += `<p>${index + 1}. ${q.question} <b>${q.answer}</b> ${q.suffix || ""} <br>
+                               Your Answer: <b>${userAnswer || "Not Answered"}</b> <br>
+                               Correct Answer: <b>${q.answer}</b> </p>`;
+            });
+
+            resultHtml += `<h3>Your Score: ${score} / ${questions.length}</h3>`;
+            resultHtml += `<button onclick='restartQuiz()'>Play Again</button>`;
+            document.getElementById("quiz-container").innerHTML = resultHtml;
+        }
+
+        function restartQuiz() {
+            document.getElementById("quiz-container").innerHTML = `
+                <h2>DSA Fill in the Blanks Quiz</h2>
+                <form id='quiz-form'>
+                    <div id='questions'></div>
+                    <button type='button' onclick='submitQuiz()'>Submit</button>
+                </form>
+            `;
+            getRandomQuestions();
+            displayQuestions();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            getRandomQuestions();
+            displayQuestions();
+        });
+    </script>
+</body>
+</html>

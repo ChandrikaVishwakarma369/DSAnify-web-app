@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rearrange Linked List</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overscroll-behavior: none;
+    }
+
+    .node {
+      display: inline-block;
+      margin: 10px;
+      padding: 15px;
+      border: 2px solid cyan;
+      border-radius: 8px;
+      background-color: #0f172a;
+      transition: transform 0.3s ease;
+    }
+
+    .arrow {
+      display: inline-block;
+      margin: 0 10px;
+      font-size: 20px;
+      color: cyan;
+    }
+
+    .container {
+      margin-top: 20px;
+    }
+
+    .step {
+      margin-top: 30px;
+      font-size: 18px;
+      color: '#e293b';
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background-color: cyan;
+      color: #1E293B;
+      cursor: pointer;
+    }
+
+    .pseudocode, .time {
+      margin-top: 30px;
+      text-align: center;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <h2 style="color: cyan;">Rearrange a Given Linked List In-Place</h2>
+  <p><strong>Question:</strong> Given a singly linked list L0 → L1 → … → Ln-1 → Ln, rearrange the nodes in the list so that the newly formed list is: L0 → Ln → L1 → Ln-1 → L2 → Ln-2 … You are required to do this in-place without altering the nodes’ values.</p>
+
+  <input type="text" id="inputList" placeholder="Enter elements like 1,2,3,4,5" />
+  <button onclick="rearrangeLinkedList()">Rearrange</button>
+
+  <div class="container" id="linkedList"></div>
+  <div class="step" id="stepInfo"></div>
+
+  <div class="pseudocode">
+    <h3>Pseudocode</h3>
+    <pre>
+function rearrange(head):
+  Find middle using slow and fast pointer
+  Reverse second half from mid.next
+  Merge first and second half alternately
+    </pre>
+  </div>
+
+  <div class="time">
+    <h3>Time & Space Complexity</h3>
+    <p><strong>Time Complexity:</strong> O(n)</p>
+    <p><strong>Space Complexity:</strong> O(1)</p>
+  </div>
+<a href="https://www.geeksforgeeks.org/rearrange-a-given-linked-list-in-place/" style="color: white;">Go to Practice</a>
+  <script>
+    function createNode(value) {
+      const node = document.createElement("div");
+      node.className = "node";
+      node.textContent = value;
+      return node;
+    }
+
+    function showLinkedList(arr) {
+      const list = document.getElementById("linkedList");
+      list.innerHTML = "";
+      for (let i = 0; i < arr.length; i++) {
+        list.appendChild(createNode(arr[i]));
+        if (i !== arr.length - 1) {
+          const arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.innerHTML = "→";
+          list.appendChild(arrow);
+        }
+      }
+    }
+
+    function rearrangeLinkedList() {
+      const input = document.getElementById("inputList").value;
+      if (!input) return;
+
+      const arr = input.split(",").map(Number);
+      showLinkedList(arr);
+      document.getElementById("stepInfo").innerText = "Step 1: Find the middle of the linked list";
+
+      setTimeout(() => {
+        const mid = Math.floor((arr.length - 1) / 2);
+        document.getElementById("stepInfo").innerText = `Step 2: Reverse second half → [${arr.slice(mid + 1).reverse().join(", ")}]`;
+
+        setTimeout(() => {
+          const firstHalf = arr.slice(0, mid + 1);
+          const secondHalf = arr.slice(mid + 1).reverse();
+
+          let result = [];
+          for (let i = 0; i < arr.length; i++) {
+            if (i % 2 === 0 && firstHalf.length) {
+              result.push(firstHalf.shift());
+            } else if (secondHalf.length) {
+              result.push(secondHalf.shift());
+            }
+          }
+
+          document.getElementById("stepInfo").innerText = "Step 3: Merge both halves alternately";
+          setTimeout(() => {
+            showLinkedList(result);
+            document.getElementById("stepInfo").innerText = `Final Rearranged List: ${result.join(" → ")}`;
+          }, 1500);
+        }, 1500);
+      }, 1500);
+    }
+  </script>
+</body>
+
+</html>

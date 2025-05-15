@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Linked List - Reverse</title>
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔄 Linked List Problem</h2>
+    <div class="desc">
+      <strong>Reverse a Linked List</strong><br />
+      Given the head of a singly linked list, reverse the list and return its head.<br />
+      <a href="https://leetcode.com/problems/reverse-linked-list/" style="color: #e8eaed;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="linkedListInput" placeholder="Enter linked list like: [1,2,3,4,5]" />
+    <button onclick="reverseLinkedList()">🔄 Reverse List</button>
+
+    <div id="result" class="output"></div>
+
+    <!-- Time Complexity and Pseudo Code Explanation -->
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>The time complexity is <strong>O(n)</strong>, where `n` is the number of nodes in the linked list. We traverse the list once to reverse it.</p>
+
+      <strong>Pseudo Code:</strong><br />
+      <pre>
+function reverseLinkedList(head):
+    prev = null
+    current = head
+    
+    while current is not null:
+        nextNode = current.next
+        current.next = prev
+        prev = current
+        current = nextNode
+    
+    return prev
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function reverseLinkedList() {
+      const linkedListInput = document.getElementById('linkedListInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let list;
+      try {
+        list = JSON.parse(linkedListInput);
+        if (!Array.isArray(list)) throw Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid list like [1,2,3,4,5]</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Simulate reversing a linked list
+      let head = list;
+      let prev = null;
+      let current = head;
+
+      while (current !== null) {
+        let nextNode = current.next;
+        current.next = prev;
+        prev = current;
+        current = nextNode;
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Reversed List: ${prev}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

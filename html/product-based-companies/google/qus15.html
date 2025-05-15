@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google DSA - Product Except Self</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #8ab4f8;
+      text-align: center;
+    }
+    .desc {
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    .desc a {
+      color: #e8eaed;
+    }
+    .code-block {
+      background-color: #202124;
+      border: 1px solid #5f6368;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      color: #e8eaed;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #8ab4f8;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #669df6;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧠 Google Interview Question</h2>
+    <div class="desc">
+      <strong>Product of Array Except Self</strong><br />
+      Return an array where each element is the product of all other elements, without using division.<br />
+      <a href="https://leetcode.com/problems/product-of-array-except-self/"  style="color: #e8eaed;">Go to solution</a>
+
+      <br><br><strong>📈 Time Complexity:</strong> O(n)<br>
+      <strong>📦 Space Complexity:</strong> O(1) (excluding output array)<br>
+
+      <br><strong>🧠 Pseudocode:</strong>
+      <div class="code-block">
+function productExceptSelf(nums):
+    n = length of nums
+    output = array of size n filled with 1
+
+    leftProduct = 1
+    for i from 0 to n - 1:
+        output[i] = leftProduct
+        leftProduct *= nums[i]
+
+    rightProduct = 1
+    for i from n - 1 to 0:
+        output[i] *= rightProduct
+        rightProduct *= nums[i]
+
+    return output
+      </div>
+    </div>
+
+    <input type="text" id="arrayInput" placeholder="Enter array like: [1,2,3,4]" />
+    <button onclick="productExceptSelf()">✖️ Get Product Array</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function productExceptSelf() {
+      const input = document.getElementById('arrayInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid array.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let nums;
+      try {
+        nums = JSON.parse(input);
+        if (!Array.isArray(nums) || nums.some(x => typeof x !== 'number')) throw new Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid format. Use: [1,2,3,4]</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const n = nums.length;
+      const output = new Array(n).fill(1);
+
+      let leftProduct = 1;
+      for (let i = 0; i < n; i++) {
+        output[i] = leftProduct;
+        leftProduct *= nums[i];
+      }
+
+      let rightProduct = 1;
+      for (let i = n - 1; i >= 0; i--) {
+        output[i] *= rightProduct;
+        rightProduct *= nums[i];
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Result: [${output.join(', ')}]</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

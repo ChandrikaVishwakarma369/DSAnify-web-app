@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Binary Search Tree Visualizer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.4/d3.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #1E293B;
+            color: white;
+            margin: 40px;
+            overscroll-behavior: none;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 15px;
+            margin: 2px;
+            text-align: center;
+        }
+        button {
+            background-color: #1E293B;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        #step-log {
+            font-size: 18px;
+            margin-top: 10px;
+            color: lightgray;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 2px solid black;
+        }
+        svg {
+            width: 100%;
+            height: 600px;
+            background-color: #1E293B;
+            display: block;
+            margin: auto;
+        }
+        .node {
+            fill: cyan;
+        }
+        .link {
+            stroke: lightgray;
+            stroke-width: 2px;
+        }
+        text {
+            fill: black;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Binary Search Tree Visualizer</h2>
+    <div class="controls">
+        <input type="number" id="bstInput" placeholder="Enter Number">
+        <button onclick="insertNode()">Insert</button>
+        <button onclick="deleteNode()">Delete</button>
+    </div>
+    
+    <div id="step-log">Step 1: Waiting for input...</div> 
+
+    <svg id="tree"></svg>
+
+    <script>
+        class BSTNode {
+            constructor(value) {
+                this.value = value;
+                this.left = null;
+                this.right = null;
+            }
+        }
+
+        class BinarySearchTree {
+            constructor() {
+                this.root = null;
+            }
+
+            insert(value) {
+                this.root = this._insertNode(this.root, value);
+                updateStep(`Inserted ${value} into BST`);
+                updateTree();
+            }
+
+            _insertNode(node, value) {
+                if (node === null) return new BSTNode(value);
+                if (value < node.value) node.left = this._insertNode(node.left, value);
+                else if (value > node.value) node.right = this._insertNode(node.right, value);
+                return node;
+            }
+
+            delete(value) {
+                this.root = this._deleteNode(this.root, value);
+                updateStep(`Deleted ${value} from BST`);
+                updateTree();
+            }
+
+            _deleteNode(node, value) {
+                if (node === null) return null;
+                if (value < node.value) {
+                    node.left = this._deleteNode(node.left, value);
+                } else if (value > node.value) {
+                    node.right = this._deleteNode(node.right, value);
+                } else {
+                    if (!node.left) return node.right;
+                    if (!node.right) return node.left;
+
+                    let minLargerNode = this._findMin(node.right);
+                    node.value = minLargerNode.value;
+                    node.right = this._deleteNode(node.right, minLargerNode.value);
+                }
+                return node;
+            }
+
+            _findMin(node) {
+                while (node.left) node = node.left;
+                return node;
+            }
+        }
+
+        const bst = new BinarySearchTree();
+        let stepCounter = 1; // Track step numbers
+
+        function insertNode() {
+            const value = parseInt(document.getElementById("bstInput").value);
+            if (!isNaN(value)) {
+                bst.insert(value);
+                document.getElementById("bstInput").value = "";
+            }
+        }
+
+        function deleteNode() {
+            const value = parseInt(document.getElementById("bstInput").value);
+            if (!isNaN(value)) {
+                bst.delete(value);
+                document.getElementById("bstInput").value = "";
+            }
+        }
+
+        function updateStep(message) {
+            document.getElementById("step-log").textContent = `Step ${stepCounter}: ${message}`;
+            stepCounter++; // Increment step number
+        }
+
+        function updateTree() {
+            d3.select("#tree").selectAll("*").remove();
+            if (!bst.root) return;
+
+            const svg = d3.select("#tree");
+            const width = window.innerWidth;
+            const height = 600;
+            const treeLayout = d3.tree().size([width - 200, height - 250]);
+
+            const root = d3.hierarchy(bst.root, d => (d.left || d.right ? [d.left, d.right].filter(n => n) : null));
+            const treeData = treeLayout(root);
+
+            const links = treeData.links();
+            const nodes = treeData.descendants();
+
+            svg.selectAll(".link")
+                .data(links)
+                .enter().append("line")
+                .attr("class", "link")
+                .attr("x1", d => d.source.x)
+                .attr("y1", d => d.source.y + 50)
+                .attr("x2", d => d.target.x)
+                .attr("y2", d => d.target.y + 50);
+
+            svg.selectAll(".node")
+                .data(nodes)
+                .enter().append("circle")
+                .attr("class", "node")
+                .attr("cx", d => d.x)
+                .attr("cy", d => d.y + 50)
+                .attr("r", 20);
+
+            svg.selectAll(".text")
+                .data(nodes)
+                .enter().append("text")
+                .attr("x", d => d.x)
+                .attr("y", d => d.y + 55)
+                .attr("text-anchor", "middle")
+                .attr("fill", "black")
+                .attr("font-size", "16px")
+                .text(d => d.data.value);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon DSA - Rotate Array</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #334155;
+      color: white;
+    }
+    button {
+      background-color: #22d3ee;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #22d3ee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧩 Amazon Interview Question</h2>
+    <div class="desc">
+      <strong>Rotate Array:</strong><br>
+      Rotate the given array to the right by `k` steps.<br>
+      <a href="https://leetcode.com/problems/rotate-array/" style="color: #e0e0e0;">Go to solution</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(1)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function rotateArray(nums, k):
+    n = length of nums
+    k = k % n  // To handle cases where k > n
+    reverse(nums, 0, n-1)  // Reverse the entire array
+    reverse(nums, 0, k-1)  // Reverse the first k elements
+    reverse(nums, k, n-1)  // Reverse the remaining elements
+
+function reverse(nums, start, end):
+    while start < end:
+        swap(nums[start], nums[end])
+        start += 1
+        end -= 1
+      </pre>
+    </div>
+
+    <input type="text" id="arrayInput" placeholder="Enter array like [1,2,3,4,5,6,7]" />
+    <input type="number" id="kInput" placeholder="Enter k" />
+    <button onclick="rotateArray()">✅ Rotate Array</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function rotateArray() {
+      const inputArray = document.getElementById('arrayInput').value;
+      const k = parseInt(document.getElementById('kInput').value);
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let nums = [];
+      try {
+        nums = JSON.parse(inputArray);
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid array format. Please enter an array.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const n = nums.length;
+      const kMod = k % n;  // To handle cases where k > n
+
+      // Reverse the entire array
+      reverse(nums, 0, n - 1);
+
+      // Reverse the first k elements
+      reverse(nums, 0, kMod - 1);
+
+      // Reverse the remaining elements
+      reverse(nums, kMod, n - 1);
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Rotated Array: ${JSON.stringify(nums)}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+
+    function reverse(nums, start, end) {
+      while (start < end) {
+        const temp = nums[start];
+        nums[start] = nums[end];
+        nums[end] = temp;
+        start++;
+        end--;
+      }
+    }
+  </script>
+</body>
+</html>

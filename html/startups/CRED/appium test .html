@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appium Test</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📱 Appium Android Test</h2>
+    <div class="desc">
+      This is a basic Appium test setup to interact with an Android application.
+    </div>
+
+    <input type="text" id="deviceName" placeholder="Enter device name (e.g., emulator-5554)" />
+    <input type="text" id="appPath" placeholder="Enter app APK path" />
+    <button onclick="startAppiumTest()">Start Appium Test</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Appium Setup:</strong> <br />
+      Platform: Android, App: APK
+    </div>
+  </div>
+
+  <script>
+    function startAppiumTest() {
+      const deviceName = document.getElementById('deviceName').value.trim();
+      const appPath = document.getElementById('appPath').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!deviceName || !appPath) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ Please provide device name and app APK path.';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = `✅ Test Started on device: ${deviceName}, App: ${appPath}`;
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+
+      // Appium test execution would go here (Backend / Server-side code)
+    }
+  </script>
+</body>
+</html>

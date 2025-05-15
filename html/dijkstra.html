@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Dijkstra's Algorithm Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            overscroll-behavior: none;
+        }
+        .graph-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .node {
+            width: 40px;
+            height: 40px;
+            background-color: cyan;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 10px;
+            position: relative;
+            color: black;
+            font-weight: bold;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #1E293B;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        #steps {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        #complexity {
+            margin-top: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: lightgray;
+        }
+    </style>
+</head>
+<body>
+    <h2>Dijkstra's Algorithm Visualization</h2>
+    <div class="graph-container" id="graphContainer"></div>
+    <div class="controls">
+        <button id="stepButton" onclick="nextStep()">Step</button>
+        <button id="backButton" onclick="prevStep()" disabled>Back</button>
+    </div>
+    <div id="steps"></div>
+    <div id="complexity">Time Complexity: O((V + E) log V)</div>
+
+    <script>
+        let graph = {
+            2: {1: 4, 3: 1},
+            0: {2: 2, 4: 7},
+            1: {4: 3, 5: 2},
+            3: {4: 5, 6: 8},
+            4: {7: 6},
+            5: {8: 3},
+            6: {9: 4},
+            7: {},
+            8: {},
+            9: {}
+        };
+        let history = [];
+        let explanations = [];
+        let stepIndex = 0;
+        let distances = {};
+        let previous = {};
+        let visited = new Set();
+        
+        function initializeGraph() {
+            let nodes = Object.keys(graph);
+            nodes.sort(() => Math.random() - 0.5); // Shuffle nodes
+            let newGraph = {};
+            nodes.forEach(node => newGraph[node] = graph[node]);
+            graph = newGraph;
+            
+            for (let node in graph) {
+                distances[node] = Infinity;
+                previous[node] = null;
+            }
+            distances[0] = 0;
+            createGraph();
+            generateSteps();
+        }
+
+        function createGraph() {
+            const container = document.getElementById("graphContainer");
+            container.innerHTML = "";
+            Object.keys(graph).forEach(node => {
+                const nodeDiv = document.createElement("div");
+                nodeDiv.classList.add("node");
+                nodeDiv.textContent = node;
+                nodeDiv.dataset.node = node;
+                container.appendChild(nodeDiv);
+            });
+        }
+
+        function generateSteps() {
+            let pq = [[0, 0]];
+            while (pq.length > 0) {
+                pq.sort((a, b) => a[1] - b[1]);
+                let [node, dist] = pq.shift();
+                if (visited.has(node)) continue;
+                visited.add(node);
+                history.push({ distances: { ...distances }, visited: new Set([...visited]) });
+                explanations.push(`Visiting node ${node}, Distance: ${dist}`);
+                for (let neighbor in graph[node]) {
+                    let newDist = dist + graph[node][neighbor];
+                    if (newDist < distances[neighbor]) {
+                        distances[neighbor] = newDist;
+                        previous[neighbor] = node;
+                        pq.push([neighbor, newDist]);
+                    }
+                }
+            }
+        }
+
+        function nextStep() {
+            if (stepIndex < history.length) {
+                let state = history[stepIndex];
+                distances = state.distances;
+                visited = state.visited;
+                updateGraph();
+                document.getElementById("steps").innerText = `Step ${stepIndex + 1}: ${explanations[stepIndex]}`;
+                stepIndex++;
+                document.getElementById("backButton").disabled = false;
+                if (stepIndex === history.length) {
+                    document.getElementById("steps").innerText = "Dijkstra's Algorithm Completed!";
+                    document.getElementById("stepButton").disabled = true;
+                }
+            }
+        }
+
+        function prevStep() {
+            if (stepIndex > 0) {
+                stepIndex--;
+                let state = history[stepIndex - 1] || { distances: {}, visited: new Set() };
+                distances = state.distances;
+                visited = state.visited;
+                updateGraph();
+                document.getElementById("steps").innerText = `stepIndex > 0 ? Step ${stepIndex}: ${explanations[stepIndex - 1]} : "Click 'Step' to start Dijkstra!`;
+                document.getElementById("stepButton").disabled = false;
+            }
+            if (stepIndex === 0) {
+                document.getElementById("backButton").disabled = true;
+            }
+        }
+
+        function updateGraph() {
+            document.querySelectorAll(".node").forEach(node => {
+                let nodeValue = node.dataset.node;
+                node.style.backgroundColor = visited.has(nodeValue) ? "lightgray" : "cyan";
+            });
+        }
+
+        initializeGraph();
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insertion Sort - Visual Steps</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 60px;
+      height: 90px;
+      background-color: #e293b0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: #1E293B;
+      transition: all 0.5s ease;
+    }
+
+    .highlight {
+      background-color: #00ffff;
+      transform: scale(1.2);
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #1E293B;
+      font-weight: bold;
+    }
+
+    .steps-box {
+      margin-top: 30px;
+      background-color: #334155;
+      border-radius: 8px;
+      padding: 15px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .steps-box p {
+      margin: 5px 0;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .pseudocode-box {
+      margin-top: 40px;
+      background-color: #0f172a;
+      padding: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 8px;
+      text-align: left;
+      font-family: monospace;
+      color: #00ffff;
+      box-shadow: 0 0 10px rgba(0,255,255,0.2);
+    }
+
+    .pseudocode-box h3 {
+      margin-top: 0;
+      color: #e0e0e0;
+    }
+
+    .pseudocode-box pre {
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🃏 Insertion Sort - Card Sorting</h1>
+<p>Watch how each card is inserted step-by-step like sorting in your hand!</p>
+
+<div class="card-container" id="cardContainer">
+  <div class="card">7</div>
+  <div class="card">3</div>
+  <div class="card">5</div>
+  <div class="card">2</div>
+  <div class="card">4</div>
+</div>
+
+<button onclick="startSort()">Start Sorting</button>
+
+<div class="steps-box" id="stepBox">
+  <h3>🔍 Steps:</h3>
+</div>
+
+<!-- Pseudocode Section -->
+<div class="pseudocode-box">
+  <h3>📌 Insertion Sort - Pseudocode:</h3>
+  <pre>
+for i = 1 to n - 1:
+    key = arr[i]
+    j = i - 1
+    while j >= 0 and arr[j] > key:
+        arr[j + 1] = arr[j]
+        j = j - 1
+    arr[j + 1] = key
+  </pre>
+  <h3>Time Complexity : 
+    Best Case: O(n), if array is already sorted. 
+    Worst Case: O(n²), if array is in reverse order. 
+    Average Case: O(n²), if array is randomly ordered.
+  </h3>
+</div>
+<a href="https://www.geeksforgeeks.org/insertion-sort-algorithm/" style="color: white;"> Go to Practice</a>
+<script>
+  async function startSort() {
+    const cards = document.querySelectorAll('.card');
+    const stepBox = document.getElementById('stepBox');
+    stepBox.innerHTML = "<h3>🔍 Steps:</h3>";
+
+    for (let i = 1; i < cards.length; i++) {
+      let key = parseInt(cards[i].textContent);
+      let j = i - 1;
+
+      cards[i].classList.add("highlight");
+      addStep(`Picked card "${key}" to insert into sorted section.`);
+
+      await delay(800);
+
+      while (j >= 0 && parseInt(cards[j].textContent) > key) {
+        addStep(`Compare with "${cards[j].textContent}" → ${key} < ${cards[j].textContent}, so shift "${cards[j].textContent}" to the right.`);
+        await swapCards(j + 1, j);
+        j--;
+        await delay(500);
+      }
+
+      cards[i].classList.remove("highlight");
+      addStep(`Place "${key}" at correct position.\n`);
+      await delay(600);
+    }
+
+    addStep("✅ Sorting Completed!");
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function swapCards(i, j) {
+    const container = document.getElementById('cardContainer');
+    const cards = Array.from(container.children);
+
+    const temp = cards[i].textContent;
+    cards[i].textContent = cards[j].textContent;
+    cards[j].textContent = temp;
+
+    cards[i].classList.add('highlight');
+    cards[j].classList.add('highlight');
+
+    await delay(300);
+
+    cards[i].classList.remove('highlight');
+    cards[j].classList.remove('highlight');
+  }
+
+  function addStep(text) {
+    const stepBox = document.getElementById('stepBox');
+    const p = document.createElement("p");
+    p.innerText = "👉 " + text;
+    stepBox.appendChild(p);
+    stepBox.scrollTop = stepBox.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

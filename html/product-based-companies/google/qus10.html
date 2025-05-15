@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google DSA - Longest Substring</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #8ab4f8;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #8ab4f8;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #669df6;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧠 Google Interview Question</h2>
+    <div class="desc">
+      <strong>Longest Substring Without Repeating Characters</strong><br />
+      Find the length of the longest substring without repeating characters.<br />
+      <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" style="color: #e8eaed;">Go to solution</a>
+    </div>
+
+    <input type="text" id="stringInput" placeholder="Enter a string like: abcabcbb" />
+    <button onclick="longestUniqueSubstring()">🧠 Get Longest Substring</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function longestUniqueSubstring() {
+      const input = document.getElementById('stringInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a string.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let maxLength = 0;
+      let start = 0;
+      const seen = {};
+
+      for (let end = 0; end < input.length; end++) {
+        const char = input[end];
+        if (seen[char] >= start) {
+          start = seen[char] + 1;
+        }
+        seen[char] = end;
+        maxLength = Math.max(maxLength, end - start + 1);
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Length of longest substring: ${maxLength}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

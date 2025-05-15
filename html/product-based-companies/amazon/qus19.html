@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon DSA - Longest Substring Without Repeating Characters</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #334155;
+      color: white;
+    }
+    button {
+      background-color: #22d3ee;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #22d3ee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧩 Amazon Interview Question</h2>
+    <div class="desc">
+      <strong>Longest Substring Without Repeating Characters:</strong><br>
+      Find the length of the longest substring without repeating characters.<br>
+      <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" style="color: #e0e0e0;">Go to solution</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(min(n, m))</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function lengthOfLongestSubstring(s):
+    left = 0
+    maxLength = 0
+    charMap = empty map
+
+    for right from 0 to length of s - 1:
+        if s[right] exists in charMap and charMap[s[right]] >= left:
+            left = charMap[s[right]] + 1  // Move the left pointer to the right of the repeated character
+        charMap[s[right]] = right  // Update the map with the index of the current character
+        maxLength = max(maxLength, right - left + 1)  // Update the max length of the substring
+
+    return maxLength
+      </pre>
+    </div>
+
+    <input type="text" id="stringInput" placeholder="Enter a string like: abcabcbb" />
+    <button onclick="longestSubstring()">✅ Find Longest Substring</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function longestSubstring() {
+      const input = document.getElementById('stringInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a string.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let left = 0;
+      let maxLength = 0;
+      let charMap = {};
+
+      for (let right = 0; right < input.length; right++) {
+        if (charMap[input[right]] >= left) {
+          left = charMap[input[right]] + 1; // Move left pointer
+        }
+
+        charMap[input[right]] = right; // Update the position of the character
+        maxLength = Math.max(maxLength, right - left + 1); // Calculate max length
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Longest substring length: ${maxLength}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

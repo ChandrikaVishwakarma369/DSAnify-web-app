@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Count Odd and Even - Real World</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 60px;
+      height: 90px;
+      background-color: #e293b0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: #1E293B;
+      transition: all 0.5s ease, background-color 0.5s ease;
+    }
+
+    .even {
+      background-color: #00ffff !important;
+    }
+
+    .odd {
+      background-color: #ffc107 !important;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #1E293B;
+      font-weight: bold;
+    }
+
+    .steps-box {
+      margin-top: 30px;
+      background-color: #334155;
+      border-radius: 8px;
+      padding: 15px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .steps-box p {
+      margin: 5px 0;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .pseudocode-box {
+      margin-top: 40px;
+      background-color: #0f172a;
+      padding: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 8px;
+      text-align: left;
+      font-family: monospace;
+      color: #00ffff;
+      box-shadow: 0 0 10px rgba(0,255,255,0.2);
+    }
+
+    .pseudocode-box h3 {
+      margin-top: 0;
+      color: #e0e0e0;
+    }
+
+    .pseudocode-box pre {
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧮 Count Odd and Even Numbers</h1>
+<p>Think of a row of students standing. Count how many have roll numbers that are odd vs even!</p>
+
+<div class="card-container" id="cardContainer">
+  <!-- Numbers from the example -->
+  <div class="card">2</div>
+  <div class="card">3</div>
+  <div class="card">4</div>
+  <div class="card">5</div>
+  <div class="card">6</div>
+</div>
+
+<button onclick="startCounting()">Start Counting</button>
+
+<div class="steps-box" id="stepBox">
+  <h3>🔍 Steps:</h3>
+</div>
+
+<!-- Pseudocode Section -->
+<div class="pseudocode-box">
+  <h3>📌 Pseudocode:</h3>
+  <pre>
+function countOddEven(arr):
+    oddCount = 0
+    evenCount = 0
+
+    for each number in arr:
+        if number % 2 == 0:
+            evenCount++
+        else:
+            oddCount++
+
+    return oddCount, evenCount
+  </pre>
+  <h3>Time Complexity : O(n)</h3>
+</div>
+<a href="https://www.geeksforgeeks.org/count-number-even-odd-elements-array/" style="color: white;"> Go to Practice</a>
+<script>
+  async function startCounting() {
+    const cards = document.querySelectorAll('.card');
+    const stepBox = document.getElementById('stepBox');
+    stepBox.innerHTML = "<h3>🔍 Steps:</h3>";
+
+    let odd = 0;
+    let even = 0;
+
+    for (let i = 0; i < cards.length; i++) {
+      const num = parseInt(cards[i].textContent);
+
+      addStep(`➡️ Checking number: ${num}`);
+
+      if (num % 2 === 0) {
+        even++;
+        cards[i].classList.add('even');
+        addStep(`🟦 ${num} is divisible by 2 (i.e., ${num} % 2 === 0), so it is EVEN.`);
+        addStep(`📊 Even count is now: ${even}`);
+      } else {
+        odd++;
+        cards[i].classList.add('odd');
+        addStep(`🟨 ${num} is NOT divisible by 2 (i.e., ${num} % 2 === 1), so it is ODD.`);
+        addStep(`📊 Odd count is now: ${odd}`);
+      }
+
+      await delay(900);
+    }
+
+    addStep(`✅ Finished checking all numbers.`);
+    addStep(`🔢 Total Odd Numbers: ${odd}`);
+    addStep(`🔢 Total Even Numbers: ${even}`);
+    addStep(`🎉 Counting complete!`);
+  }
+
+  function addStep(text) {
+    const stepBox = document.getElementById('stepBox');
+    const p = document.createElement('p');
+    p.textContent = text;
+    stepBox.appendChild(p);
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+</script>
+
+
+</body>
+</html>

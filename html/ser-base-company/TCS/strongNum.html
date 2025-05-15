@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Strong Number Checker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      overscroll-behavior: none;
+    }
+    h1 {
+      color: #00bcd4;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin: 10px;
+    }
+    input {
+      width: 200px;
+    }
+    button {
+      background-color: #00bcd4;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0097a7;
+    }
+    .step {
+      color: #ffa500;
+      margin-top: 10px;
+    }
+    .box {
+      background-color: #334155;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px auto;
+      width: 80%;
+    }
+    code {
+      color: #7dd3fc;
+      background-color: #0f172a;
+      padding: 5px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #00ffae;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Strong Number Checker</h1>
+
+  <input type="number" id="number" placeholder="Enter a number" />
+  <button onclick="checkStrongNumber()">Check</button>
+
+  <div id="result"></div>
+
+  <div class="box">
+    <h3>📜 Pseudocode:</h3>
+    <code>
+      function isStrongNumber(n):<br>
+      &nbsp;&nbsp;precompute factorials of 0 to 9<br>
+      &nbsp;&nbsp;sum = 0<br>
+      &nbsp;&nbsp;original = n<br>
+      &nbsp;&nbsp;while n > 0:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;digit = n % 10<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;sum += factorial[digit]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;n = n / 10<br>
+      &nbsp;&nbsp;return sum == original
+    </code>
+
+    <h3>⏱️ Time & Space Complexity:</h3>
+    <code>
+      Time: O(d) where d = number of digits<br>
+      Space: O(1) – since factorials of 0–9 are precomputed
+    </code>
+  </div>
+<a href="https://www.geeksforgeeks.org/program-to-check-strong-number/" style="color: white;">Go to Practice</a>
+  <script>
+    const factorial = [1];
+    for (let i = 1; i <= 9; i++) {
+      factorial[i] = factorial[i - 1] * i;
+    }
+
+    function checkStrongNumber() {
+      const num = parseInt(document.getElementById("number").value);
+      let n = num;
+      let sum = 0;
+      const steps = [];
+
+      steps.push(`🔢 Checking if ${num} is a Strong Number...`);
+
+      while (n > 0) {
+        const digit = n % 10;
+        steps.push(`➡️ Digit: ${digit}, ${digit}! = ${factorial[digit]}`);
+        sum += factorial[digit];
+        n = Math.floor(n / 10);
+      }
+
+      steps.push(`🧮 Sum of factorials: ${sum}`);
+
+      if (sum === num) {
+        steps.push(`✅ ${num} is a Strong Number.`);
+      } else {
+        steps.push(`❌ ${num} is NOT a Strong Number.`);
+      }
+
+      document.getElementById("result").innerHTML = steps.map(step => `<div class="step">${step}</div>`).join('');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alien Dictionary Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      overscroll-behavior: none; /* Prevents scroll chaining */
+    }
+    .graph, .queue, .result, .pseudocode {
+      margin-top: 20px;
+      padding: 10px;
+      border: 2px solid cyan;
+      border-radius: 10px;
+    }
+    .highlight {
+      background-color: '#e293b'; /* Removed quotes for valid CSS */
+      color: #1E293B;
+      padding: 3px 5px;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: cyan;
+      color: #1E293B;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Alien Dictionary Visualizer</h1>
+
+  <div>
+    <label>Enter Words (comma-separated): </label><br>
+    <input type="text" id="wordInput" value="wrt,wrf,er,ett,rftt" size="50">
+    <button onclick="start()">Find Order</button>
+  </div>
+
+  <div class="pseudocode">
+    <h3>Pseudocode:</h3>
+    <pre>
+1. Create graph of characters
+2. Compare adjacent words to build edges
+3. Kahn's Algorithm for topological sort:
+   a. Count in-degrees
+   b. Push 0 in-degree nodes to queue
+   c. While queue not empty:
+      - pop node, add to result
+      - reduce in-degree of neighbors
+   d. If result contains all nodes → valid
+      else → return ""
+    </pre>
+    <strong>Time Complexity:</strong>
+    <pre>
+- Let N = number of words, C = number of unique characters, and E = number of edges
+- Building graph: O(N × L) where L = average word length
+- Topological Sort (Kahn's): O(C + E)
+- Overall: O(N × L + C + E)
+    </pre>
+  </div>
+
+  <div class="graph" id="graphDiv"><h3>Graph Edges:</h3></div>
+  <div class="queue" id="queueDiv"><h3>Processing Queue:</h3></div>
+  <!-- <div class="result" id="resultDiv"><h3>Final Order:</h3></div> -->
+<a href="https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/" style="color: white;">Go to Practice</a>
+  <script>
+    function start() {
+      const input = document.getElementById("wordInput").value.split(',').map(w => w.trim());
+      const graph = {};
+      const inDegree = {};
+      const allChars = new Set();
+
+      // Collect all characters
+      for (let word of input) {
+        for (let char of word) {
+          if (!graph[char]) graph[char] = [];
+          if (inDegree[char] === undefined) inDegree[char] = 0;
+          allChars.add(char);
+        }
+      }
+
+      // Build edges
+      for (let i = 0; i < input.length - 1; i++) {
+        const word1 = input[i], word2 = input[i + 1];
+        const minLen = Math.min(word1.length, word2.length);
+        let foundDiff = false;
+
+        for (let j = 0; j < minLen; j++) {
+          const c1 = word1[j];
+          const c2 = word2[j];
+          if (c1 !== c2) {
+            if (!graph[c1].includes(c2)) {
+              graph[c1].push(c2);
+              inDegree[c2]++;
+            }
+            foundDiff = true;
+            break;
+          }
+        }
+
+        // Invalid case
+        if (!foundDiff && word1.length > word2.length) {
+          document.getElementById("resultDiv").innerHTML = "<h3>Final Order:</h3><span class='highlight'>Invalid Order</span>";
+          return;
+        }
+      }
+
+      // Show graph
+      let graphText = "<ul>";
+      for (let char in graph) {
+        graphText += `<li>${char} → ${graph[char].join(', ') || '∅'}</li>`;
+      }
+      graphText += "</ul>";
+      document.getElementById("graphDiv").innerHTML = "<h3>Graph Edges:</h3>" + graphText;
+
+      // Topological sort
+      const queue = [];
+      for (let char of allChars) {
+        if (inDegree[char] === 0) queue.push(char);
+      }
+
+      let result = "";
+      let step = 0;
+
+      document.getElementById("queueDiv").innerHTML = "<h3>Processing Queue:</h3>";
+      document.getElementById("resultDiv").innerHTML = "<h3>Final Order:</h3>";
+
+      function processQueue() {
+        if (queue.length === 0) {
+          if (result.length === allChars.size) {
+            document.getElementById("resultDiv").innerHTML += "<span class='highlight'>" + result + "</span>";
+          } else {
+            document.getElementById("resultDiv").innerHTML += "<span class='highlight'>Invalid Order (Cycle Detected)</span>";
+          }
+          return;
+        }
+
+        const node = queue.shift();
+        result += node;
+        document.getElementById("queueDiv").innerHTML += `<div>Step ${++step}: Process '<span class='highlight'>${node}</span>'</div>`;
+
+        for (let neighbor of graph[node]) {
+          inDegree[neighbor]--;
+          if (inDegree[neighbor] === 0) {
+            queue.push(neighbor);
+          }
+        }
+
+        setTimeout(processQueue, 1000);
+      }
+
+      processQueue();
+    }
+  </script>
+</body>
+</html>

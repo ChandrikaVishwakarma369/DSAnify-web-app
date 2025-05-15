@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Merge Two Sorted Arrays</title>
+  
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔀 Merge Two Sorted Arrays</h2>
+    <div class="desc">
+      <strong>Merge Two Sorted Arrays</strong><br />
+      Given two sorted arrays, merge them into one sorted array.<br />
+      <a href="https://leetcode.com/problems/merge-sorted-array/" style="color: #e8eaed;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="array1Input" placeholder="Enter first sorted array like: [1,2,3]" />
+    <input type="text" id="array2Input" placeholder="Enter second sorted array like: [2,4,6]" />
+    <button onclick="mergeArrays()">🔀 Merge Arrays</button>
+
+    <div id="result" class="output"></div>
+
+    <!-- Time Complexity and Pseudo Code Explanation -->
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>The time complexity is <strong>O(n + m)</strong>, where `n` is the length of the first array and `m` is the length of the second array. This is because we traverse both arrays once.</p>
+
+      <strong>Pseudo Code:</strong><br />
+      <pre>
+function mergeArrays(nums1, nums2):
+    Initialize an empty result array.
+    Initialize two pointers, i = 0, j = 0.
+    
+    while i < len(nums1) and j < len(nums2):
+        if nums1[i] < nums2[j]:
+            Append nums1[i] to result.
+            Increment i.
+        else:
+            Append nums2[j] to result.
+            Increment j.
+
+    Append any remaining elements from nums1 or nums2 to result.
+    Return the result array.
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function mergeArrays() {
+      const array1Input = document.getElementById('array1Input').value.trim();
+      const array2Input = document.getElementById('array2Input').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let nums1, nums2;
+      try {
+        nums1 = JSON.parse(array1Input);
+        nums2 = JSON.parse(array2Input);
+        if (!Array.isArray(nums1) || !Array.isArray(nums2)) throw Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter valid arrays like [1,2,3] and [2,4,6]</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Merge the two sorted arrays
+      let i = 0, j = 0;
+      const merged = [];
+
+      while (i < nums1.length && j < nums2.length) {
+        if (nums1[i] < nums2[j]) {
+          merged.push(nums1[i]);
+          i++;
+        } else {
+          merged.push(nums2[j]);
+          j++;
+        }
+      }
+
+      // Add remaining elements if any
+      while (i < nums1.length) {
+        merged.push(nums1[i]);
+        i++;
+      }
+
+      while (j < nums2.length) {
+        merged.push(nums2[j]);
+        j++;
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Merged Array: [${merged.join(', ')}]</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fixed Point in Array</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overscroll-behavior: none;
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 2rem auto;
+      background-color: #334155;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    h1, h2 {
+      color: cyan;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+    }
+
+    input {
+      background-color: #1e293b;
+      color: #e0e0e0;
+    }
+
+    button {
+      background-color: cyan;
+      color: #1e293b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00ffffaa;
+    }
+
+    .output, .code-block {
+      background-color: #1e293b;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-left: 5px solid cyan;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔎 Fixed Point in Array (arr[i] == i)</h1>
+
+    <h2>📋 Problem:</h2>
+    <div class="code-block">
+Given a sorted array of distinct integers (can include negatives), find the first index where arr[i] == i.
+If not found, return -1.
+    </div>
+
+    <h2>✏️ Input Array (comma separated):</h2>
+    <input id="arrayInput" placeholder="e.g. -10, -5, 0, 3, 7" />
+    <button onclick="findFixedPoint()">Find Fixed Point</button>
+
+    <div id="result" class="output"></div>
+
+    <h2>🧠 Pseudocode:</h2>
+    <div class="code-block">
+function findFixedPoint(arr):
+    for i from 0 to arr.length - 1:
+        if arr[i] == i:
+            return i
+    return -1
+    </div>
+
+    <h2>⏱️ Time & Space Complexity:</h2>
+    <div class="code-block">
+Time Complexity:  O(n)
+Space Complexity: O(1)
+    </div>
+  </div>
+<a href="https://www.geeksforgeeks.org/find-a-fixed-point-in-a-given-array/" style="color: white;">Go to Practice</a>
+  <script>
+    function findFixedPoint() {
+      const input = document.getElementById("arrayInput").value;
+      const result = document.getElementById("result");
+
+      if (!input.trim()) {
+        result.innerHTML = "❌ Please enter an array.";
+        return;
+      }
+
+      const arr = input.split(",").map(Number).filter(n => !isNaN(n));
+
+      if (arr.length === 0) {
+        result.innerHTML = "❌ Invalid input. Please enter valid numbers.";
+        return;
+      }
+
+      let output = `Input Array: [${arr.join(", ")}]\n`;
+      let fixedPoint = -1;
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === i) {
+          fixedPoint = i;
+          break;
+        }
+      }
+
+      output += `\nFixed Point: ${fixedPoint !== -1 ? fixedPoint : "-1 (Not Found)"}`;
+      result.innerHTML = `<pre>${output}</pre>`;
+    }
+  </script>
+</body>
+</html>

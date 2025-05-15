@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Queue Visualizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #1E293B;
+            color: white;
+            margin: 50px;
+            overscroll-behavior: none;
+        }
+        .queue-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            min-height: 50px;
+        }
+        .queue-item {
+            width: 50px;
+            padding: 10px;
+            margin: 5px;
+            text-align: center;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+            background-color: cyan;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #1E293B;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+            text-align: center;
+        }
+        .history {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid white;
+            display: inline-block;
+            text-align: left;
+        }
+        #emptyMessage {
+            margin-top: 10px;
+            font-size: 18px;
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Queue Visualizer</h2>
+    <div class="queue-container" id="queueContainer"></div>
+    <p id="emptyMessage">Queue is empty!</p>
+    <div class="controls">
+        <input type="text" id="queueInput" placeholder="Enter Value">
+        <button id="enqueueBtn">Enqueue</button>
+        <button id="dequeueBtn">Dequeue</button>
+    </div>
+    <div class="history" id="history">
+        <h3>Operations History</h3>
+        <ul id="historyList"></ul>
+    </div>
+    <p><strong>Time Complexity:</strong> Enqueue - O(1), Dequeue - O(1)</p>
+    
+    <script>
+        class Queue {
+            constructor() {
+                this.items = [];
+            }
+
+            enqueue(element) {
+                this.items.push(element);
+                this.logOperation(`Enqueued: ${element}`);
+                this.render();
+            }
+
+            dequeue() {
+                if (this.isEmpty()) {
+                    alert("Queue is empty!");
+                    return null;
+                }
+                let removedElement = this.items.shift();
+                this.logOperation(`Dequeued: ${removedElement}`);
+                this.render();
+            }
+
+            isEmpty() {
+                return this.items.length === 0;
+            }
+
+            render() {
+                const queueContainer = document.getElementById("queueContainer");
+                const emptyMessage = document.getElementById("emptyMessage");
+                queueContainer.innerHTML = "";
+                
+                if (this.isEmpty()) {
+                    emptyMessage.style.display = "block";
+                } else {
+                    emptyMessage.style.display = "none";
+                    this.items.forEach((item) => {
+                        let element = document.createElement("div");
+                        element.classList.add("queue-item");
+                        element.innerText = item;
+                        queueContainer.appendChild(element);
+                    });
+                }
+            }
+
+            logOperation(operation) {
+                const historyList = document.getElementById("historyList");
+                let listItem = document.createElement("li");
+                listItem.innerText = operation;
+                historyList.appendChild(listItem);
+            }
+        }
+
+        const queue = new Queue();
+
+        document.getElementById("enqueueBtn").addEventListener("click", () => {
+            const value = document.getElementById("queueInput").value;
+            if (value) {
+                queue.enqueue(value);
+                document.getElementById("queueInput").value = "";
+            }
+        });
+
+        document.getElementById("dequeueBtn").addEventListener("click", () => {
+            queue.dequeue();
+        });
+    </script>
+</body>
+</html>

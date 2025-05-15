@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swiggy - Two Sum Finder</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 153, 0, 0.2); /* Swiggy orange glow */
+    }
+    h2 {
+      color: #ff5722; /* Swiggy orange */
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #ff5722;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e64a19;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    pre {
+      background-color: #1e1e1e;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍕 Swiggy - Two Sum Finder</h2>
+    <div class="desc">
+      <strong>Find indices of two numbers that add up to a target.</strong><br>
+      <a href="https://leetcode.com/problems/two-sum/" style="color: #ffcc80;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="numsInput" placeholder="Enter array like: [2, 7, 11, 15]" />
+    <input type="number" id="targetInput" placeholder="Enter target like: 9" />
+    <button onclick="findTwoSum()">🎯 Find Two Sum</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> O(n)  
+      <br><strong>Space Complexity:</strong> O(n)
+      <br><br>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function twoSum(nums, target):
+    map = empty hash map
+    for i in range 0 to length of nums:
+        complement = target - nums[i]
+        if complement exists in map:
+            return [map[complement], i]
+        map[nums[i]] = i
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findTwoSum() {
+      const input = document.getElementById('numsInput').value.trim();
+      const target = parseInt(document.getElementById('targetInput').value.trim(), 10);
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let nums;
+      try {
+        nums = JSON.parse(input);
+        if (!Array.isArray(nums)) throw new Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid input. Please enter an array of numbers.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const map = {};
+      for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.hasOwnProperty(complement)) {
+          result.className = 'output valid';
+          result.innerHTML = `✅ <span class="valid">Indices found: [${map[complement]}, ${i}]</span>`;
+          result.style.animation = 'fadeIn 1s forwards';
+          return;
+        }
+        map[nums[i]] = i;
+      }
+
+      result.className = 'output invalid';
+      result.innerHTML = '❌ <span class="invalid">No two numbers add up to the target.</span>';
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

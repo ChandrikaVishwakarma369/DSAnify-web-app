@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find first non-repeating element in a given Array of integers</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background: #1E293B;
+      color: #e0e0e0;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 2rem;
+      overscroll-behavior: none;
+    }
+    h2 {
+      color: #22d3ee;
+    }
+    .queue {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 2rem 0;
+    }
+    .person {
+      padding: 25px 35px;
+      background: #334155;
+      border-radius: 15px;
+      font-weight: bold;
+      font-size: 26px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 0 transparent;
+    }
+
+    /* Status Styles */
+    .checking {
+      background-color: #22d3ee; 
+      color: #fff;
+    }
+    .comparing {
+      background-color: #3b82f6; 
+      color: #000;
+    }
+    .repeated {
+      background-color: #f87171;
+      color: #fff;
+      animation: shake 0.3s ease-in-out;
+    }
+    .unique {
+      background-color: #10b981;
+      color: #fff;
+    }
+
+    button {
+      background-color: cyan;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.1s;
+      margin-top: 1.5rem;
+      /* position: fixed;
+      left: 20%; */
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #message {
+      margin-top: 1.5rem;
+      font-size: 18px;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 10px;
+      display: inline-block;
+      min-width: 300px;
+      /* position: fixed; */
+    }
+    a{
+  color : #e0e0e0;
+}
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      75% { transform: translateX(-3px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🧑‍🤝‍🧑 Find first non-repeating name's Person</h2>
+  <p>Below given an example which shows a real-world example where a QUEUE of Persons and find the first Person which having the non-repeating name.</p>
+
+  <div class="queue" id="queue"></div>
+  <button onclick="next()">Next Step</button>
+  <div id="message">🟢 Click "Next Step" to begin...</div>
+  <a href="https://www.geeksforgeeks.org/non-repeating-element/">Go for solution</a>
+  <script>
+    const people = ['A', 'B', 'A', 'C', 'D', 'B'];
+    const queue = document.getElementById('queue');
+    const message = document.getElementById('message');
+
+    let i = 0, j = 0, found = false;
+
+    // Create elements
+    people.forEach((name, idx) => {
+      const div = document.createElement('div');
+      div.className = 'person';
+      div.innerHTML = `🧍 ${name}`;
+      div.id = 'p' + idx;
+      queue.appendChild(div);
+    });
+
+    function clearClasses() {
+      people.forEach((_, idx) => {
+        const el = document.getElementById('p' + idx);
+        el.classList.remove('checking', 'comparing', 'repeated', 'unique');
+      });
+    }
+
+    function next() {
+      if (found || i >= people.length) {
+        message.textContent = "✅ Process complete. Refresh to try again!";
+        return;
+      }
+
+      clearClasses();
+
+      const current = document.getElementById('p' + i);
+      current.classList.add('checking');
+
+      if (j >= people.length) {
+        current.classList.remove('checking');
+        current.classList.add('unique');
+        message.textContent = `✅ "${people[i]}" is the first Person which having the non-repeating name! 🎉`;
+        found = true;
+        return;
+      }
+
+      if (i !== j) {
+        const comparing = document.getElementById('p' + j);
+        comparing.classList.add('comparing');
+
+        if (people[i] === people[j]) {
+          current.classList.remove('checking');
+          current.classList.add('repeated');
+          message.textContent = `❌ "${people[i]}" person has same name with "${people[j]}" person at position ${j + 1}`;
+          i++;
+          j = 0;
+          return;
+        }
+      }
+
+      message.textContent = `🔍 Comparing "${people[i]}" person with "${people[j]}" person...`;
+      j++;
+    }
+  </script>
+</body>
+</html>

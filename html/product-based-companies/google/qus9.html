@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google DSA - Two Sum</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #8ab4f8;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #8ab4f8;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #669df6;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎯 Google Interview Question</h2>
+    <div class="desc">
+      <strong>Two Sum</strong><br />
+      Given an array of integers, return indices of the two numbers such that they add up to a specific target.<br />
+      <a href="https://leetcode.com/problems/two-sum/" style="color: #e8eaed;">Go to solution</a>
+    </div>
+
+    <input type="text" id="numsInput" placeholder="Enter array and target like: [2,7,11,15],9" />
+    <button onclick="twoSum()">🎯 Find Two Sum</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function twoSum() {
+      const input = document.getElementById('numsInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input.includes(',')) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter an array and target like: [2,7,11,15],9</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const [numsStr, targetStr] = input.split(',');
+      let nums, target;
+
+      try {
+        nums = JSON.parse(numsStr);
+        target = parseInt(targetStr.trim());
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid format. Use: [2,7,11,15],9</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const map = {};
+      for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map[complement] !== undefined) {
+          result.className = 'output valid';
+          result.innerHTML = `✅ <span class="valid">Indices: [${map[complement]}, ${i}]</span>`;
+          result.style.animation = 'fadeIn 1s forwards';
+          return;
+        }
+        map[nums[i]] = i;
+      }
+
+      result.className = 'output invalid';
+      result.innerHTML = '❌ <span class="invalid">No two numbers found with the target sum.</span>';
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

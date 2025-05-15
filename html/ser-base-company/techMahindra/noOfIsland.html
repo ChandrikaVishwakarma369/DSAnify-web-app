@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number of Islands Visualizer</title>
+   <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overscroll-behavior: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 50px);
+      gap: 5px;
+      margin-bottom: 1rem;
+    }
+
+    .cell {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border-radius: 6px;
+    }
+
+    .water {
+      background-color: #0284c7;
+    }
+
+    .land {
+      background-color: #22c55e;
+    }
+
+    .visited {
+      background-color: #facc15 !important;
+      color: black;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #0ea5e9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    pre {
+      background-color: #0f172a;
+      padding: 1rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #e0e0e0;
+      overflow-x: auto;
+    }
+
+    #steps {
+      text-align: left;
+      max-width: 600px;
+      background-color: #0f172a;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🏝️ Number of Islands Visualizer</h2>
+
+  <div class="grid" id="grid"></div>
+
+  <button onclick="countIslands()">Count Islands</button>
+
+  <div id="output"></div>
+
+  <!-- ✅ Step-by-step process log -->
+  <div id="steps"></div>
+
+  <!-- Pseudocode -->
+  <pre><b>🧠 Pseudocode:</b>
+function countIslands(grid):
+    visited = matrix of false
+    count = 0
+
+    for each cell (i, j) in grid:
+        if grid[i][j] == 'L' and not visited[i][j]:
+            DFS(i, j)
+            count += 1
+
+    return count
+
+function DFS(i, j):
+    if i, j are out of bounds or visited or water:
+        return
+    mark visited[i][j] = true
+    call DFS in all 8 directions
+  </pre>
+
+  <!-- Time & Space -->
+  <pre><b>⏱️ Time Complexity:</b> O(n * m)
+<b>🧠 Space Complexity:</b> O(n * m) for visited matrix
+  </pre>
+
+  <a href="https://www.geeksforgeeks.org/find-the-number-of-islands-using-dfs/" style="color: white;">Go to Practice</a>
+  <script>
+    const gridData = [
+      ['L', 'L', 'W', 'W', 'W'],
+      ['W', 'L', 'W', 'W', 'L'],
+      ['L', 'W', 'W', 'L', 'L'],
+      ['W', 'W', 'W', 'W', 'W'],
+      ['L', 'W', 'L', 'L', 'W']
+    ];
+
+    const gridElement = document.getElementById("grid");
+    const stepsElement = document.getElementById("steps");
+
+    function renderGrid(grid, visited) {
+      gridElement.innerHTML = '';
+      for (let i = 0; i < grid.length; i++) {
+        for (let j = 0; j < grid[0].length; j++) {
+          const cell = document.createElement("div");
+          cell.classList.add("cell");
+          if (grid[i][j] === 'L') cell.classList.add("land");
+          else cell.classList.add("water");
+          if (visited[i][j]) cell.classList.add("visited");
+          cell.innerText = grid[i][j];
+          gridElement.appendChild(cell);
+        }
+      }
+    }
+
+    function countIslands() {
+      const rows = gridData.length;
+      const cols = gridData[0].length;
+      const visited = Array.from({ length: rows }, () => Array(cols).fill(false));
+      const stepLogs = [];
+
+      let count = 0;
+
+      function dfs(i, j) {
+        if (
+          i < 0 || j < 0 || i >= rows || j >= cols ||
+          visited[i][j] || gridData[i][j] === 'W'
+        ) return;
+
+        visited[i][j] = true;
+        stepLogs.push(`Visited cell (${i}, ${j})`);
+        renderGrid(gridData, visited);
+
+        const directions = [
+          [0, 1], [1, 0], [0, -1], [-1, 0],
+          [-1, -1], [-1, 1], [1, -1], [1, 1]
+        ];
+
+        for (const [dx, dy] of directions) {
+          dfs(i + dx, j + dy);
+        }
+      }
+
+      for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < cols; j++) {
+          if (gridData[i][j] === 'L' && !visited[i][j]) {
+            stepLogs.push(`Found new island starting at (${i}, ${j})`);
+            dfs(i, j);
+            count++;
+            stepLogs.push(`Completed island #${count}`);
+          }
+        }
+      }
+
+      renderGrid(gridData, visited);
+      document.getElementById("output").innerHTML = `<h3>🌴 Total Islands: ${count}</h3>`;
+      stepsElement.innerHTML = `<h3>🔍 Step-by-Step Process:</h3><ul>${stepLogs.map(step => `<li>${step}</li>`).join('')}</ul>`;
+    }
+
+    // Initial render
+    renderGrid(gridData, Array.from({ length: gridData.length }, () => Array(gridData[0].length).fill(false)));
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google DSA - One Segment of 1's</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #8ab4f8;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #8ab4f8;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #669df6;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+    a {
+      color: #8ab4f8;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔍 Google DSA Practice</h2>
+    <div class="desc">
+      <strong>Check if Binary String Has One Segment of 1's</strong><br />
+      Return true if all the 1’s in the string are in one contiguous block.<br />
+      <a href="https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/" style="color: #e8eaed;">Go to solution
+      
+      </a>
+    </div>
+
+    <input type="text" id="binaryInput" placeholder="Enter binary string e.g. 111000 or 10001" />
+    <button onclick="checkSegment()">✅ Validate Segment</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkSegment() {
+      const input = document.getElementById('binaryInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!/^[01]+$/.test(input)) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid binary string</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const isValid = !input.includes("01") || !input.split("1").slice(1).some(s => s.includes("1"));
+
+      if (isValid) {
+        result.className = 'output valid';
+        result.innerHTML = '✅ <span class="valid">Valid: Only One Segment of 1’s</span>';
+      } else {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid: More than One Segment</span>';
+      }
+
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

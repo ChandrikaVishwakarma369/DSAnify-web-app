@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon DSA Interview - Reverse a Doubly Linked List</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-direction: column;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .highlight {
+      color: #f87171;
+      font-weight: bold;
+      animation: fadeIn 1s ease-in-out;
+    }
+    a {
+      color: #22d3ee;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📌 Amazon Interview Practical Question</h2>
+    <div class="desc">
+      <strong>Reverse a Doubly Linked List</strong><br />
+      Given a doubly linked list, reverse the list. After the list is reversed, print the elements.<br />
+      <a href="https://www.geeksforgeeks.org/reverse-a-doubly-linked-list/" style="color: #e0e0e0;"> Go to solution</a>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="list1" placeholder="Enter doubly linked list (comma separated)" />
+      <button onclick="reverseDoublyLinkedList()">✅ Reverse Doubly Linked List</button>
+    </div>
+
+    <div class="output" id="outputResult"></div>
+  </div>
+
+  <script>
+    // Function to create a doubly linked list from an array
+    function createDoublyLinkedList(arr) {
+      let head = null;
+      let tail = null;
+      for (let value of arr) {
+        const newNode = { value: parseInt(value), next: null, prev: null };
+        if (!head) {
+          head = newNode;
+          tail = head;
+        } else {
+          tail.next = newNode;
+          newNode.prev = tail;
+          tail = tail.next;
+        }
+      }
+      return head;
+    }
+
+    // Function to reverse the doubly linked list
+    function reverseDoublyLinkedList() {
+      const list1Input = document.getElementById('list1').value.trim();
+      const outputResult = document.getElementById('outputResult');
+      outputResult.innerHTML = '';
+
+      if (!list1Input) {
+        alert('Please enter a valid doubly linked list!');
+        return;
+      }
+
+      // Convert input string to array
+      const list1Arr = list1Input.split(',').map(x => x.trim());
+
+      const list1Head = createDoublyLinkedList(list1Arr);
+
+      // Reverse the doubly linked list
+      const reversedList = reverseList(list1Head);
+
+      // Display the result
+      outputResult.innerHTML = `<span class="highlight">Reversed List: ${printList(reversedList)}</span>`;
+    }
+
+    // Function to reverse the doubly linked list
+    function reverseList(head) {
+      if (!head) return null;
+
+      let current = head;
+      let temp = null;
+
+      // Traverse and reverse the pointers
+      while (current) {
+        temp = current.next;
+        current.next = current.prev;
+        current.prev = temp;
+        current = current.prev;
+      }
+
+      // Return the new head (which will be the last node)
+      return temp ? temp.prev : head;
+    }
+
+    // Function to print the doubly linked list
+    function printList(head) {
+      let result = [];
+      let current = head;
+      while (current) {
+        result.push(current.value);
+        current = current.next;
+      }
+      return result.join(' <=> ');
+    }
+  </script>
+</body>
+</html>

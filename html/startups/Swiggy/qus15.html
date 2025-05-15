@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Find the Largest Element</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - Find the Largest Element</h2>
+    <div class="desc">
+      <strong>Find the largest element in the given array:</strong><br>
+      Given an array of integers, return the largest element.<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(1)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function findLargestElement(arr):
+    largest = arr[0]
+    for each element in arr:
+        if element > largest:
+            largest = element
+    return largest
+      </pre>
+    </div>
+
+    <input type="text" id="inputArray" placeholder="Enter array like: [2, 5, 1, 9, 3]" />
+    <button onclick="findLargest()">✅ Find Largest Element</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function findLargest() {
+      const input = document.getElementById('inputArray').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Parse the input string to convert it to an array
+      let arr = [];
+      try {
+        arr = JSON.parse(input);
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid input format. Please enter an array of integers.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Function to find the largest element in the array
+      function findLargestElement(arr) {
+        let largest = arr[0];
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i] > largest) {
+            largest = arr[i];
+          }
+        }
+        return largest;
+      }
+
+      // Get the largest element
+      const largest = findLargestElement(arr);
+      
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">The largest element is: ${largest}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

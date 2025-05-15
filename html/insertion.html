@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="./../11zon_cropped.png">
+  <title>Insertion Sort Animation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+      background-color: #1E293B;
+      color: #e0e0e0;
+    }
+    .bar-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 330px;
+      margin: 20px;
+    }
+    .bar {
+      width: 30px;
+      margin: 2px;
+      background-color: cyan;
+      text-align: center;
+      color: black;
+      position: relative;
+    }
+    .bar span {
+      position: absolute;
+      bottom: -20px;
+      width: 100%;
+      font-size: 12px;
+      color: white;
+    }
+    .controls {
+      margin-bottom: 1px;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #1E293B;
+      color: white;
+      border-radius: 5px;
+    }
+    button:hover {
+      box-shadow: 0px 2px 2px cyan;
+    }
+    #steps {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+    }
+    #complexity {
+      margin-top: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      color: lightgray;
+    }
+    #instruction {
+      margin-top: 10px;
+      font-size: 14px;
+      color: lightgray;
+    }
+    #arrayInput {
+      padding: 6px;
+      width: 200px;
+      border: 1px solid cyan;
+      border-radius: 5px;
+      background-color: #1E293B;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Insertion Sort Animation with User Input</h2>
+  <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas" />
+  <button onclick="resetValues()">Submit Array</button>
+  <div id="instruction">Example: 5,9,3,1,2,8,4,7,6</div>
+  <div class="bar-container" id="barContainer"></div>
+  <div class="controls">
+    <button id="stepButton" onclick="nextStep()">Step</button>
+    <button id="backButton" onclick="prevStep()" disabled>Back</button>
+  </div>
+  <p>Insertion sort is a sorting algorithm that builds a sorted array by inserting each element into its correct place in a sorted sublist.
+  Insertion Sort works by dividing the array into a sorted and an unsorted part. Values from the unsorted part are picked and placed at the correct position in the sorted part. </p>
+  
+  <div id="steps"></div>
+  <div id="complexity">Time Complexity: O(n²)</div>
+
+  <script>
+    let originalValues = [];
+    let values = [];
+    let history = [];
+    let explanations = [];
+    let highlights = [];
+    let stepIndex = 0;
+
+    function resetValues() {
+      const input = document.getElementById("arrayInput").value.trim();
+      originalValues = input.split(",").map(Number).filter(n => !isNaN(n));
+
+      if (originalValues.length === 0) {
+        alert("Please enter a valid array of numbers separated by commas!");
+        return;
+      }
+
+      values = [...originalValues];
+      history = [];
+      explanations = [];
+      highlights = [];
+      stepIndex = 0;
+
+      document.getElementById("steps").innerText = "Click 'Step' to start sorting!";
+      document.getElementById("stepButton").disabled = false;
+      document.getElementById("backButton").disabled = true;
+
+      createBars();
+      generateSteps();
+    }
+
+    function createBars(currentHighlight = {}) {
+      const container = document.getElementById("barContainer");
+      container.innerHTML = "";
+      const maxHeight = Math.max(...values);
+
+      values.forEach((val, index) => {
+        const bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.height =` ${Math.min((val / maxHeight) * 330, 330)}px`;
+        bar.innerHTML = `<span>${val}</span>`;
+
+        if (currentHighlight.insert && currentHighlight.insert.includes(index)) {
+          bar.style.backgroundColor = "gray";
+        } else if (currentHighlight.compare && currentHighlight.compare.includes(index)) {
+          bar.style.backgroundColor = "blue";
+        } else {
+          bar.style.backgroundColor = "cyan";
+        }
+
+        container.appendChild(bar);
+      });
+    }
+
+    function generateSteps() {
+      let tempValues = [...values];
+      const n = tempValues.length;
+
+      for (let i = 1; i < n; i++) {
+        let key = tempValues[i];
+        let j = i - 1;
+
+        explanations.push(`Pick element ${key} at index ${i}.`);
+        history.push([...tempValues]);
+        highlights.push({ compare: [i], insert: [] });
+
+        while (j >= 0 && tempValues[j] > key) {
+          explanations.push(`Compare ${tempValues[j]} and ${key}. Shift ${tempValues[j]} to the right.`);
+          tempValues[j + 1] = tempValues[j];
+          history.push([...tempValues]);
+          highlights.push({ compare: [j], insert: [] });
+          j--;
+        }
+
+        tempValues[j + 1] = key;
+        explanations.push(`Insert ${key} at position ${j + 1}.`);
+        history.push([...tempValues]);
+        highlights.push({ compare: [], insert: [j + 1] });
+      }
+    }
+
+    function nextStep() {
+      if (stepIndex < history.length) {
+        values = history[stepIndex];
+        createBars(highlights[stepIndex]);
+        document.getElementById("steps").innerText = `Step ${stepIndex + 1}: ${explanations[stepIndex]}`;
+        stepIndex++;
+        document.getElementById("backButton").disabled = false;
+        if (stepIndex === history.length) {
+          document.getElementById("steps").innerText = "Sorting Completed!";
+          document.getElementById("stepButton").disabled = true;
+        }
+      }
+    }
+
+    function prevStep() {
+      if (stepIndex > 0) {
+        stepIndex--;
+        values = stepIndex > 0 ? history[stepIndex - 1] : originalValues;
+        createBars(stepIndex > 0 ? highlights[stepIndex - 1] : {});
+        document.getElementById("steps").innerText =
+          stepIndex > 0 ? `Step ${stepIndex}: ${explanations[stepIndex - 1]}` : "Click 'Step' to start sorting!";
+        document.getElementById("stepButton").disabled = false;
+      }
+      if (stepIndex === 0) {
+        document.getElementById("backButton").disabled = true;
+      }
+    }
+  </script>
+</body>
+</html>

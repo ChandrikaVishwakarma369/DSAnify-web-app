@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palindrome Checker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    /* Keyframes for animations */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔄 Palindrome Checker</h2>
+    <div class="desc">
+      <strong>Check if a string is a palindrome:</strong><br />
+      A palindrome is a word, phrase, number, or other sequence of characters that reads the same backward and forward.<br />
+      <p><strong>Time Complexity:</strong> O(n), where n is the length of the input string.</p>
+      <p><strong>Space Complexity:</strong> O(1)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function isPalindrome(str):
+    remove all non-alphanumeric characters
+    convert the string to lowercase
+    compare characters from the beginning and the end
+    return true if they are the same, otherwise false
+      </pre>
+    </div>
+
+    <input type="text" id="inputString" placeholder="Enter a string" />
+    <button onclick="checkPalindrome()">✅ Check Palindrome</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkPalindrome() {
+      const input = document.getElementById('inputString').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Remove all non-alphanumeric characters and convert to lowercase
+      const cleanedString = input.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+
+      // Check if the string is equal to its reverse
+      const isPalindrome = cleanedString === cleanedString.split('').reverse().join('');
+
+      if (isPalindrome) {
+        result.className = 'output valid';
+        result.innerHTML = `✅ <span class="valid">The string is a palindrome!</span>`;
+      } else {
+        result.className = 'output invalid';
+        result.innerHTML = `❌ <span class="invalid">The string is NOT a palindrome!</span>`;
+      }
+
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

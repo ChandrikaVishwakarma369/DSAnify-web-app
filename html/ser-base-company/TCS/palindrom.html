@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Username Fun Fact: Palindrome Checker</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      overscroll-behavior: none;
+    }
+    .card {
+      background-color: #2A3A4B;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+      color: #00FFFF;
+    }
+    .description {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      color: #aac2d1;
+    }
+    .algorithm {
+      font-size: 0.85rem;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: #e0e0e0;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #00FFFF;
+      border-radius: 6px;
+      background: transparent;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+    input::placeholder {
+      color: #aac2d1;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #00FFFF;
+      color: #1E293B;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .char-boxes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .char {
+      border: 2px solid #00FFFF;
+      border-radius: 6px;
+      padding: 0.5rem;
+      margin: 0.25rem;
+      width: 30px;
+      text-align: center;
+      font-weight: bold;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .match {
+      background-color: #00FFAA;
+      color: #1E293B;
+    }
+    .mismatch {
+      background-color: #FF6B6B;
+      color: white;
+    }
+    .result {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+    .algo-steps {
+      max-width: 700px;
+      background-color: #2A3A4B;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #e0e0e0;
+    }
+    .algo-steps h3 {
+      color: #00FFFF;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+    <h1> Check for Palindrome String with real world example</h1><br>
+  <div class="card">
+    <h1>🔍 Palindrome Animation</h1>
+    <p class="description">
+      After sanitizing the username, characters are compared using left and right pointers. If all characters match, the string is a palindrome.
+    </p>
+    <p class="algorithm">Algorithm: Two-Pointer Approach (O(n) time)</p>
+    <input id="username" placeholder="Enter username" />
+    <button onclick="startAnimation()">Start Check</button>
+    <div id="charDisplay" class="char-boxes"></div>
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="algo-steps">
+    <h3>🧠 Algorithm: Two-Pointer Approach</h3>
+    <ol>
+      <li>Clean the input (remove spaces, symbols, and convert to lowercase).</li>
+      <li>Set two pointers: one at the start, one at the end.</li>
+      <li>Compare characters at both pointers:
+        <ul>
+          <li>If they match, move both pointers inward.</li>
+          <li>If they don't match, it's not a palindrome.</li>
+        </ul>
+      </li>
+      <li>If all pairs match, the string is a palindrome.</li>
+    </ol>
+  </div>
+      <a href="https://www.geeksforgeeks.org/program-print-palindromes-given-range/" style="color: white;">Go to Practice</a>
+
+  <script>
+    let chars = [];
+    let left = 0, right = 0, interval;
+
+    function startAnimation() {
+      const input = document.getElementById('username').value.trim();
+      const result = document.getElementById('result');
+      if (!input) {
+        result.textContent = "Please enter a username.";
+        return;
+      }
+
+      const clean = input.toLowerCase().replace(/[^a-z0-9]/g, '');
+      chars = clean.split('');
+      left = 0;
+      right = chars.length - 1;
+      result.textContent = '';
+
+      const display = document.getElementById('charDisplay');
+      display.innerHTML = chars.map(c => `<span class='char'>${c}</span>`).join('');
+
+      clearInterval(interval);
+      interval = setInterval(compareStep, 800);
+    }
+
+    function compareStep() {
+      if (left >= right) {
+        clearInterval(interval);
+        document.getElementById('result').textContent = "✅ It's a Palindrome!";
+        return;
+      }
+
+      const boxes = document.querySelectorAll('.char');
+      if (chars[left] === chars[right]) {
+        boxes[left].classList.add('match');
+        boxes[right].classList.add('match');
+      } else {
+        boxes[left].classList.add('mismatch');
+        boxes[right].classList.add('mismatch');
+        clearInterval(interval);
+        document.getElementById('result').textContent = "❌ Not a Palindrome.";
+        return;
+      }
+      left++;
+      right--;
+    }
+  </script>
+</body>
+</html>

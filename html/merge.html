@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="./../11zon_cropped.png">
+  <title>Merge Sort Animation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+      background-color: #1E293B;
+      color: #e0e0e0;
+    }
+    .bar-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 330px;
+      margin: 20px;
+    }
+    .bar {
+      width: 30px;
+      margin: 2px;
+      background-color: cyan;
+      text-align: center;
+      color: black;
+      position: relative;
+    }
+    .bar span {
+      position: absolute;
+      bottom: -20px;
+      width: 100%;
+      font-size: 12px;
+      color: white;
+    }
+    .controls {
+      margin-bottom: 1px;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #1E293B;
+      color: white;
+      border-radius: 5px;
+    }
+    button:hover {
+      box-shadow: 0px 2px 2px cyan;
+    }
+    #steps {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #complexity {
+      margin-top: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      color: lightgray;
+    }
+    #instruction {
+      margin-top: 10px;
+      font-size: 14px;
+      color: lightgray;
+    }
+    #arrayInput {
+      padding: 6px;
+      width: 200px;
+      border: 1px solid cyan;
+      border-radius: 5px;
+      background-color: #1E293B;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Merge Sort Animation with User Input</h2>
+  <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas" />
+  <button onclick="resetValues()">Submit Array</button>
+  <div id="instruction">Example: 6,3,8,10,1,5,4</div>
+  <div class="bar-container" id="barContainer"></div>
+  <div class="controls">
+    <button id="stepButton" onclick="nextStep()">Step</button>
+    <button id="backButton" onclick="prevStep()" disabled>Back</button>
+  </div>
+  <p>Merge sort is a powerful and efficient sorting algorithm that operates using a divide-and-conquer approach. It works by repeatedly dividing the input array into smaller subarrays, sorting each subarray, and then merging the sorted subarrays back together until a single sorted array is produced. </p>
+  <div id="steps"></div>
+  <div id="complexity">Time Complexity: O(n log n)</div>
+
+  <script>
+    let originalValues = [];
+    let values = [];
+    let history = [];
+    let explanations = [];
+    let highlights = [];
+    let stepIndex = 0;
+
+    function resetValues() {
+      const input = document.getElementById("arrayInput").value.trim();
+      originalValues = input.split(",").map(Number).filter(n => !isNaN(n));
+
+      if (originalValues.length === 0) {
+        alert("Please enter a valid array of numbers separated by commas!");
+        return;
+      }
+
+      values = [...originalValues];
+      history = [];
+      explanations = [];
+      highlights = [];
+      stepIndex = 0;
+
+      document.getElementById("steps").innerText = "Click 'Step' to start sorting!";
+      document.getElementById("stepButton").disabled = false;
+      document.getElementById("backButton").disabled = true;
+
+      createBars();
+      generateMergeSortSteps(values, 0);
+    }
+
+    function createBars(currentHighlight = {}) {
+      const container = document.getElementById("barContainer");
+      container.innerHTML = "";
+      const maxHeight = Math.max(...values);
+
+      values.forEach((val, index) => {
+        const bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.height = `${Math.min((val / maxHeight) * 330, 330)}px`;
+        bar.innerHTML =` <span>${val}</span>`;
+
+        if (currentHighlight.merge && currentHighlight.merge.includes(index)) {
+          bar.style.backgroundColor = "gray";
+        } else if (currentHighlight.compare && currentHighlight.compare.includes(index)) {
+          bar.style.backgroundColor = "blue";
+        } else {
+          bar.style.backgroundColor = "cyan";
+        }
+
+        container.appendChild(bar);
+      });
+    }
+
+    function generateMergeSortSteps(arr, startIndex) {
+      const temp = [...arr];
+      function mergeSort(arr, l, r) {
+        if (l >= r) return;
+
+        const m = Math.floor((l + r) / 2);
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+      }
+
+      function merge(arr, l, m, r) {
+        let left = arr.slice(l, m + 1);
+        let right = arr.slice(m + 1, r + 1);
+        let i = 0, j = 0, k = l;
+
+        while (i < left.length && j < right.length) {
+          explanations.push(`Comparing ${left[i]} and ${right[j]}`);
+          history.push([...arr]);
+          highlights.push({ compare: [k] });
+
+          if (left[i] <= right[j]) {
+            arr[k] = left[i];
+            i++;
+          } else {
+            arr[k] = right[j];
+            j++;
+          }
+          explanations.push(`Inserting ${arr[k]} at position ${k}`);
+          history.push([...arr]);
+          highlights.push({ merge: [k] });
+          k++;
+        }
+
+        while (i < left.length) {
+          arr[k] = left[i];
+          explanations.push(`Inserting remaining ${left[i]} at position ${k}`);
+          history.push([...arr]);
+          highlights.push({ merge: [k] });
+          i++;
+          k++;
+        }
+
+        while (j < right.length) {
+          arr[k] = right[j];
+          explanations.push(`Inserting remaining ${right[j]} at position ${k}`);
+          history.push([...arr]);
+          highlights.push({ merge: [k] });
+          j++;
+          k++;
+        }
+      }
+
+      mergeSort(temp, 0, temp.length - 1);
+    }
+
+    function nextStep() {
+      if (stepIndex < history.length) {
+        values = history[stepIndex];
+        createBars(highlights[stepIndex]);
+        document.getElementById("steps").innerText = `Step ${stepIndex + 1}: ${explanations[stepIndex]}`;
+        stepIndex++;
+        document.getElementById("backButton").disabled = false;
+        if (stepIndex === history.length) {
+          document.getElementById("steps").innerText = "Sorting Completed!";
+          document.getElementById("stepButton").disabled = true;
+        }
+      }
+    }
+
+    function prevStep() {
+      if (stepIndex > 0) {
+        stepIndex--;
+        values = stepIndex > 0 ? history[stepIndex - 1] : originalValues;
+        createBars(stepIndex > 0 ? highlights[stepIndex - 1] : {});
+        document.getElementById("steps").innerText =
+          stepIndex > 0 ? `Step ${stepIndex}: ${explanations[stepIndex - 1]} `: "Click 'Step' to start sorting!";
+        document.getElementById("stepButton").disabled = false;
+      }
+      if (stepIndex === 0) {
+        document.getElementById("backButton").disabled = true;
+      }
+    }
+  </script>
+</body>
+</html>

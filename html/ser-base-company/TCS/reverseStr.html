@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reverse Visualizer with Algo Steps</title>
+   <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1e293b;
+      color: #e0e0e0;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 2rem;
+      overscroll-behavior: none;
+    }
+
+    h1 {
+      color: #00ffff;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #container {
+      margin-top: 2rem;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      width: 50px;
+      height: 50px;
+      background-color: #334155;
+      color: #00ffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.5s ease;
+    }
+
+    .swapping {
+      transform: translateY(-20px);
+      background-color: #00bcd4;
+    }
+
+    #algo, #explanation {
+      margin-top: 2rem;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #0f172a;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      line-height: 1.6;
+      border-left: 5px solid #00ffff;
+    }
+
+    .step {
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .algo-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #00ffff;
+      text-align: center;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔁 Reverse string with real world example </h1>
+  <input type="text" id="nameInput" placeholder="Enter your name..." />
+  <button onclick="startAnimation()">Visualize</button>
+
+  <div id="container"></div>
+
+  <!-- Static Algorithm Section -->
+  <div id="explanation">
+    <div class="algo-title">📘 Algorithm to Reverse a String</div>
+    <ul>
+      <li>1. Split the string into a character array.</li>
+      <li>2. Use two pointers: one at the start, one at the end.</li>
+      <li>3. Swap the characters at both pointers.</li>
+      <li>4. Move the start pointer forward and end pointer backward.</li>
+      <li>5. Repeat until the start pointer is greater than or equal to end.</li>
+      <li>Time Complexity : O(n)</li>
+    </ul>
+    <p><span class="highlight">Goal:</span> Swap characters step-by-step to get the reversed string.</p>
+  </div>
+  <!-- Dynamic Animation + Algo Steps -->
+  <div id="algo"></div>
+  <a href="https://www.geeksforgeeks.org/reverse-a-string-in-java/" style="color: white;">Go to Practice</a>
+  <script>
+    async function startAnimation() {
+      const name = document.getElementById('nameInput').value.trim();
+      const container = document.getElementById('container');
+      const algo = document.getElementById('algo');
+      container.innerHTML = '';
+      algo.innerHTML = '';
+
+      if (name === '') {
+        alert("Please enter a name.");
+        return;
+      }
+
+      let letters = name.split('');
+
+      // Step 1: Show original characters in boxes
+      letters.forEach(char => {
+        const box = document.createElement('div');
+        box.className = 'box';
+        box.textContent = char;
+        container.appendChild(box);
+      });
+
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // Step 2: Start two pointer animation
+      let boxes = document.querySelectorAll('.box');
+      let i = 0;
+      let j = boxes.length - 1;
+      let stepCount = 1;
+
+      while (i < j) {
+        boxes[i].classList.add('swapping');
+        boxes[j].classList.add('swapping');
+
+        // Show algo step on screen
+        let step = document.createElement('div');
+        step.className = 'step';
+        step.innerHTML = `<span class="highlight">Step ${stepCount++}:</span> Swapping <strong>'${boxes[i].textContent}'</strong> at position ${i + 1} with <strong>'${boxes[j].textContent}'</strong> at position ${j + 1}`;
+        algo.appendChild(step);
+        algo.scrollTop = algo.scrollHeight;
+
+        await new Promise(resolve => setTimeout(resolve, 800));
+
+        // Swap the text content of the boxes
+        let temp = boxes[i].textContent;
+        boxes[i].textContent = boxes[j].textContent;
+        boxes[j].textContent = temp;
+
+        boxes[i].classList.remove('swapping');
+        boxes[j].classList.remove('swapping');
+
+        i++;
+        j--;
+
+        await new Promise(resolve => setTimeout(resolve, 400));
+      }
+
+      // Final Step shown
+      let final = document.createElement('div');
+      final.className = 'step';
+      final.innerHTML = `<span class="highlight">✅ Done:</span> Your name has been successfully reversed!`;
+      algo.appendChild(final);
+    }
+  </script>
+
+</body>
+</html>

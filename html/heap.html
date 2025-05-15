@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Heap Visualizer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.4/d3.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #1E293B;
+            color: white;
+            margin: 40px;
+            overscroll-behavior: none;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 15px;
+            margin: 2px;
+            text-align: center;
+        }
+        button {
+            background-color: #1E293B;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        #step-log {
+            font-size: 18px;
+            margin-top: 10px;
+            color: lightgray;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 2px solid black;
+        }
+        svg {
+            width: 100%;
+            height: 600px;
+            background-color: #1E293B;
+            display: block;
+            margin: auto;
+        }
+        .node {
+            fill: cyan;
+           
+        }
+        .link {
+            stroke: lightgray;
+            stroke-width: 2px;
+        }
+        text {
+            fill: black;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Heap Visualizer</h2>
+    <div class="controls">
+        <input type="number" id="heapInput" placeholder="Enter Number">
+        <button onclick="insertNode()">Insert</button>
+        <button onclick="deleteNode()">Delete Min</button>
+    </div>
+    
+    <div id="step-log">Step 1: Waiting for input...</div> 
+
+    <svg id="tree"></svg>
+
+    <script>
+        class MinHeap {
+            constructor() {
+                this.heap = [];
+            }
+
+            insert(value) {
+                this.heap.push(value);
+                this.bubbleUp();
+                updateStep(`Inserted ${value} into heap`);
+                updateTree();
+            }
+
+            bubbleUp() {
+                let index = this.heap.length - 1;
+                while (index > 0) {
+                    let parentIndex = Math.floor((index - 1) / 2);
+                    if (this.heap[parentIndex] <= this.heap[index]) break;
+                    [this.heap[parentIndex], this.heap[index]] = [this.heap[index], this.heap[parentIndex]];
+                    index = parentIndex;
+                }
+            }
+
+            deleteMin() {
+                if (this.heap.length === 0) {
+                    updateStep("Heap is empty! Cannot delete.");
+                    return;
+                }
+                let min = this.heap[0];
+                this.heap[0] = this.heap.pop();
+                this.bubbleDown(0);
+                updateStep(`Deleted ${min} from heap`);
+                updateTree();
+            }
+
+            bubbleDown(index) {
+                let left = 2 * index + 1;
+                let right = 2 * index + 2;
+                let smallest = index;
+
+                if (left < this.heap.length && this.heap[left] < this.heap[smallest]) smallest = left;
+                if (right < this.heap.length && this.heap[right] < this.heap[smallest]) smallest = right;
+
+                if (smallest !== index) {
+                    [this.heap[index], this.heap[smallest]] = [this.heap[smallest], this.heap[index]];
+                    this.bubbleDown(smallest);
+                }
+            }
+        }
+
+        const heap = new MinHeap();
+        let stepCounter = 1; // Track step numbers
+
+        function insertNode() {
+            const value = parseInt(document.getElementById("heapInput").value);
+            if (!isNaN(value)) {
+                heap.insert(value);
+                document.getElementById("heapInput").value = "";
+            }
+        }
+
+        function deleteNode() {
+            heap.deleteMin();
+        }
+
+        function updateStep(message) {
+            document.getElementById("step-log").textContent = `Step ${stepCounter}: ${message}`;
+            stepCounter++; // Increment step number
+        }
+
+        function updateTree() {
+            d3.select("#tree").selectAll("*").remove();
+            if (heap.heap.length === 0) return;
+
+            const svg = d3.select("#tree");
+            const width = window.innerWidth;
+            const height = 600;
+            const treeLayout = d3.tree().size([width - 200, height - 250]); // Adjusted size
+
+            const root = d3.hierarchy({ value: heap.heap[0], children: getChildren(0) }, d => d.children);
+            const treeData = treeLayout(root);
+
+            const links = treeData.links();
+            const nodes = treeData.descendants();
+
+            svg.selectAll(".link")
+                .data(links)
+                .enter().append("line")
+                .attr("class", "link")
+                .attr("x1", d => d.source.x)
+                .attr("y1", d => d.source.y + 50) // Adjust Y position for better visibility
+                .attr("x2", d => d.target.x)
+                .attr("y2", d => d.target.y + 50);
+
+            svg.selectAll(".node")
+                .data(nodes)
+                .enter().append("circle")
+                .attr("class", "node")
+                .attr("cx", d => d.x)
+                .attr("cy", d => d.y + 50) // Shift down for visibility
+                .attr("r", 20);
+
+            svg.selectAll(".text")
+                .data(nodes)
+                .enter().append("text")
+                .attr("x", d => d.x)
+                .attr("y", d => d.y + 55) // Position text clearly
+                .attr("text-anchor", "middle")
+                .attr("fill", "black")
+                .attr("font-size", "16px")
+                .text(d => d.data.value);
+        }
+
+        function getChildren(index) {
+            let children = [];
+            let left = 2 * index + 1;
+            let right = 2 * index + 2;
+
+            if (left < heap.heap.length) children.push({ value: heap.heap[left], children: getChildren(left) });
+            if (right < heap.heap.length) children.push({ value: heap.heap[right], children: getChildren(right) });
+
+            return children;
+        }
+    </script>
+</body>
+</html>

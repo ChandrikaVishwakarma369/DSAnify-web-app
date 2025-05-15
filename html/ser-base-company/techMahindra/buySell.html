@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Buy and Sell – Multiple Transactions</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      overscroll-behavior: none;
+    }
+
+    .price-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .day-box {
+      background-color: #334155;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      width: 80px;
+      transition: transform 0.2s ease;
+    }
+
+    .highlight {
+      background-color: #22d3ee;
+      color: #000;
+      transform: scale(1.1);
+      border-color: #0ea5e9;
+    }
+
+    .profit-box {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #4ade80;
+    }
+
+    .step-explanation {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #facc15;
+      min-height: 50px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #22d3ee;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .explanation {
+      margin-top: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #0f172a;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      text-align: left;
+    }
+
+    .explanation h3 {
+      margin-top: 0;
+      color: cyan;
+    }
+
+    a {
+      color: #22d3ee;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📈 Stock Buy & Sell – Multiple Transactions</h1>
+
+  <div class="price-container" id="priceContainer"></div>
+  <button onclick="nextStep()">Next Step</button>
+
+  <div class="profit-box" id="profitText">Total Profit: ₹0</div>
+  <div class="step-explanation" id="stepExplanation"></div>
+
+  <div class="explanation">
+    <h3>🧠 Logic:</h3>
+    <p>
+      Whenever <strong>price[i] > price[i-1]</strong>, buy on (i-1) and sell on i.<br>
+      Add <strong>price[i] - price[i-1]</strong> to profit.
+    </p>
+
+    <h3>📝 Pseudocode:</h3>
+    <pre>
+function maxProfit(prices):
+    profit = 0
+    for i = 1 to prices.length - 1:
+        if prices[i] > prices[i-1]:
+            profit += prices[i] - prices[i-1]
+    return profit
+    </pre>
+
+    <p>⏱️ <strong>Time Complexity:</strong> O(n)</p>
+  </div>
+  <a href="https://www.geeksforgeeks.org/stock-buy-sell/" style="color: white;">Go to Practice</a>
+
+  <script>
+    const prices = [100, 180, 260, 310, 40, 535, 695];
+    let step = 1;
+    let totalProfit = 0;
+
+    const container = document.getElementById('priceContainer');
+    const profitText = document.getElementById('profitText');
+    const stepExplanation = document.getElementById('stepExplanation');
+
+    // Render price boxes
+    prices.forEach((price, index) => {
+      const box = document.createElement('div');
+      box.className = 'day-box';
+      box.id = `day-${index}`;
+      box.innerHTML = `<div><strong>Day ${index + 1}</strong></div>₹${price}`;
+      container.appendChild(box);
+    });
+
+    function nextStep() {
+      if (step >= prices.length) {
+        stepExplanation.innerText = `✅ All steps completed! Final Total Profit: ₹${totalProfit}`;
+        return;
+      }
+
+      // Remove previous highlights
+      prices.forEach((_, i) => {
+        document.getElementById(`day-${i}`).classList.remove('highlight');
+      });
+
+      // Highlight current days
+      document.getElementById(`day-${step - 1}`).classList.add('highlight');
+      document.getElementById(`day-${step}`).classList.add('highlight');
+
+      const prev = prices[step - 1];
+      const curr = prices[step];
+
+      if (curr > prev) {
+        const profit = curr - prev;
+        totalProfit += profit;
+        stepExplanation.innerText = `📈 Day ${step} > Day ${step - 1}: ₹${curr} > ₹${prev} → Buy on Day ${step}, Sell on Day ${step + 1} → Profit: ₹${profit}`;
+      } else {
+        stepExplanation.innerText = `⚠️ Day ${step} ≤ Day ${step - 1}: ₹${curr} ≤ ₹${prev} → No Transaction`;
+      }
+
+      profitText.innerHTML = `Total Profit: ₹${totalProfit}`;
+      step++;
+    }
+  </script>
+</body>
+</html>

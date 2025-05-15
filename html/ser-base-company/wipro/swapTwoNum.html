@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Swap Two Numbers Without Third Variable</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overscroll-behavior: none;
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 2rem auto;
+      background-color: #334155;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    h1, h2 {
+      color: cyan;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+    }
+
+    input {
+      background-color: #1e293b;
+      color: #e0e0e0;
+    }
+
+    button {
+      background-color: cyan;
+      color: #1e293b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00ffffaa;
+    }
+
+    .output, .code-block {
+      background-color: #1e293b;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-left: 5px solid cyan;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Swap Two Numbers Without Using Third Variable</h1>
+
+    <h2>📋 Problem:</h2>
+    <div class="code-block">
+Given two integers a and b, swap them without using a third variable.
+    </div>
+
+    <h2>🔢 Enter Values:</h2>
+    <input type="number" id="aInput" placeholder="Enter value of a">
+    <input type="number" id="bInput" placeholder="Enter value of b">
+    <button onclick="swapValues()">Swap Values</button>
+
+    <div id="result" class="output"></div>
+
+    <h2>🧠 Pseudocode:</h2>
+    <div class="code-block">
+function swap(a, b):
+    a = a + b
+    b = a - b
+    a = a - b
+    return a, b
+    </div>
+
+    <h2>⏱️ Time & Space Complexity:</h2>
+    <div class="code-block">
+Time Complexity:  O(1)
+Space Complexity: O(1)
+    </div>
+  </div>
+<a href="https://www.geeksforgeeks.org/swap-two-numbers-without-using-temporary-variable/" style="color: white;">Go to Practice</a>
+  <script>
+    function swapValues() {
+      let a = parseInt(document.getElementById("aInput").value);
+      let b = parseInt(document.getElementById("bInput").value);
+      let output = document.getElementById("result");
+
+      if (isNaN(a) || isNaN(b)) {
+        output.innerHTML = "❌ Please enter valid numbers for both a and b.";
+        return;
+      }
+
+      let steps = `Original values: a = ${a}, b = ${b}\n\n`;
+      a = a + b;
+      steps += `Step 1: a = a + b = ${a}\n`;
+      b = a - b;
+      steps += `Step 2: b = a - b = ${b}\n`;
+      a = a - b;
+      steps += `Step 3: a = a - b = ${a}\n\n`;
+
+      steps += `✅ Final values: a = ${a}, b = ${b}`;
+
+      output.innerHTML = `<pre>${steps}</pre>`;
+    }
+  </script>
+</body>
+</html>

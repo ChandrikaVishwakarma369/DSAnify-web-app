@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon DSA Interview - Linked List Intersection</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-direction: column;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .highlight {
+      color: #f87171;
+      font-weight: bold;
+    }
+    a {
+      color: #22d3ee;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📌 Amazon Interview Practical Question</h2>
+    <div class="desc">
+      <strong>Find the Intersection Point of Two Linked Lists</strong><br />
+      Given two singly linked lists, find the node where they intersect. If they do not intersect, return `null`.<br />
+      <a href="https://www.geeksforgeeks.org/find-the-point-of-intersection-of-two-linked-lists/" style="color: #e0e0e0;"> Go to solution
+       
+      </a>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="list1" placeholder="Enter first linked list (comma separated)" />
+      <input type="text" id="list2" placeholder="Enter second linked list (comma separated)" />
+      <button onclick="findIntersection()">✅ Find Intersection Point</button>
+    </div>
+
+    <div class="output" id="outputResult"></div>
+  </div>
+
+  <script>
+    // Function to create a linked list from an array
+    function createLinkedList(arr) {
+      let head = null;
+      let tail = null;
+      for (let value of arr) {
+        const newNode = { value: parseInt(value), next: null };
+        if (!head) {
+          head = newNode;
+          tail = head;
+        } else {
+          tail.next = newNode;
+          tail = tail.next;
+        }
+      }
+      return head;
+    }
+
+    // Function to find the intersection point of two linked lists
+    function findIntersection() {
+      const list1Input = document.getElementById('list1').value.trim();
+      const list2Input = document.getElementById('list2').value.trim();
+      const outputResult = document.getElementById('outputResult');
+      outputResult.innerHTML = '';
+
+      if (!list1Input || !list2Input) {
+        alert('Please enter valid linked lists!');
+        return;
+      }
+
+      // Convert input strings to arrays
+      const list1Arr = list1Input.split(',').map(x => x.trim());
+      const list2Arr = list2Input.split(',').map(x => x.trim());
+
+      const list1Head = createLinkedList(list1Arr);
+      const list2Head = createLinkedList(list2Arr);
+
+      // Find the intersection point of two linked lists
+      let intersection = getIntersection(list1Head, list2Head);
+
+      if (intersection) {
+        outputResult.innerHTML = `<span class="highlight">Intersection Point: ${intersection.value}</span>`;
+      } else {
+        outputResult.innerHTML = '<span class="highlight">No Intersection Point</span>';
+      }
+    }
+
+    // Function to find intersection point using two pointers approach
+    function getIntersection(list1, list2) {
+      if (!list1 || !list2) return null;
+
+      let ptr1 = list1;
+      let ptr2 = list2;
+
+      while (ptr1 !== ptr2) {
+        ptr1 = ptr1 ? ptr1.next : list2;
+        ptr2 = ptr2 ? ptr2.next : list1;
+      }
+
+      return ptr1; // Either intersection node or null
+    }
+  </script>
+</body>
+</html>

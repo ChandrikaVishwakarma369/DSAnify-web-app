@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Singly Linked List Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            overscroll-behavior: none;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #1E293B;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        .list-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+            margin-top: 20px;
+            position: relative;
+        }
+        .list-item {
+            padding: 10px;
+            margin: 5px;
+            background-color: cyan;
+            color: black;
+            border-radius: 5px;
+            font-size: 18px;
+            width: 50px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.5s ease-in-out;
+        }
+        .arrow {
+            font-size: 24px;
+            color: white;
+            margin: 0 10px;
+        }
+        #log {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #334155;
+            border-radius: 5px;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #timeComplexity {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #475569;
+            border-radius: 5px;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Singly Linked List Visualization</h2>
+    <div class="controls">
+        <button onclick="startVisualization()">Start</button>
+        <button onclick="addNode()">Add Node</button>
+        <button onclick="removeNode()">Remove Node</button>
+    </div>
+    <div class="list-container" id="listContainer"></div>
+    <div id="log">Click "Start" to visualize the list.</div>
+    <div id="timeComplexity">Time Complexity: -</div>
+
+    <script>
+        let list = [10, 20, 30, 40, 50]; // Initial linked list
+
+        // Function to start visualization
+        function startVisualization() {
+            renderList();
+            updateLog("Visualization started. Current list: " + list.join(" → "));
+            updateTimeComplexity("O(n)"); // Rendering takes O(n)
+        }
+
+        // Function to render the linked list
+        function renderList() {
+            const container = document.getElementById("listContainer");
+            container.innerHTML = ""; // Clear previous list
+
+            list.forEach((item, index) => {
+                const div = document.createElement("div");
+                div.classList.add("list-item");
+                div.textContent = item;
+                container.appendChild(div);
+                
+                if (index < list.length - 1) { 
+                    const arrow = document.createElement("span");
+                    arrow.classList.add("arrow");
+                    arrow.innerHTML = "→";
+                    container.appendChild(arrow);
+                }
+            });
+        }
+
+        // Function to add a node
+        function addNode() {
+            const newValue = Math.floor(Math.random() * 100) + 1; // Generate a random number
+            list.push(newValue); // O(1) operation in array
+            renderList(); // O(n) to re-render the list
+            updateLog(`Added node ${newValue}. Current list: ` + list.join(" → "));
+            updateTimeComplexity("O(n)"); // Since we re-render
+        }
+
+        // Function to remove a node
+        function removeNode() {
+            if (list.length > 0) {
+                let removedValue = list.pop(); // O(1) operation in array
+                renderList(); // O(n) to re-render the list
+                updateLog(`Removed node ${removedValue}. Current list: ` + (list.length ? list.join(" → ") : "Empty"));
+                updateTimeComplexity("O(n)"); // Since we re-render
+            } else {
+                updateLog("No nodes to remove!");
+                updateTimeComplexity("-");
+            }
+        }
+
+        // Function to update log messages
+        function updateLog(message) {
+            document.getElementById("log").innerText = message;
+        }
+
+        // Function to update time complexity dynamically
+        function updateTimeComplexity(complexity) {
+            document.getElementById("timeComplexity").innerText = "Time Complexity: " + complexity;
+        }
+    </script>
+</body>
+</html>

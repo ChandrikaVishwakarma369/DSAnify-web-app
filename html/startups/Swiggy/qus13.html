@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Anagram Checker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - Anagram Checker</h2>
+    <div class="desc">
+      <strong>Check if two strings are anagrams:</strong><br>
+      Two strings are anagrams if they contain the same characters with the same frequency, but possibly in a different order.<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(n)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function areAnagrams(str1, str2):
+    if length of str1 != length of str2:
+        return false
+    create a frequency count for both strings
+    for each character in str1:
+        increment the count in frequency for str1
+    for each character in str2:
+        decrement the count in frequency for str2
+    if all counts are 0:
+        return true
+    return false
+      </pre>
+    </div>
+
+    <input type="text" id="inputStr1" placeholder="Enter first string" />
+    <input type="text" id="inputStr2" placeholder="Enter second string" />
+    <button onclick="checkAnagram()">✅ Check Anagram</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkAnagram() {
+      const str1 = document.getElementById('inputStr1').value.trim();
+      const str2 = document.getElementById('inputStr2').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Function to check if two strings are anagrams
+      function areAnagrams(str1, str2) {
+        if (str1.length !== str2.length) {
+          return false;
+        }
+
+        const frequencyCount = {};
+
+        // Count frequency of characters in str1
+        for (let char of str1) {
+          frequencyCount[char] = (frequencyCount[char] || 0) + 1;
+        }
+
+        // Decrease frequency count for characters in str2
+        for (let char of str2) {
+          if (!frequencyCount[char]) {
+            return false;
+          }
+          frequencyCount[char] -= 1;
+        }
+
+        // If all counts are 0, the strings are anagrams
+        for (let count in frequencyCount) {
+          if (frequencyCount[count] !== 0) {
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      const isAnagram = areAnagrams(str1, str2);
+
+      // Display the result
+      result.className = 'output valid';
+      if (isAnagram) {
+        result.innerHTML = `✅ <span class="valid">The strings are anagrams!</span>`;
+      } else {
+        result.innerHTML = `❌ <span class="invalid">The strings are not anagrams.</span>`;
+      }
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

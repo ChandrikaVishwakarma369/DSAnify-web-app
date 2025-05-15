@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microsoft DSA - Symmetric Tree</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌳 Microsoft Interview Question</h2>
+    <div class="desc">
+      <strong>Symmetric Tree</strong><br />
+      Given the root of a binary tree, check whether it is a mirror of itself.<br />
+      <a href="https://leetcode.com/problems/symmetric-tree/" style="color: #e8eaed;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="rootInput" placeholder="Enter tree in array format (e.g., [1, 2, 2, null, 3, 3, null])" />
+    <button onclick="checkSymmetry()">🔍 Check Symmetry</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkSymmetry() {
+      const input = document.getElementById('rootInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let treeArray;
+      try {
+        treeArray = JSON.parse(input);
+        if (!Array.isArray(treeArray)) throw Error();
+      } catch {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid tree array (e.g., [1, 2, 2, null, 3, 3, null])</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Function to check if two trees are symmetric
+      function isSymmetricTree(left, right) {
+        if (!left && !right) return true;
+        if (!left || !right) return false;
+        return (left.val === right.val) && isSymmetricTree(left.left, right.right) && isSymmetricTree(left.right, right.left);
+      }
+
+      // Building the tree from the array input
+      const buildTree = (arr) => {
+        if (!arr.length) return null;
+        const root = { val: arr[0], left: null, right: null };
+        const queue = [root];
+        let i = 1;
+
+        while (i < arr.length) {
+          const node = queue.shift();
+          if (arr[i] !== null) {
+            node.left = { val: arr[i], left: null, right: null };
+            queue.push(node.left);
+          }
+          i++;
+
+          if (i < arr.length && arr[i] !== null) {
+            node.right = { val: arr[i], left: null, right: null };
+            queue.push(node.right);
+          }
+          i++;
+        }
+        return root;
+      };
+
+      const root = buildTree(treeArray);
+      const isSymmetric = isSymmetricTree(root.left, root.right);
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Symmetric Tree: ${isSymmetric}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

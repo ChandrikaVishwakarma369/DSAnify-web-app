@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transpose of a Matrix</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      overscroll-behavior: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #334155;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    h1, h2 {
+      color: cyan;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      border-radius: 8px;
+      border: none;
+      background-color: #1e293b;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem;
+      background-color: cyan;
+      color: #1E293B;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #00ffffaa;
+    }
+
+    .output, .code-block {
+      margin-top: 1rem;
+      background-color: #1e293b;
+      padding: 1rem;
+      border-left: 5px solid cyan;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Transpose of a Matrix</h1>
+
+    <h2>📋 Problem:</h2>
+    <div class="code-block">
+Given an n x m matrix, find its transpose.
+Transpose means converting mat[i][j] into mat[j][i].
+    </div>
+
+    <h2>✍️ Input your matrix (space-separated rows):</h2>
+    <textarea id="matrixInput" rows="5" placeholder="Example:&#10;1 2 3&#10;4 5 6"></textarea>
+    <button onclick="transposeMatrix()">Transpose</button>
+
+    <div class="output" id="result"></div>
+
+    <h2>📌 Pseudocode:</h2>
+    <div class="code-block">
+function transpose(matrix):
+    n = number of rows
+    m = number of columns
+    create new matrix[m][n]
+
+    for i from 0 to n-1:
+        for j from 0 to m-1:
+            transpose[j][i] = matrix[i][j]
+
+    return transpose
+    </div>
+
+    <h2>⏱️ Time & Space Complexity:</h2>
+    <div class="code-block">
+Time Complexity:  O(n × m)  
+Space Complexity: O(n × m) – for new transposed matrix
+    </div>
+  </div>
+<a href="https://www.geeksforgeeks.org/program-to-find-transpose-of-a-matrix/" style="color: white;">Go to Practice</a>
+  <script>
+    function transposeMatrix() {
+      const input = document.getElementById("matrixInput").value.trim();
+      const rows = input.split("\n").map(row => row.trim().split(/\s+/).map(Number));
+
+      const n = rows.length;
+      const m = rows[0].length;
+      let valid = rows.every(r => r.length === m);
+
+      if (!valid) {
+        document.getElementById("result").innerHTML = "❌ All rows must have same number of columns.";
+        return;
+      }
+
+      let transpose = Array.from({ length: m }, () => Array(n).fill(0));
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < m; j++) {
+          transpose[j][i] = rows[i][j];
+        }
+      }
+
+      let outputHTML = `<h3>✅ Transposed Matrix:</h3><pre>${transpose.map(row => row.join(" ")).join("\n")}</pre>`;
+      document.getElementById("result").innerHTML = outputHTML;
+    }
+  </script>
+</body>
+</html>

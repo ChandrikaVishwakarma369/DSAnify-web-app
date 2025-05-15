@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Singly Linked List</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .linked-list-container {
+      margin: 10px 0;
+      padding: 10px;
+      text-align: center;
+    }
+    .linked-list-node {
+      display: inline-block;
+      background-color: #61a4ff;
+      color: #202124;
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin: 0 8px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔄 Reverse Singly Linked List</h2>
+    <div class="desc">
+      Given a singly linked list, reverse the linked list by altering the links between the nodes.
+    </div>
+
+    <input type="text" id="linkedListInput" placeholder="Enter linked list (e.g. [1, 2, 3, 4])" />
+    <button onclick="reverseLinkedList()">🔄 Reverse List</button>
+
+    <div id="result" class="output"></div>
+    <div id="linkedListVisualization" class="linked-list-container"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> <br />
+      <p>O(n), where n is the length of the linked list.</p>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function reverseLinkedList(head):
+    prev = null
+    current = head
+    while current != null:
+        nextNode = current.next
+        current.next = prev
+        prev = current
+        current = nextNode
+    return prev
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function reverseLinkedList() {
+      const input = document.getElementById('linkedListInput').value.trim();
+      const resultDiv = document.getElementById('result');
+      const visualizationDiv = document.getElementById('linkedListVisualization');
+
+      try {
+        const listArray = JSON.parse(input);
+        if (!Array.isArray(listArray) || listArray.length === 0) {
+          throw new Error('Invalid input');
+        }
+
+        // Visualization for initial linked list
+        const initialLinkedList = listArray.map((nodeValue, index) => {
+          return `<span class="linked-list-node">${nodeValue}</span>`;
+        }).join(' -> ');
+        visualizationDiv.innerHTML = `Initial List: ${initialLinkedList}`;
+
+        // Reverse the list
+        let reversedList = listArray.reverse();
+
+        // Visualization for reversed linked list
+        const reversedLinkedList = reversedList.map((nodeValue, index) => {
+          return `<span class="linked-list-node">${nodeValue}</span>`;
+        }).join(' -> ');
+        
+        resultDiv.className = 'output valid';
+        resultDiv.innerHTML = `✅ <span>Reversed List: ${reversedLinkedList}</span>`;
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+
+      } catch (error) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ <span>Invalid input. Please enter a valid linked list array.</span>';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        visualizationDiv.innerHTML = '';
+      }
+    }
+  </script>
+</body>
+</html>

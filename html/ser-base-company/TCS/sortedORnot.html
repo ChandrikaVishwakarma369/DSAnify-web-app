@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Array Sorted Check - Students Animation</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      overscroll-behavior: none;
+
+    }
+
+    .title {
+      font-size: 28px;
+      color: cyan;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .array-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .student-box {
+      padding: 15px 25px;
+      background-color: #e0f7fa;
+      border: 2px solid #64b5f6;
+      border-radius: 10px;
+      font-size: 22px;
+      color: #1E293B;
+      position: relative;
+      transition: transform 0.4s, background-color 0.4s;
+    }
+
+    .student-box.current {
+      background-color: #ffe082;
+      transform: scale(1.1);
+    }
+
+    .student-box.unsorted {
+      background-color: #ef5350;
+      color: white;
+    }
+
+    .status {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #FFEB3B;
+      text-align: center;
+    }
+
+    .result {
+      font-size: 24px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #64b5f6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background-color: #1976d2;
+    }
+
+    .emoji {
+      font-size: 26px;
+      margin-left: 10px;
+    }
+    a{
+  color : #e0e0e0;
+}
+  </style>
+</head>
+<body>
+
+  <div class="title">📚 Checking if the Students are in Order (Sorted Array) 📚</div>
+
+  <div class="array-container" id="arrayContainer"></div>
+
+  <div class="status" id="status">Click the button to start checking...</div>
+  <div class="result" id="result"></div>
+
+  <button class="btn" onclick="checkSorted()">Start Checking</button>
+  <a href="https://www.geeksforgeeks.org/program-check-array-sorted-not-iterative-recursive/">Go for practice</a>
+  <script>
+    const arr = [20, 21, 45, 89, 89, 90]; // You can change this array
+    const emojis = ["🧑‍🎓", "👩‍🎓", "🧑‍🎓", "👨‍🎓", "👩‍🎓", "🧑‍🎓"];
+    const arrayContainer = document.getElementById("arrayContainer");
+    const statusText = document.getElementById("status");
+    const resultText = document.getElementById("result");
+
+    function renderArray() {
+      arrayContainer.innerHTML = "";
+      arr.forEach((num, index) => {
+        const div = document.createElement("div");
+        div.className = "student-box";
+        div.innerHTML = `${num} <span class="emoji">${emojis[index]}</span>`;
+        arrayContainer.appendChild(div);
+      });
+    }
+
+    async function checkSorted() {
+      renderArray();
+      resultText.textContent = "";
+      const boxes = document.querySelectorAll(".student-box");
+      statusText.textContent = "Step 1: Starting to compare students' roll numbers...";
+
+      for (let i = 1; i < arr.length; i++) {
+        boxes[i - 1].classList.add("current");
+        boxes[i].classList.add("current");
+
+        await new Promise(res => setTimeout(res, 1000)); // 1s delay
+
+        if (arr[i - 1] > arr[i]) {
+          boxes[i].classList.add("unsorted");
+          statusText.textContent = `Oops! At step ${i}, ${arr[i - 1]} > ${arr[i]}. Not sorted.`;
+          resultText.textContent = "❌ The students are not in correct order.";
+          return;
+        } else {
+          statusText.textContent = `Step ${i + 1}: ${arr[i - 1]} ≤ ${arr[i]} ✅`;
+        }
+
+        boxes[i - 1].classList.remove("current");
+        boxes[i].classList.remove("current");
+      }
+
+      resultText.textContent = "✅ Yes! The students are standing in increasing order.";
+      statusText.textContent = "All pairs checked and are in correct order!";
+    }
+
+    renderArray();
+  </script>
+
+</body>
+</html>

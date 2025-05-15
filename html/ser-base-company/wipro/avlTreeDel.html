@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVL Tree Deletion Visualization</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      overscroll-behavior: none;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    h1, h2, h3 {
+      color: cyan;
+    }
+    .step {
+      border: 1px solid cyan;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px 0;
+      background-color: #334155;
+    }
+    .highlight {
+      color: '#e293b';
+      font-weight: bold;
+    }
+    .pseudo, .complexity {
+      background-color: #0f172a;
+      border: 1px solid cyan;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Deletion in an AVL Tree</h1>
+
+    <h2>Question:</h2>
+    <p>You are given an AVL Tree. Your task is to delete a node such that the tree remains balanced. After deletion, perform the necessary rotations to maintain the AVL property. Do not violate the BST rules while performing rotations.</p>
+
+    <h2>Step-by-Step Deletion Process:</h2>
+
+    <div class="step">
+      <h3>Step 1: Perform Standard BST Deletion</h3>
+      <p>Find and remove the node <span class="highlight">w</span> from the tree.</p>
+    </div>
+
+    <div class="step">
+      <h3>Step 2: Travel Up and Check for Unbalance</h3>
+      <p>Start from <span class="highlight">w</span>'s parent and move up. Identify the first unbalanced node <span class="highlight">z</span>.</p>
+    </div>
+
+    <div class="step">
+      <h3>Step 3: Identify x and y</h3>
+      <p><span class="highlight">y</span> is the taller child of <span class="highlight">z</span>, and <span class="highlight">x</span> is the taller child of <span class="highlight">y</span>.</p>
+    </div>
+
+    <div class="step">
+      <h3>Step 4: Perform Rotation</h3>
+      <p>Check 4 cases:<br>
+        a) Left Left → Right Rotate<br>
+        b) Left Right → Left Rotate then Right Rotate<br>
+        c) Right Right → Left Rotate<br>
+        d) Right Left → Right Rotate then Left Rotate
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>Step 5: Continue Checking Upward</h3>
+      <p>Fix ancestors of <span class="highlight">z</span> if they become unbalanced after rotation.</p>
+    </div>
+
+    <div class="pseudo">
+      <h3>Pseudocode:</h3>
+<pre>
+function deleteNode(root, key):
+    if root is null:
+        return root
+    if key < root.key:
+        root.left = deleteNode(root.left, key)
+    else if key > root.key:
+        root.right = deleteNode(root.right, key)
+    else:
+        if one or zero child:
+            replace root with child
+        else:
+            temp = minValueNode(root.right)
+            root.key = temp.key
+            root.right = deleteNode(root.right, temp.key)
+
+    updateHeight(root)
+    balance = getBalance(root)
+
+    if balance > 1 and getBalance(root.left) >= 0:
+        return rightRotate(root)
+    if balance > 1 and getBalance(root.left) < 0:
+        root.left = leftRotate(root.left)
+        return rightRotate(root)
+    if balance < -1 and getBalance(root.right) <= 0:
+        return leftRotate(root)
+    if balance < -1 and getBalance(root.right) > 0:
+        root.right = rightRotate(root.right)
+        return leftRotate(root)
+
+    return root
+</pre>
+    </div>
+
+    <div class="complexity">
+      <h3>Time & Space Complexity:</h3>
+      <ul>
+        <li><strong>Time:</strong> O(log N) — For deletion and rebalancing</li>
+        <li><strong>Space:</strong> O(H) — H = height of tree (recursion stack)</li>
+      </ul>
+    </div>
+  </div>
+  <a href="https://www.geeksforgeeks.org/deletion-in-an-avl-tree/" style="color: white;">Go to Practice</a>
+</body>
+</html>

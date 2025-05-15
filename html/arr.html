@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Array Visualizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #1E293B;
+            color: white;
+            margin: 50px;
+            overscroll-behavior: none;
+        }
+        .array-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .array-item {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            margin: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: cyan;
+            color: black;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #1E293B;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+            text-align: center;
+        }
+        .message {
+            margin-top: 10px;
+            font-size: 18px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>Array Visualizer</h2>
+    <div class="array-container" id="arrayContainer"></div>
+    <div class="controls">
+        <input type="number" id="arrayValue" placeholder="Enter Number">
+        <input type="number" id="arrayIndex" placeholder="Index">
+        <button id="insertBtn">Insert</button>
+        <button id="deleteBtn">Delete</button>
+    </div>
+    <p class="message">To delete, enter only the index number and press delete.</p>
+    <p id="errorMessage" class="message"></p>
+    
+    <script>
+        class ArrayVisualizer {
+            constructor() {
+                this.array = [10, 20, 30];
+                this.render();
+            }
+
+            insert(value, index) {
+                if (index < 0 || index > this.array.length) {
+                    this.showError("Invalid index!");
+                    return;
+                }
+                this.array.splice(index, 0, value);
+                this.render();
+                this.clearError();
+            }
+
+            delete(index) {
+                if (index < 0 || index >= this.array.length) {
+                    this.showError("Invalid index! Cannot delete.");
+                    return;
+                }
+                this.array.splice(index, 1);
+                this.render();
+                this.clearError();
+            }
+
+            render() {
+                const container = document.getElementById("arrayContainer");
+                container.innerHTML = "";
+                this.array.forEach((item, i) => {
+                    let element = document.createElement("div");
+                    element.classList.add("array-item");
+                    element.innerText = item;
+                    container.appendChild(element);
+                });
+            }
+
+            showError(message) {
+                document.getElementById("errorMessage").innerText = message;
+            }
+
+            clearError() {
+                document.getElementById("errorMessage").innerText = "";
+            }
+        }
+
+        const arrayVisualizer = new ArrayVisualizer();
+
+        document.getElementById("insertBtn").addEventListener("click", () => {
+            const value = parseInt(document.getElementById("arrayValue").value);
+            const index = parseInt(document.getElementById("arrayIndex").value);
+            if (!isNaN(value) && !isNaN(index)) {
+                arrayVisualizer.insert(value, index);
+                document.getElementById("arrayValue").value = "";
+                document.getElementById("arrayIndex").value = "";
+            }
+        });
+
+        document.getElementById("deleteBtn").addEventListener("click", () => {
+            const index = parseInt(document.getElementById("arrayIndex").value);
+            if (!isNaN(index)) {
+                arrayVisualizer.delete(index);
+                document.getElementById("arrayIndex").value = "";
+            }
+        });
+    </script>
+</body>
+</html>

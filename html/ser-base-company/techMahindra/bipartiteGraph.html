@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bipartite Graph Checker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      overscroll-behavior: none;
+    }
+
+    .node {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      line-height: 50px;
+      margin: 10px;
+      font-weight: bold;
+      border: 2px solid #e0e0e0;
+      transition: background 0.5s, transform 0.3s;
+    }
+
+    .color-0 {
+      background-color: #22d3ee;
+      color: black;
+    }
+
+    .color-1 {
+      background-color: #facc15;
+      color: black;
+    }
+
+    .edge {
+      margin: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #4ade80;
+    }
+
+    .graph {
+      margin-top: 30px;
+    }
+
+    .explanation {
+      margin-top: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #0f172a;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .explanation h2 {
+      color: #22d3ee;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Bipartite Graph Visual Checker</h1>
+  <div class="graph" id="graphContainer"></div>
+  <div id="edgeList"></div>
+  <button onclick="startBipartiteCheck()">Check Bipartite</button>
+  <div class="result" id="resultText"></div>
+
+  <!-- Explanation Section -->
+  <div class="explanation">
+    <h2>📘 Step-by-Step Process (Bipartite Check using BFS)</h2>
+    <ol style="text-align: left; max-width: 800px; margin: auto;">
+      <li>Initialize a <strong>color array</strong> with -1 for all vertices, representing "unvisited".</li>
+      <li>Loop through all vertices:
+        <ul>
+          <li>If a vertex is not colored, perform BFS starting from it.</li>
+        </ul>
+      </li>
+      <li>In BFS:
+        <ul>
+          <li>Start by coloring the source node with color 0.</li>
+          <li>Use a queue to visit neighbors.</li>
+          <li>If a neighbor is unvisited, color it with the opposite color (1 - current).</li>
+          <li>If a neighbor has the same color as the current node → graph is not bipartite.</li>
+        </ul>
+      </li>
+      <li>Repeat until all connected components are checked.</li>
+    </ol>
+  </div>
+
+  <!-- Pseudocode Section -->
+  <div class="explanation">
+    <h2>🧾 Pseudocode</h2>
+    <pre style="text-align: left; background: #0f172a; padding: 15px; border-radius: 10px; overflow-x: auto;">
+function isBipartite(V, edges):
+    adj = adjacency list from edges
+    color = array of size V initialized with -1
+
+    for i from 0 to V-1:
+        if color[i] == -1:
+            if !bfs(i, adj, color):
+                return false
+    return true
+
+function bfs(start, adj, color):
+    queue = new queue
+    queue.push(start)
+    color[start] = 0
+
+    while queue not empty:
+        node = queue.pop()
+        for neighbor in adj[node]:
+            if color[neighbor] == -1:
+                color[neighbor] = 1 - color[node]
+                queue.push(neighbor)
+            else if color[neighbor] == color[node]:
+                return false
+    return true
+    </pre>
+  </div>
+
+  <!-- Time Complexity Section -->
+  <div class="explanation">
+    <h2>⏱️ Time Complexity</h2>
+    <p><strong>O(V + E)</strong> — where V is the number of vertices and E is the number of edges.</p>
+    <ul style="text-align: left;">
+      <li>Each node is visited once.</li>
+      <li>Each edge is checked once in the BFS traversal.</li>
+    </ul>
+  </div>
+  <a href="https://www.geeksforgeeks.org/bipartite-graph/" style="color: white;"> Go for Practice</a>
+  <script>
+    const V = 4;
+    const edges = [[0, 1], [0, 2], [1, 2], [2, 3]]; // Change this for testing
+    const adj = Array.from({ length: V }, () => []);
+    const color = new Array(V).fill(-1);
+    let isBipartite = true;
+
+    edges.forEach(([u, v]) => {
+      adj[u].push(v);
+      adj[v].push(u);
+    });
+
+    const graphContainer = document.getElementById("graphContainer");
+    const edgeList = document.getElementById("edgeList");
+
+    function drawGraph() {
+      graphContainer.innerHTML = "";
+      for (let i = 0; i < V; i++) {
+        const node = document.createElement("div");
+        node.id = `node-${i}`;
+        node.className = "node";
+        node.innerText = i;
+        graphContainer.appendChild(node);
+      }
+
+      edgeList.innerHTML = "<h3>🔗 Edges:</h3>";
+      edges.forEach(([u, v]) => {
+        edgeList.innerHTML += `<div class="edge">${u} — ${v}</div>`;
+      });
+    }
+
+    async function bfsCheck(start) {
+      const queue = [start];
+      color[start] = 0;
+      colorNode(start, 0);
+
+      while (queue.length > 0) {
+        const node = queue.shift();
+
+        for (const neighbor of adj[node]) {
+          if (color[neighbor] === -1) {
+            color[neighbor] = 1 - color[node];
+            colorNode(neighbor, color[neighbor]);
+            queue.push(neighbor);
+            await sleep(800);
+          } else if (color[neighbor] === color[node]) {
+            isBipartite = false;
+            return;
+          }
+        }
+      }
+    }
+
+    async function startBipartiteCheck() {
+      document.getElementById("resultText").innerText = "";
+      isBipartite = true;
+      color.fill(-1);
+      drawGraph();
+
+      for (let i = 0; i < V; i++) {
+        if (color[i] === -1) {
+          await bfsCheck(i);
+        }
+      }
+
+      document.getElementById("resultText").innerText = isBipartite
+        ? "✅ The graph is Bipartite!"
+        : "❌ The graph is NOT Bipartite (found same color on adjacent nodes)";
+    }
+
+    function colorNode(i, c) {
+      const node = document.getElementById(`node-${i}`);
+      node.classList.add(`color-${c}`);
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // Initial draw
+    drawGraph();
+  </script>
+</body>
+</html>

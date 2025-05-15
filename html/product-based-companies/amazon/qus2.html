@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon DSA Interview Visualizer</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-direction: column;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .list {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .node {
+      background-color: #334155;
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 40px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    .merged {
+      background-color: #16a34a;
+      color: white;
+      font-weight: bold;
+      animation: pulse 1s infinite;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    a {
+      color: #22d3ee;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📌 Amazon Interview Practical Question</h2>
+    <div class="desc">
+      <strong>Merge Two Sorted Linked Lists</strong><br />
+      Given two sorted linked lists, merge them into one sorted linked list.<br />
+      <a href="https://www.geeksforgeeks.org/merge-two-sorted-linked-lists/" style="color: white;">Go to solution
+        
+      </a>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="list1" placeholder="Enter List 1 (e.g., 1,3,5)" />
+      <input type="text" id="list2" placeholder="Enter List 2 (e.g., 2,4,6)" />
+      <button onclick="mergeLists()">✅ Merge Lists</button>
+    </div>
+
+    <div class="list" id="outputList"></div>
+  </div>
+
+  <script>
+    function mergeLists() {
+      const list1 = document.getElementById('list1').value.trim();
+      const list2 = document.getElementById('list2').value.trim();
+      const output = document.getElementById('outputList');
+      output.innerHTML = '';
+
+      if (!list1 || !list2) {
+        alert('Please enter both lists!');
+        return;
+      }
+
+      let arr1 = list1.split(',').map(x => parseInt(x)).filter(n => !isNaN(n));
+      let arr2 = list2.split(',').map(x => parseInt(x)).filter(n => !isNaN(n));
+
+      let i = 0, j = 0;
+      let merged = [];
+
+      while (i < arr1.length && j < arr2.length) {
+        if (arr1[i] <= arr2[j]) {
+          merged.push(arr1[i++]);
+        } else {
+          merged.push(arr2[j++]);
+        }
+      }
+
+      while (i < arr1.length) merged.push(arr1[i++]);
+      while (j < arr2.length) merged.push(arr2[j++]);
+
+      // Display merged list
+      merged.forEach((val, index) => {
+        setTimeout(() => {
+          const node = document.createElement('div');
+          node.className = 'node merged';
+          node.textContent = val;
+          output.appendChild(node);
+        }, index * 300);
+      });
+    }
+  </script>
+</body>
+</html>

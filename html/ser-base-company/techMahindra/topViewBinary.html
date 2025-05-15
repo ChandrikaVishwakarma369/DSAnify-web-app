@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top View of Binary Tree</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      overscroll-behavior: none;
+    }
+
+    h1 {
+      color: #00FFFF;
+    }
+
+    .tree-diagram {
+      margin: 2rem 0;
+    }
+
+    .result, .pseudocode, .steps {
+      margin-top: 1rem;
+      background: #334155;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    .highlight {
+      color: '#e293b';
+    }
+
+    .step-box {
+      margin-top: 1rem;
+      background: #1f2937;
+      padding: 0.5rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Top View of Binary Tree</h1>
+
+  <button onclick="showTopView()">Show Top View</button>
+  <div class="steps" id="steps"></div>
+  <div class="result" id="result"></div>
+
+  <div class="pseudocode">
+    <h2>Pseudocode (Optimized BFS):</h2>
+    <pre>
+If root is null, return
+Initialize queue q and map hdMap
+Push root with horizontal distance 0 in q
+While q is not empty:
+  Pop node and its HD from q
+  If HD not in map:
+    map[HD] = node.data
+  Add left child with HD - 1
+  Add right child with HD + 1
+Sort keys of map and return map[key] in order
+    </pre>
+
+    <h2>Time Complexity:</h2>
+    <p><span class="highlight">O(n)</span> — Each node is visited once</p>
+    <h2>Space Complexity:</h2>
+    <p><span class="highlight">O(n)</span> — For queue and map</p>
+  </div>
+<a href="https://www.geeksforgeeks.org/print-nodes-top-view-binary-tree/" style="color: white;">Go to Practice</a>
+  <script>
+    class Node {
+      constructor(data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+      }
+    }
+
+    function topViewWithSteps(root) {
+      if (!root) return [];
+
+      let steps = [];
+      let map = new Map();
+      let queue = [{ node: root, hd: 0 }];
+      let minHD = 0, maxHD = 0;
+
+      steps.push("Start BFS from root (HD=0)");
+
+      while (queue.length > 0) {
+        let { node, hd } = queue.shift();
+        steps.push(`Visiting node ${node.data} at HD = ${hd}`);
+
+        if (!map.has(hd)) {
+          map.set(hd, node.data);
+          steps.push(`Added ${node.data} to top view at HD = ${hd}`);
+        }
+
+        if (node.left) {
+          queue.push({ node: node.left, hd: hd - 1 });
+          steps.push(`Add left child ${node.left.data} with HD = ${hd - 1}`);
+        }
+
+        if (node.right) {
+          queue.push({ node: node.right, hd: hd + 1 });
+          steps.push(`Add right child ${node.right.data} with HD = ${hd + 1}`);
+        }
+
+        minHD = Math.min(minHD, hd);
+        maxHD = Math.max(maxHD, hd);
+      }
+
+      let result = [];
+      for (let i = minHD; i <= maxHD; i++) {
+        result.push(map.get(i));
+      }
+
+      return { result, steps };
+    }
+
+    function showTopView() {
+      let root = new Node(1);
+      root.left = new Node(2);
+      root.right = new Node(3);
+      root.left.right = new Node(4);
+      root.right.left = new Node(5);
+      root.right.right = new Node(6);
+
+      const { result, steps } = topViewWithSteps(root);
+
+      document.getElementById('result').innerHTML =
+        `<strong>Top View:</strong> ${result.join(', ')}`;
+
+      const stepsContainer = document.getElementById('steps');
+      stepsContainer.innerHTML = `<h2>Step-by-step Explanation:</h2>`;
+      steps.forEach(step => {
+        const div = document.createElement('div');
+        div.className = 'step-box';
+        div.innerText = step;
+        stepsContainer.appendChild(div);
+      });
+    }
+  </script>
+</body>
+
+</html>

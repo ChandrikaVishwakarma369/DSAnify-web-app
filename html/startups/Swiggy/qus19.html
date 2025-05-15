@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Sum Problem</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    /* Keyframes for animations */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔎 Two Sum Problem</h2>
+    <div class="desc">
+      <strong>Find Two Numbers that Sum to a Target:</strong><br />
+      Given an array of integers and a target, return the indices of the two numbers such that they add up to the target.<br />
+      <p><strong>Time Complexity:</strong> O(n), where n is the length of the input array.</p>
+      <p><strong>Space Complexity:</strong> O(n)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function twoSum(nums, target):
+    create a hashmap
+    for each num in nums:
+        complement = target - num
+        if complement is in the hashmap:
+            return [index of complement, index of num]
+        else:
+            add num and its index to the hashmap
+      </pre>
+    </div>
+
+    <input type="text" id="numsInput" placeholder="Enter array like: [2, 7, 11, 15]" />
+    <input type="number" id="targetInput" placeholder="Enter target number" />
+    <button onclick="findTwoSum()">✅ Find Two Sum</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function findTwoSum() {
+      const numsInput = document.getElementById('numsInput').value;
+      const targetInput = document.getElementById('targetInput').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let nums;
+      try {
+        nums = JSON.parse(numsInput);
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid array format. Please enter a valid array of integers.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const target = parseInt(targetInput, 10);
+      if (isNaN(target)) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid target number.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const map = new Map();
+
+      for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.has(complement)) {
+          result.className = 'output valid';
+          result.innerHTML = `✅ <span class="valid">Indices of numbers that sum to ${target}: [${map.get(complement)}, ${i}]</span>`;
+          result.style.animation = 'fadeIn 1s forwards';
+          return;
+        }
+        map.set(nums[i], i);
+      }
+
+      result.className = 'output invalid';
+      result.innerHTML = '❌ <span class="invalid">No solution found!</span>';
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max Occurring Character Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overscroll-behavior: none;
+      padding: 2rem;
+    }
+    input[type="text"] {
+      padding: 0.5rem;
+      width: 300px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      background-color: cyan;
+      color: #1E293B;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    .result, .frequency-table {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+    }
+    .highlight {
+      color: #e293b5;
+      font-weight: bold;
+    }
+    table {
+      margin-top: 1rem;
+      border-collapse: collapse;
+      width: 300px;
+      text-align: left;
+    }
+    th, td {
+      border: 1px solid #e0e0e0;
+      padding: 0.5rem;
+    }
+    th {
+      background-color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: cyan;">🔤 Max Occurring Character Visualizer</h1>
+  <input type="text" id="inputString" placeholder="Enter a string..." />
+  <button onclick="findMaxChar()">Find</button>
+
+  <div class="result" id="result"></div>
+  <div class="frequency-table" id="frequencyTable"></div>
+    <h4>Method Used: Hashing (Using Frequency Count via Object / Map)</h4>
+  <h3>Pseudocode:</h3>
+  <pre>
+1. Initialize a frequency map
+2. Traverse the string:
+   - For each character, update its count in the map
+3. Track the max frequency and corresponding character
+4. Display character and frequency
+  </pre>
+
+  <h3>Time & Space Complexity:</h3>
+  <p>⏱ Time: O(n), where n is the length of the string</p>
+  <p>📦 Space: O(1) (since alphabet size is constant)</p>
+<a href="https://www.geeksforgeeks.org/return-maximum-occurring-character-in-the-input-string-3/" style="color: white;">Go to Practice</a>
+  <script>
+    function findMaxChar() {
+      const str = document.getElementById("inputString").value.toLowerCase();
+      const freq = {};
+      let maxChar = '';
+      let maxCount = 0;
+
+      for (let char of str) {
+        if (char === ' ') continue;
+        freq[char] = (freq[char] || 0) + 1;
+        if (freq[char] > maxCount) {
+          maxCount = freq[char];
+          maxChar = char;
+        }
+      }
+
+      const resultDiv = document.getElementById("result");
+      const tableDiv = document.getElementById("frequencyTable");
+
+      if (maxChar) {
+        resultDiv.innerHTML = `✅ Most frequent character: <span class="highlight">${maxChar}</span> occurred <span class="highlight">${maxCount}</span> times.`;
+      } else {
+        resultDiv.innerHTML = '⚠️ Please enter valid text.';
+      }
+
+      // Display frequency table
+      let tableHTML = '<table><tr><th>Character</th><th>Frequency</th></tr>';
+      for (let key in freq) {
+        tableHTML += `<tr><td>${key}</td><td>${freq[key]}</td></tr>`;
+      }
+      tableHTML += '</table>';
+      tableDiv.innerHTML = tableHTML;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Quiz Type Selection</title>
+    <style>
+        body {
+            background-color: #1E293B;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overscroll-behavior: none;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+        .quiz-button {
+            border: none;
+            padding: 30px 60px;
+            font-size: 20px;
+            color: #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            background-color: transparent;
+            background-color: #191e2e;
+        }
+        .quiz-button:hover {
+            box-shadow: 0 0 15px cyan;
+        }
+        .quiz-button:focus {
+            box-shadow: 0 0 20px cyan;
+            outline: none;
+        }
+        @media (max-width: 480px) {
+            .quiz-button {
+                padding: 20px 40px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="quiz-button fill" onclick="selectQuiz(this)">Fill in the Blanks</button>
+        <button class="quiz-button tf" onclick="selectQuiz(this)">True/False</button>
+        <button class="quiz-button mcq" onclick="selectQuiz(this)">MCQs</button>
+    </div>
+    
+    <script>
+        function selectQuiz(button) {
+            document.querySelectorAll('.quiz-button').forEach(btn => btn.style.boxShadow = "none");
+            button.style.boxShadow = "0 0 20px cyan";
+        }
+        document.querySelector(".fill").addEventListener("click", function(){
+            window.location.href = "./fill.html"
+        });
+        document.querySelector(".tf").addEventListener("click", function(){
+            window.location.href = "./tf.html"
+        });
+        document.querySelector(".mcq").addEventListener("click", function(){
+            window.location.href = "./mcq.html"
+        });
+    </script>
+</body>
+</html>

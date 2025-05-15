@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon DSA Interview - Reverse a Linked List</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-direction: column;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .highlight {
+      color: #16a34a;
+      font-weight: bold;
+      animation: slideIn 1s ease-in-out;
+    }
+    a {
+      color: #22d3ee;
+      text-decoration: underline;
+    }
+
+    @keyframes slideIn {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📌 Amazon Interview Practical Question</h2>
+    <div class="desc">
+      <strong>Reverse a Linked List</strong><br />
+      Given a singly linked list, reverse the list and return the new head.<br />
+      <a href="https://www.geeksforgeeks.org/reverse-a-linked-list/" style="color: #e0e0e0;">Go to solution</a>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="linkedList" placeholder="Enter linked list (comma separated)" />
+      <button onclick="reverseLinkedList()">✅ Reverse the List</button>
+    </div>
+
+    <div class="output" id="outputResult"></div>
+  </div>
+
+  <script>
+    // Function to create a linked list from an array
+    function createLinkedList(arr) {
+      let head = null;
+      let tail = null;
+      for (let value of arr) {
+        const newNode = { value: parseInt(value), next: null };
+        if (!head) {
+          head = newNode;
+          tail = head;
+        } else {
+          tail.next = newNode;
+          tail = tail.next;
+        }
+      }
+      return head;
+    }
+
+    // Function to reverse the linked list
+    function reverseLinkedList() {
+      const listInput = document.getElementById('linkedList').value.trim();
+      const outputResult = document.getElementById('outputResult');
+      outputResult.innerHTML = '';
+
+      if (!listInput) {
+        alert('Please enter a valid linked list!');
+        return;
+      }
+
+      // Convert input string to array
+      const listArr = listInput.split(',').map(x => x.trim());
+
+      const listHead = createLinkedList(listArr);
+
+      // Reverse the linked list
+      const reversedHead = reverseList(listHead);
+
+      // Display the reversed list
+      let reversedList = [];
+      let current = reversedHead;
+      while (current !== null) {
+        reversedList.push(current.value);
+        current = current.next;
+      }
+
+      outputResult.innerHTML = `<span class="highlight">Reversed List: ${reversedList.join(' -> ')}</span>`;
+    }
+
+    // Function to reverse the linked list
+    function reverseList(head) {
+      let prev = null;
+      let current = head;
+      let next = null;
+
+      while (current !== null) {
+        next = current.next;
+        current.next = prev;
+        prev = current;
+        current = next;
+      }
+
+      return prev; // New head after reversal
+    }
+  </script>
+</body>
+</html>

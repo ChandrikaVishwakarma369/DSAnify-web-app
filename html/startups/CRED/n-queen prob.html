@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>N-Queens Problem</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc, .output {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .chessboard {
+      display: grid;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .cell {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background-color: #3c4043;
+      border-radius: 4px;
+    }
+    .queen {
+      background-color: #fbbc05;
+      color: #000;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>♛ N-Queens Visualizer</h2>
+    <div class="desc">
+      Place N queens on an N×N chessboard so that no two queens attack each other.<br>
+      Enter N (4 or greater) to find a valid configuration.
+    </div>
+
+    <input type="number" id="nValue" min="4" max="12" placeholder="Enter value of N (e.g., 4)" />
+    <button onclick="solveNQueens()">🚀 Solve</button>
+
+    <div id="result" class="output"></div>
+    <div id="board" class="chessboard"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> O(N!)<br />
+      <strong>Space Complexity:</strong> O(N²) for board<br />
+      <strong>Pseudo Code:</strong>
+      <pre>
+function solveNQueens(n):
+    board = n x n grid
+    solve(row = 0)
+
+function solve(row):
+    if row == n: return true
+    for col in 0 to n-1:
+        if isSafe(row, col):
+            place queen
+            if solve(row + 1): return true
+            remove queen
+    return false
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function solveNQueens() {
+      const n = parseInt(document.getElementById("nValue").value);
+      const boardDiv = document.getElementById("board");
+      const resultDiv = document.getElementById("result");
+
+      if (!n || n < 4 || n > 12) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ Please enter a number between 4 and 12.';
+        boardDiv.innerHTML = '';
+        return;
+      }
+
+      const board = Array.from({ length: n }, () => Array(n).fill(0));
+
+      function isSafe(row, col) {
+        for (let i = 0; i < row; i++) {
+          if (board[i][col]) return false;
+        }
+        for (let i = row, j = col; i >= 0 && j >= 0; i--, j--) {
+          if (board[i][j]) return false;
+        }
+        for (let i = row, j = col; i >= 0 && j < n; i--, j++) {
+          if (board[i][j]) return false;
+        }
+        return true;
+      }
+
+      function solve(row) {
+        if (row === n) return true;
+        for (let col = 0; col < n; col++) {
+          if (isSafe(row, col)) {
+            board[row][col] = 1;
+            if (solve(row + 1)) return true;
+            board[row][col] = 0;
+          }
+        }
+        return false;
+      }
+
+      if (solve(0)) {
+        boardDiv.style.gridTemplateColumns = `repeat(${n}, 40px)`;
+        boardDiv.innerHTML = '';
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            if (board[i][j]) {
+              cell.textContent = '♛';
+              cell.classList.add('queen');
+            }
+            boardDiv.appendChild(cell);
+          }
+        }
+        resultDiv.className = 'output valid';
+        resultDiv.innerHTML = `✅ Solution found for N = ${n}`;
+      } else {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = `❌ No solution exists for N = ${n}`;
+        boardDiv.innerHTML = '';
+      }
+    }
+  </script>
+</body>
+</html>

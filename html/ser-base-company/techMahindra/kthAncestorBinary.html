@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>K-th Ancestor in Binary Tree</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      overscroll-behavior: none;
+    }
+
+    h1, h2 {
+      color: cyan;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #334155;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .section {
+      margin-top: 2rem;
+    }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    input {
+      padding: 0.4rem;
+      border-radius: 5px;
+      border: none;
+      width: 100px;
+      text-align: center;
+    }
+
+    button {
+      padding: 0.6rem;
+      border: none;
+      background-color: cyan;
+      color: #1E293B;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 150px;
+    }
+
+    button:hover {
+      background-color: #00ffffaa;
+    }
+
+    .result, .code-block, .pseudocode, .complexity {
+      background-color: #1e293b;
+      border-left: 5px solid cyan;
+      padding: 1rem;
+      white-space: pre-wrap;
+      border-radius: 10px;
+      margin-top: 1rem;
+      color: #e0e0e0;
+    }
+
+    .tree-diagram {
+      color: #e293b7;
+      white-space: pre;
+      margin-top: 1rem;
+    }
+
+    .highlight {
+      color: cyan;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>K-th Ancestor in Binary Tree</h1>
+
+    <div class="section">
+      <h2>🧠 Problem Statement</h2>
+      <div class="code-block">
+        Given a binary tree with nodes numbered from 1 to n, find the K-th ancestor of a given node.
+        If no such ancestor exists, return -1.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🌲 Binary Tree Structure</h2>
+      <div class="tree-diagram">
+            1
+           / \
+          2   3
+         / \
+        4   5
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>✍️ Input</h2>
+      <div class="input-area">
+        <label>Enter K: <input id="kVal" type="number" value="2" min="1"></label>
+        <label>Enter Target Node: <input id="targetNode" type="number" value="4" min="1"></label>
+        <button onclick="findKthAncestor()">Find Ancestor</button>
+      </div>
+      <div class="result" id="output"></div>
+    </div>
+
+    <div class="section">
+      <h2>📶 Steps (How It Works)</h2>
+      <div class="code-block">
+1. Traverse the binary tree using BFS.
+2. Store immediate parent of each node in an 'ancestor' array.
+3. Move K steps upward using ancestor[target].
+4. If ancestor is -1 before completing K steps, return -1.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🧩 Pseudocode</h2>
+      <div class="pseudocode">
+function findKthAncestor(root, k, target):
+    ancestor[] = array of size n+1 filled with -1
+    queue = [root]
+
+    while queue not empty:
+        node = queue.pop()
+        if node.left:
+            ancestor[node.left.val] = node.val
+            queue.push(node.left)
+        if node.right:
+            ancestor[node.right.val] = node.val
+            queue.push(node.right)
+
+    while k > 0 and target != -1:
+        target = ancestor[target]
+        k--
+
+    return target
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⏱️ Time & Space Complexity</h2>
+      <div class="complexity">
+Time Complexity  : O(n) — each node is visited once.
+Space Complexity : O(n) — for ancestor array and BFS queue.
+      </div>
+    </div>
+  </div>
+<a href="https://www.geeksforgeeks.org/kth-ancestor-node-binary-tree/" style="color: white;">Go to Practice</a>
+  <script>
+    class TreeNode {
+      constructor(val) {
+        this.val = val;
+        this.left = null;
+        this.right = null;
+      }
+    }
+
+    const root = new TreeNode(1);
+    root.left = new TreeNode(2);
+    root.right = new TreeNode(3);
+    root.left.left = new TreeNode(4);
+    root.left.right = new TreeNode(5);
+
+    function findKthAncestor() {
+      const k = parseInt(document.getElementById("kVal").value);
+      let node = parseInt(document.getElementById("targetNode").value);
+      const output = document.getElementById("output");
+
+      if (isNaN(k) || isNaN(node) || k < 1 || node < 1) {
+        output.innerHTML = "<span class='highlight'>❌ Please enter valid positive numbers.</span>";
+        return;
+      }
+
+      const ancestor = new Array(100).fill(-1); // assuming max 100 nodes
+      const queue = [root];
+
+      while (queue.length) {
+        const current = queue.shift();
+        if (current.left) {
+          ancestor[current.left.val] = current.val;
+          queue.push(current.left);
+        }
+        if (current.right) {
+          ancestor[current.right.val] = current.val;
+          queue.push(current.right);
+        }
+      }
+
+      let steps = k;
+      let path = [node];
+      while (steps > 0 && node !== -1) {
+        node = ancestor[node];
+        path.push(node);
+        steps--;
+      }
+
+      if (node === -1) {
+        output.innerHTML = `<span class='highlight'>❌ K-th ancestor doesn't exist.</span><br><br>Traversed Path: ${path.join(" → ")}`;
+      } else {
+        output.innerHTML = `<span class='highlight'>✅ K-th Ancestor is: ${node}</span><br><br>Traversed Path: ${path.join(" → ")}`;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Largest Element in Array</title>
+    <link rel="icon" href="../../../11zon_cropped.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1E293B;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: #1E293B; */
+      /* color: #e0e0e0; */
+      /* font-family: Arial, sans-serif; */
+             padding: 2rem;
+            overscroll-behavior: none;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        button {
+            background-color: #34a853;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2e8b57;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .steps {
+            margin-top: 20px;
+            text-align: left;
+            background-color: #34495e;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        h3 {
+            color: cyan;
+        }
+
+        pre {
+            font-size: 14px;
+            color: #dfe6e9;
+            background-color: #34495e;
+            padding: 10px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .result {
+            margin-top: 20px;
+            background-color: #34495e;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .pseudocode,
+        .complexity {
+            margin-top: 20px;
+            text-align: left;
+            background-color: #2c3e50;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Second Largest Element Finder</h1>
+        <input type="text" id="arrayInput" placeholder="Enter array elements (comma separated)" />
+        <button onclick="findSecondLargest()">Find Second Largest</button>
+
+        <p id="result" class="result"></p>
+
+        <div class="steps" id="steps">
+            <h3>Steps:</h3>
+            <ul id="stepsList">
+                <!-- Steps will be added here dynamically -->
+            </ul>
+        </div>
+
+        <div class="pseudocode">
+            <h3>Pseudocode:</h3>
+            <pre>
+1. Initialize largest and secondLargest as -1.
+2. For each number in the array:
+    a. If number > largest:
+        - Set secondLargest to largest.
+        - Set largest to number.
+    b. Else if number < largest and number > secondLargest:
+        - Set secondLargest to number.
+3. If secondLargest is still -1, return -1 (no second largest element).
+4. Otherwise, return secondLargest.
+            </pre>
+        </div>
+
+        <div class="complexity">
+            <h3>Time Complexity:</h3>
+            <p>Time Complexity: O(n), where n is the length of the array. The array is scanned only once.</p>
+            <p>Space Complexity: O(1), as only two variables (largest and secondLargest) are used.</p>
+        </div>
+            <a href="https://www.geeksforgeeks.org/find-second-largest-element-array/" style="color: white;">Go to Practice</a>
+    </div>
+    <script>
+        function findSecondLargest() {
+            let input = document.getElementById("arrayInput").value;
+            let arr = input.split(",").map(num => parseInt(num.trim()));
+
+            let largest = -1;
+            let secondLargest = -1;
+
+            // Clear previous steps and result
+            document.getElementById("stepsList").innerHTML = "";
+            document.getElementById("result").innerText = "";
+
+            // Loop through the array to find the second largest element
+            for (let num of arr) {
+                let stepText = `Checking number: ${num}`;
+
+                if (num > largest) {
+                    secondLargest = largest;
+                    largest = num;
+                    stepText += ` | New largest found: ${largest}, second largest is now: ${secondLargest}`;
+                } else if (num < largest && num > secondLargest) {
+                    secondLargest = num;
+                    stepText += ` | New second largest found: ${secondLargest}`;
+                }
+
+                // Add this step to the step-by-step visualization
+                let stepItem = document.createElement("li");
+                stepItem.textContent = stepText;
+                document.getElementById("stepsList").appendChild(stepItem);
+            }
+
+            // Display the result
+            let result = secondLargest === -1 ? "Second largest element does not exist" : secondLargest;
+            document.getElementById("result").innerText = `Second Largest: ${result}`;
+        }
+    </script>
+
+</body>
+
+</html>

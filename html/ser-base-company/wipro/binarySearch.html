@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search Algorithm</title>
+    <link rel="icon" href="../../../11zon_cropped.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            padding: 20px;
+            overscroll-behavior: none; /* Disable overscroll behavior */
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #273549;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        input, button {
+            padding: 10px;
+            width: 100%;
+                  font-size: 1rem;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+             background: #334155;
+              color: white;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        p {
+            /* font-size: 18px; */
+            text-align: center;
+            margin-top: 10px;
+        }
+        .explanation {
+            /* font-size: 14px; */
+            color: #e0e0e0;
+            margin-top: 20px;
+        }
+        h2{
+            color: cyan;
+        }
+        .explanation pre {
+            white-space: pre-wrap; /* Ensure the pseudocode wraps within the box */
+            word-wrap: break-word;
+            margin: 10px 0;
+        }
+        .explanation h3 {
+            margin-top: 10px;
+            /* font-size: 16px; */
+            color: #e0e0e0;
+        }
+        .explanation h4 {
+            margin-top: 15px;
+            /* font-size: 14px; */
+            color: #e0e0e0;
+        }
+        .explanation p {
+            margin-top: 10px;
+            /* font-size: 14px; */
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+       
+         <h2>Binary Search Algorithm</h2>
+        <h3>Iterative Approach</h3>
+        <input type="text" id="iterativeInput" placeholder="Enter sorted array (comma separated)">
+        <input type="number" id="iterativeKey" placeholder="Enter key to search">
+        <button onclick="binarySearchIterative()">Search Iteratively</button>
+        <p id="iterativeResult"></p>
+
+        <h3>Recursive Approach</h3>
+        <input type="text" id="recursiveInput" placeholder="Enter sorted array (comma separated)">
+        <input type="number" id="recursiveKey" placeholder="Enter key to search">
+        <button onclick="binarySearchRecursive()">Search Recursively</button>
+        <p id="recursiveResult"></p>
+
+        <!-- Explanation Section -->
+        <div class="explanation">
+            <h3>Pseudocode & Explanation:</h3>
+            <pre>
+1. Divide the search space into two halves by finding the middle index “mid”. 
+2. Compare the middle element of the search space with the key. 
+3. If the key is found at middle element, the process is terminated.
+4. If the key is not found at middle element, choose which half will be used as the next search space.
+    - If the key is smaller than the middle element, then the left side is used for next search.
+    - If the key is larger than the middle element, then the right side is used for next search.
+5. Repeat the process until the key is found or the total search space is exhausted.
+            </pre>
+
+            <h4>Time Complexity:</h4>
+            <p>
+                The time complexity of binary search is O(log N), where "N" is the number of elements in the array. This is because we divide the search space into halves with each comparison, reducing the problem size logarithmically.
+            </p>
+        </div>
+            <a href="https://www.geeksforgeeks.org/binary-search/" style="color: white;">Go to Practice</a>
+    </div>
+    <script>
+        // Binary Search - Iterative Approach
+        function binarySearchIterative() {
+            let arr = document.getElementById("iterativeInput").value.split(",").map(Number);
+            let key = parseInt(document.getElementById("iterativeKey").value);
+            let low = 0;
+            let high = arr.length - 1;
+
+            while (low <= high) {
+                let mid = Math.floor((low + high) / 2);
+
+                if (arr[mid] === key) {
+                    document.getElementById("iterativeResult").innerText = "Key found at index " + mid;
+                    return;
+                }
+                if (arr[mid] < key) {
+                    low = mid + 1;
+                } else {
+                    high = mid - 1;
+                }
+            }
+
+            document.getElementById("iterativeResult").innerText = "Key not found";
+        }
+
+        // Binary Search - Recursive Approach
+        function binarySearchRecursive() {
+            let arr = document.getElementById("recursiveInput").value.split(",").map(Number);
+            let key = parseInt(document.getElementById("recursiveKey").value);
+
+            function recursiveSearch(arr, key, low, high) {
+                if (low > high) return -1;
+
+                let mid = Math.floor((low + high) / 2);
+
+                if (arr[mid] === key) {
+                    return mid;
+                } else if (arr[mid] < key) {
+                    return recursiveSearch(arr, key, mid + 1, high);
+                } else {
+                    return recursiveSearch(arr, key, low, mid - 1);
+                }
+            }
+
+            let result = recursiveSearch(arr, key, 0, arr.length - 1);
+            if (result === -1) {
+                document.getElementById("recursiveResult").innerText = "Key not found";
+            } else {
+                document.getElementById("recursiveResult").innerText = "Key found at index " + result;
+            }
+        }
+    </script>
+
+</body>
+</html>

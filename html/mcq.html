@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>MCQs</title>
+    <style>
+        body{
+            background-color: #1E293B;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            position: relative;
+            overscroll-behavior: none;
+            overflow: hidden;
+        }
+        .quiz-container {
+            width: 50%;
+            padding: 20px;
+            background-color: #3a475e;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            color: cyan;
+        }
+        .timer {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: cyan;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .options li {
+            background: #1E293B;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #e0e0e0;
+        }
+        .options li:hover {
+            background: cyan;
+            color: #1E293B;
+        }
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .next-button {
+            background-color: #1E293B;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .next-button:hover {
+            background-color: #0d946c;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: cyan;">DSA : MCQs</h1>
+    <div class="quiz-container">
+        <div class="timer" id="timer">15</div>
+        <h2 id="question-counter"></h2>
+        <p id="question-text"></p>
+        <ul class="options" id="options-list"></ul>
+        <div class="button-container">
+            <button class="next-button" onclick="nextQuestion()">Next ❯</button>
+        </div>
+    </div>
+    
+    <script>
+        const allQuestions = [
+            { question: "Which of these is a divide and conquer algorithm?", options: ["Merge Sort", "Bubble Sort", "Selection Sort", "Insertion Sort"], answer: "Merge Sort" },
+            { question: "What is the time complexity of binary search?", options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], answer: "O(log n)" },
+            { question: "Which data structure uses LIFO?", options: ["Queue", "Stack", "Linked List", "Heap"], answer: "Stack" },
+            { question: "Which of these is not a linear data structure?", options: ["Array", "Linked List", "Graph", "Stack"], answer: "Graph" },
+            { question: "What is the worst-case time complexity of quicksort?", options: ["O(n^2)", "O(n log n)", "O(log n)", "O(n)"], answer: "O(n^2)" },
+            { question: "What is the time complexity of binary search?", options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], answer: "O(log n)" },
+            { question: "Which data structure follows LIFO order?", options: ["Queue", "Stack", "Linked List", "Tree"], answer: "Stack" },
+            { question: "Which sorting algorithm has the best average case time complexity?", options: ["Merge Sort", "Quick Sort", "Bubble Sort", "Insertion Sort"], answer: "Merge Sort" },
+            { question: "Which data structure is used for BFS traversal?", options: ["Stack", "Queue", "Heap", "Tree"], answer: "Queue" },
+            { question: "Which algorithm finds the shortest path in a graph?", options: ["Dijkstra’s Algorithm", "DFS", "Kruskal’s Algorithm", "Prim’s Algorithm"], answer: "Dijkstra’s Algorithm" },
+            { question: "Which data structure is used in recursion?", options: ["Queue", "Stack", "Array", "Graph"], answer: "Stack" },
+            { question: "Which data structure allows O(1) average-time complexity for search?", options: ["Array", "Hash Table", "Linked List", "BST"], answer: "Hash Table" },
+            { question: "Which sorting algorithm is NOT comparison-based?", options: ["Merge Sort", "Quick Sort", "Radix Sort", "Heap Sort"], answer: "Radix Sort" },
+            { question: "Which graph algorithm detects cycles in a directed graph?", options: ["DFS", "BFS", "Dijkstra", "Kruskal"], answer: "DFS" },
+            { question: "What is the space complexity of Merge Sort?", options: ["O(n)", "O(1)", "O(n log n)", "O(log n)"], answer: "O(n)" },
+            { question: "Which sorting algorithm has worst-case O(n^2) complexity?", options: ["Quick Sort", "Bubble Sort", "Merge Sort", "Heap Sort"], answer: "Bubble Sort" },
+            { question: "Which data structure is used for a priority queue?", options: ["Stack", "Queue", "Heap", "Graph"], answer: "Heap" },
+            { question: "What is the time complexity of inserting in a max heap?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], answer: "O(log n)" },
+            { question: "Which traversal is used in Depth First Search (DFS)?", options: ["Inorder", "Postorder", "Preorder", "All of the above"], answer: "All of the above" },
+            { question: "Which algorithm is used for Minimum Spanning Tree?", options: ["Dijkstra", "Prim’s", "Floyd-Warshall", "Bellman-Ford"], answer: "Prim’s" },
+            { question: "Which data structure is used in Kruskal’s algorithm?", options: ["Union-Find", "Stack", "Queue", "Heap"], answer: "Union-Find" },
+            { question: "Which sorting algorithm is best for nearly sorted data?", options: ["Bubble Sort", "Insertion Sort", "Selection Sort", "Quick Sort"], answer: "Insertion Sort" },
+            { question: "What is the worst-case complexity of Quick Sort?", options: ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"], answer: "O(n^2)" },
+            { question: "Which data structure uses a doubly linked list for O(1) cache operations?", options: ["Array", "Queue", "Stack", "Hash Table + Doubly Linked List"], answer: "Hash Table + Doubly Linked List" },
+            { question: "Which algorithm is best for finding the shortest path in an unweighted graph?", options: ["Dijkstra", "Bellman-Ford", "BFS", "DFS"], answer: "BFS" },
+            { question: "What is the best case time complexity of Quick Sort?", options: ["O(n)", "O(log n)", "O(n log n)", "O(n^2)"], answer: "O(n log n)" },
+            { question: "Which algorithm is used in Huffman Encoding?", options: ["Greedy", "Dynamic Programming", "Backtracking", "Divide & Conquer"], answer: "Greedy" },
+            { question: "What is the height of a complete binary tree with n nodes?", options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], answer: "O(log n)" },
+            { question: "The size of the array should always be _____", options: ["Positive", "Negative", "Whole Number", "Real Number"], answer: "Positive" },
+            { question: "What is the correct way to initialize values in an array?", options: ["my_array [5] = (5,3,4,2,7);", "my_array [5] = {5;3;4;2;7};", "my_array [5] = {5,3,4,2,7,5,6,7,8};", "my_array [5] = {1,2,3,4,5};"], answer: "my_array [5] = {1,2,3,4,5};" },
+            { question: "In an array int arr[3]={1,2,3}, what will happen if we try to access arr[4] in C/C++?", options: ["Run TIme error", "3", "0", "Garbage Value"], answer: "Garbage Value" },
+            { question: "Which of these operators can be used to concatenate two or more String objects?", options: ["'+'", "'+='", "'&'", "None of These"], answer: "'+'" },
+            { question: "Which of these methods of class String is used to obtain the length of the String object?", options: ["get()", "Sizeof()", "lengthof()", "length()"], answer: "length()" },
+            { question: "What advantage does a linked list have over an array?", options: ["A linked list is not of a fixed size", "it's better", "it is easier to use", "A linked list can give you the data faster"], answer: "A linked list is not of a fixed size" },
+            { question: "Nodes in a linked list contain two things: ", options: ["A pointer and a node", "A Pointer and a reference", "Direction and a pointer", "Data and a pointer"], answer: "Data and a pointer" },
+            { question: "The last node of the singly-linked list contains ___", options: ["NULL", "Next pointer", "Data", "None of the above"], answer: "NULL" },
+            { question: "The process of inserting an element in the stack is called ____________", options: ["create", "Evaluation", "Push", "Pop"], answer: "Push" },
+            { question: "In a stack, if a user tries to remove an element from an empty stack it is called?", options: ["Empty collection", "Garbage collection", "Overflow", "Underflow"], answer: "Underflow" },
+            { question: "which data structure type allows deleting data elements from front and inserting at rear?", options: ["Stack", "Queue", "Array", "None"], answer: "Queue" },
+            { question: "Two Basic Operations used in queue are:", options: ["push and pop", "Enqueue & Dequeue", "insert and remove", "None of these"], answer: "Enqueue & Dequeue" },
+            { question: "A Kind of tree where every node in a tree can have at most two children.", options: ["Binary Tree", "Binary Search Tree", "Binary Expression Tree", "None"], answer: "Binary Tree" },
+            { question: "The tree that has left value smaller than the root value and right node greater than the root value, is called?", options: ["Binary tree", "Binary search tree", "complete tree", "None"], answer: "Binary search tree" },
+            { question: "A tree data structure is a------ data structure.", options: ["Hierarchical", "Pre-defined", "primary", "None"], answer: "Hierarchical" },
+            { question: "What is the maximum number of edges in an acyclic undirected graph with n vertices?", options: ["n", "n -+1", "n-2", "n-1"], answer: "n-1" },
+            { question: "What is the time complexity for DFS?", options: ["O(v + e )", "O(v * e)", "O(v)", "none"], answer: "O(v + e)" },
+            
+        ];
+
+        function getRandomQuestions(num) {
+            const shuffled = allQuestions.sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, num);
+        }
+
+        const questions = getRandomQuestions(25);
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer;
+        let timeLeft = 15;
+
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 15;
+            document.getElementById("timer").innerText = timeLeft;
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").innerText = timeLeft;
+                if (timeLeft === 0) {
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                clearInterval(timer);
+                document.querySelector(".quiz-container").innerHTML = `<h2>Quiz Complete!</h2><p>Your Score: ${score} / ${questions.length}</p>`;
+                return;
+            }
+            
+            const q = questions[currentQuestionIndex];
+            document.getElementById("question-counter").innerText = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            document.getElementById("question-text").innerText = q.question;
+            
+            const optionsList = document.getElementById("options-list");
+            optionsList.innerHTML = "";
+            q.options.forEach(option => {
+                const li = document.createElement("li");
+                li.innerHTML = `<label><input type="radio" name="answer" value="${option}"> ${option}</label>`;
+                optionsList.appendChild(li);
+            });
+            
+            startTimer();
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+            if (selectedOption && selectedOption.value === questions[currentQuestionIndex].answer) {
+                score++;
+            }
+            
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

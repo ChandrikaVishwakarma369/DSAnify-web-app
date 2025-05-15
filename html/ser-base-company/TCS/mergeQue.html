@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Merge Sort - Card Sorting</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 60px;
+      height: 90px;
+      background-color: #e293b0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: #1E293B;
+      transition: all 0.5s ease;
+    }
+
+    .highlight {
+      background-color: #00ffff !important;
+      transform: scale(1.2);
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #1E293B;
+      font-weight: bold;
+    }
+
+    .steps-box {
+      margin-top: 30px;
+      background-color: #334155;
+      border-radius: 8px;
+      padding: 15px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .steps-box p {
+      margin: 5px 0;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .pseudocode-box {
+      margin-top: 40px;
+      background-color: #0f172a;
+      padding: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 8px;
+      text-align: left;
+      font-family: monospace;
+      color: white;
+      box-shadow: 0 0 10px rgba(0,255,255,0.2);
+    }
+
+    .pseudocode-box h3 {
+      margin-top: 0;
+      color: cyan;
+    }
+
+    .pseudocode-box pre {
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🃏 Merge Sort - Card Sorting</h1>
+<p>Watch how the array is sorted step-by-step like organizing cards in your hand!</p>
+
+<div class="card-container" id="cardContainer">
+  <div class="card">7</div>
+  <div class="card">3</div>
+  <div class="card">5</div>
+  <div class="card">2</div>
+  <div class="card">4</div>
+</div>
+
+<button onclick="startSort()">Start Sorting</button>
+
+<div class="steps-box" id="stepBox">
+  <h3>🔍 Steps:</h3>
+</div>
+
+<div class="pseudocode-box">
+  <h3>📌 Merge Sort - Pseudocode:</h3>
+  <pre>
+function mergeSort(arr):
+    if length of arr > 1:
+        mid = length of arr / 2
+        leftArray = arr[0...mid]
+        rightArray = arr[mid+1...end]
+
+        mergeSort(leftArray)
+        mergeSort(rightArray)
+
+        merge(leftArray, rightArray, arr)
+
+function merge(left, right, arr):
+    i = 0, j = 0, k = 0
+    while i < len(left) and j < len(right):
+        if left[i] < right[j]:
+            arr[k] = left[i]
+            i++
+        else:
+            arr[k] = right[j]
+            j++
+        k++
+
+    while i < len(left):
+        arr[k] = left[i]
+        i++
+        k++
+
+    while j < len(right):
+        arr[k] = right[j]
+        j++
+        k++
+  </pre>
+  <div>
+    <h3>Time Complexity:</h3>
+    <p>Best Case: O(n log n), if array is already sorted.</p>
+    <p>Worst Case: O(n log n), even in reverse order.</p>
+    <p>Average Case: O(n log n), if array is randomly ordered.</p>
+  </div>
+</div>
+<a href="https://www.geeksforgeeks.org/merge-sort/" style="color: white;">Go for Practice</a>
+<script>
+  async function startSort() {
+    const cards = document.querySelectorAll('.card');
+    const stepBox = document.getElementById('stepBox');
+    stepBox.innerHTML = "<h3>🔍 Steps:</h3>";
+    const arr = Array.from(cards).map(card => parseInt(card.textContent));
+    
+    const newArr = await mergeSort(arr, 0, arr.length - 1, cards, stepBox);
+
+    newArr.forEach((val, idx) => {
+      cards[idx].textContent = val;
+      cards[idx].style.backgroundColor = "#00ffff";
+    });
+
+    addStep(stepBox, "✅ Sorting Complete!");
+  }
+
+  async function mergeSort(arr, start, end, cards, stepBox) {
+    if (start >= end) return [arr[start]];
+
+    const mid = Math.floor((start + end) / 2);
+    const left = await mergeSort(arr, start, mid, cards, stepBox);
+    const right = await mergeSort(arr, mid + 1, end, cards, stepBox);
+
+    const merged = await merge(left, right, start, cards, stepBox);
+    return merged;
+  }
+
+  async function merge(left, right, startIndex, cards, stepBox) {
+    let result = [], i = 0, j = 0;
+
+    while (i < left.length && j < right.length) {
+      const cardLeft = cards[startIndex + i];
+      const cardRight = cards[startIndex + left.length + j];
+
+      highlightCards([cardLeft, cardRight]);
+      await delay(400);
+
+      if (left[i] < right[j]) {
+        result.push(left[i]);
+        addStep(stepBox, `Compare ${left[i]} < ${right[j]} → placed ${left[i]}`);
+        i++;
+      } else {
+        result.push(right[j]);
+        addStep(stepBox, `Compare ${left[i]} ≥ ${right[j]} → placed ${right[j]}`);
+        j++;
+      }
+
+      unhighlightCards([cardLeft, cardRight]);
+      await delay(300);
+    }
+
+    while (i < left.length) {
+      result.push(left[i]);
+      addStep(stepBox, `Left remains: placed ${left[i]}`);
+      i++;
+      await delay(300);
+    }
+
+    while (j < right.length) {
+      result.push(right[j]);
+      addStep(stepBox, `Right remains: placed ${right[j]}`);
+      j++;
+      await delay(300);
+    }
+
+    // Update card UI with merged result
+    for (let k = 0; k < result.length; k++) {
+      cards[startIndex + k].textContent = result[k];
+    }
+
+    return result;
+  }
+
+  function highlightCards(cardsArray) {
+    cardsArray.forEach(card => card.classList.add('highlight'));
+  }
+
+  function unhighlightCards(cardsArray) {
+    cardsArray.forEach(card => card.classList.remove('highlight'));
+  }
+
+  function addStep(stepBox, text) {
+    const p = document.createElement("p");
+    p.textContent = text;
+    stepBox.appendChild(p);
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+</script>
+
+</body>
+</html>

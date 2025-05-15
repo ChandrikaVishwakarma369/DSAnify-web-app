@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Bubble Sort Algorithm</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+      overscroll-behavior: none;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: cyan;
+      text-align: center;
+    }
+
+    #container {
+      display: flex;
+      align-items: flex-end;
+      height: 300px;
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      border: 2px dashed cyan;
+      padding: 10px;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .bar {
+      width: 50px;
+      margin: 0 6px;
+      background-color: cyan; /* corrected color */
+      text-align: center;
+      color: black;
+      font-size: 14px;
+      border-radius: 5px 5px 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: cyan;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: black;
+    }
+
+    p {
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .label {
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    #steps {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 800px;
+      color: #e0e0e0;
+      font-size: 14px;
+      background-color: #2c3e50;
+      padding: 10px;
+      border-radius: 5px;
+      max-height: 200px;
+      overflow-y: scroll;
+    }
+
+    #steps p {
+      margin: 5px 0;
+    }
+
+    #pseudocode, #complexity {
+      margin-top: 30px;
+      background-color: #2c3e50;
+      color: #e0e0e0;
+      padding: 20px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 800px;
+      font-family: monospace;
+    }
+
+    #pseudocode h3, #complexity h3 {
+      color: cyan;
+      margin-bottom: 10px;
+    }
+
+    #pseudocode pre, #complexity pre {
+      background-color: #34495e;
+      padding: 15px;
+      border-radius: 5px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    @media (max-width: 600px) {
+      .bar {
+        width: 40px;
+        margin: 0 4px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      #container {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 0;
+      }
+
+      #steps, #pseudocode, #complexity {
+        width: 100%;
+        padding: 10px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      h2 {
+        font-size: 18px;
+      }
+
+      .bar {
+        width: 30px;
+        margin: 0 3px;
+      }
+
+      button {
+        padding: 15px;
+      }
+
+      #steps, #pseudocode, #complexity {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Bubble Sort: Students Arranging by Height 👦👧</h2>
+  <p>Each block represents a student with their height. Students compare with neighbors and swap to arrange themselves from shortest to tallest.</p>
+
+  <div id="container"></div>
+  <button onclick="bubbleSort()">Start Sorting</button>
+
+  <div id="steps"></div>
+
+  <div id="pseudocode">
+    <h3>Pseudocode for Bubble Sort</h3>
+    <pre>
+BubbleSort(arr):
+    n = length(arr)
+    for i from 0 to n-1:
+        for j from 0 to n-i-1:
+            if arr[j] > arr[j+1]:
+                swap arr[j] and arr[j+1]
+    </pre>
+  </div>
+
+  <div id="complexity">
+    <h3>Time Complexity</h3>
+    <pre>
+Worst Case: O(n^2)  - When the array is sorted in reverse order.
+Best Case: O(n)     - When the array is already sorted.
+Average Case: O(n^2) - When the elements are in random order.
+    </pre>
+  </div>
+  <a href="https://www.geeksforgeeks.org/bubble-sort-algorithm/" style="color: white;">Go to Practice</a>
+  <script>
+    const container = document.getElementById("container");
+    const stepsContainer = document.getElementById("steps");
+
+    let heights = [180, 150, 170, 160, 140, 175, 165];
+    let emojis = ["👦", "👧", "👦", "👧", "👦", "👧", "👦"];
+
+    function createBars() {
+      container.innerHTML = "";
+      heights.forEach((height, i) => {
+        const bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.height = height + "px";
+        bar.innerHTML = `${emojis[i]}<div class="label">${height}cm</div>`;
+        container.appendChild(bar);
+      });
+    }
+
+    async function bubbleSort() {
+      const bars = document.getElementsByClassName("bar");
+      let n = heights.length;
+
+      stepsContainer.innerHTML = "";
+      addStep(`Starting Bubble Sort with heights: ${heights.join(", ")}`);
+
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+          bars[j].style.backgroundColor = "orange";
+          bars[j + 1].style.backgroundColor = "orange";
+
+          await new Promise(resolve => setTimeout(resolve, 500));
+
+          if (heights[j] > heights[j + 1]) {
+            bars[j].style.backgroundColor = "red";
+            bars[j + 1].style.backgroundColor = "red";
+
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            [heights[j], heights[j + 1]] = [heights[j + 1], heights[j]];
+            [emojis[j], emojis[j + 1]] = [emojis[j + 1], emojis[j]];
+
+            bars[j].style.height = heights[j] + "px";
+            bars[j].innerHTML = `${emojis[j]}<div class="label">${heights[j]}cm</div>`;
+            bars[j + 1].style.height = heights[j + 1] + "px";
+            bars[j + 1].innerHTML = `${emojis[j + 1]}<div class="label">${heights[j + 1]}cm</div>`;
+
+            addStep(`Swapped: ${heights[j]}cm (student ${emojis[j]}) and ${heights[j + 1]}cm (student ${emojis[j + 1]})`);
+          }
+
+          bars[j].style.backgroundColor = "#e293b3";
+          bars[j + 1].style.backgroundColor = "#e293b3";
+        }
+      }
+
+      addStep(`Sorted heights: ${heights.join(", ")}`);
+    }
+
+    function addStep(step) {
+      const stepElement = document.createElement("p");
+      stepElement.textContent = step;
+      stepsContainer.appendChild(stepElement);
+    }
+
+    createBars();
+  </script>
+
+</body>
+</html>

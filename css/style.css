@@ -1,0 +1,373 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family:  Georgia, 'Times New Roman', Times, serif;
+}
+html, body{
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    overflow-x: hidden; /* Horizontal scroll remove karega */
+    overscroll-behavior: none; /* Scroll ke bouncing effect ko disable karega */
+    /* overflow-y: scroll; Scroll hamesha visible rahega */
+    overflow: visible !important;
+    background-color: #1E293b;
+}
+.main{
+    width: 100%;
+    height: 100%;
+    position: relative; 
+}
+.main .head{
+    width: 100%;
+    height: 7vw;
+    background-color: #1E293b;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0px 1px 1px  #e0e0e0;
+    border-radius: 10px;
+    position: fixed; 
+    top: 0;  
+    padding: auto;
+    z-index: 2;
+}
+
+.headLeft {
+    width: 30%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 14px;
+}
+.head .headLeft img{
+    height: 6vw;
+    width: 6vw;
+    margin-left: 15%;
+}
+.headMiddle {
+    width: 70%;
+    height: 80px;
+    display: flex;
+    padding: 30px;
+    justify-content:right;
+    align-items: center;
+}
+ .headMiddle p{
+    font-size: 2.5vw;
+    font-weight: 1000; 
+    letter-spacing: 4px;
+    color: cyan;
+    margin-right: 15%;
+ }  
+/* .headRight{
+    width: 25%;
+    height: 80px;
+    font-size: 3.5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+} */
+/* .headRight button{
+    font-size: 1.5vw;
+    font-weight: 600;
+    color: #e0e0e0;
+    padding: 0.2vw 0.6vw;
+    background-color: transparent;
+}
+.headRight button:hover{
+    cursor: pointer;
+    color: cyan;
+} */
+
+.navAndContent{
+    width: 100%;
+    height: auto;
+    margin-top: 7%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5vw;
+}
+.navAndContent .navbar{
+    display: flex;
+    height: 480px;
+    width: 24%;
+    margin-right: 1%;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    border-radius: 15px;
+    padding: 1vw 1.5vw;
+    position: sticky;
+    top: 90px;
+    box-shadow: 0px 3px 3px 1px #e0e0e0;
+    
+   
+}
+.navAndContent h3{
+    text-align: center;
+    margin-bottom: 10px;
+    margin-top: 7px;
+    font-size: 1.5vw;
+    font-weight: 800;
+}
+.navAndContent .navbar h3{
+    color: #F0F8FF;
+    font-weight: 700;
+}
+.navAndContent a{
+    color: 	#e0e0e0;
+}
+.learningNav{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.learningNav a{
+    text-decoration: none;
+    margin: 0.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+.learningNav a:hover{
+    color: cyan;
+}
+.practiceNav{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.practiceNav a{
+    text-decoration: none;
+    margin: 0.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+.practiceNav a:hover{
+    color: cyan;
+}
+.practiceNav i{
+    display: none;
+}
+.learningContentContainer{
+    width: 74%;
+    height: auto;
+    margin-left: 1%;
+    padding: 1vw 1vw;
+    border-radius: 15px;
+    box-shadow: 0px 2px 2px #e0e0e0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.learning{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content :space-around; 
+   
+}
+.learning h2{
+    font-weight: 700;
+    margin-left: 0.5rem;
+    padding-bottom:1rem;
+    text-align: center;
+    font-size: 2vw;
+    color: #e0e0e0;
+
+}
+.learning h3{
+    font-weight: 600;
+    margin-left: 0.5rem;
+    padding-bottom:1rem;
+    text-align: center;
+    border-bottom: 2px solid #e0e0e0;
+    color: cyan;
+}
+.learning h3 i{
+    font-weight: 600;
+    margin-right: 0.5rem;
+    text-align: center;
+    color: cyan;
+}
+.sort{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:space-evenly;
+    align-items: center;
+}
+.sort div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}.sort div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.sort div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}
+.ListSearch{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:space-evenly;
+    align-items: center;
+}
+.ListSearch div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}
+.ListSearch div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.ListSearch div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}
+.GraphSearch{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:space-evenly;
+    align-items: center;
+}
+.GraphSearch div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}
+.GraphSearch div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.GraphSearch div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}
+.DataStructures{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:space-evenly;
+    align-items: center;
+}
+.DataStructures div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}
+.DataStructures div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.DataStructures div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}
+.Recursion{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:flex-start;
+    align-items: flex-start;
+}
+.Recursion div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}
+.Recursion div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.Recursion div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}
+.Quiz{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:flex-start;
+    align-items: flex-start;
+}
+.Quiz div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}
+.Quiz div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.Quiz div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}
+.frequentlyQue{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:flex-start;
+    align-items: flex-start;
+}
+.frequentlyQue div{
+    width: 14.2vw;
+    height: 18vh;
+    background-color: #191e2e;
+    margin: 2vw 2vw 2vw 2vw;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.5s ease;
+}
+.frequentlyQue div:hover{
+    cursor: pointer;
+    box-shadow: 0px 3px 15px cyan;
+}
+.frequentlyQue div h4{
+    text-align: center;
+    margin-top: 25%;
+    color: #e0e0e0;
+    font-weight: 100;
+}

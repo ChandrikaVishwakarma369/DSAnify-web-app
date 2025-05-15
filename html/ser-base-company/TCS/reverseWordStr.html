@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reverse Dot-Separated Words Visualizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      text-align: center;
+      overscroll-behavior: none;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #00bcd4;
+      margin-bottom: 10px;
+    }
+
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    input {
+      width: 300px;
+    }
+
+    button {
+      background-color: #00bcd4;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #007b7f;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+
+    .highlight {
+      color: #ff6347;
+      font-weight: bold;
+    }
+
+    .step {
+      padding: 10px;
+      margin: 10px auto;
+      border-radius: 8px;
+      background-color: #334155;
+      width: fit-content;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .word {
+      padding: 5px 10px;
+      display: inline-block;
+      margin: 5px;
+      border-radius: 5px;
+      background-color: #333;
+    }
+
+    .final {
+      margin-top: 30px;
+      font-size: 1.4em;
+      color: #00ffcc;
+    }
+
+    pre {
+      background-color: #0f172a;
+      padding: 15px;
+      text-align: left;
+      max-width: 700px;
+      margin: 30px auto;
+      border-left: 5px solid #00bcd4;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reverse Dot-Separated Words Visualizer</h1>
+
+  <label for="input-str">Enter dot-separated string:</label><br>
+  <input type="text" id="input-str" value="i.like.this.program.very.much" />
+  <br><br>
+
+  <button onclick="reverseWords()">🔄 Reverse Words</button>
+
+  <div id="result"></div>
+  <div class="final" id="final-output"></div>
+
+  <h2 style="color: #00bcd4;">🧠 Pseudocode</h2>
+  <pre><code>
+function reverseWords(str):
+    words = split str by "."
+    filtered = remove empty strings from words
+    reversed = reverse(filtered)
+    result = join reversed with "."
+    return result
+  </code></pre>
+
+  <h2 style="color: #00bcd4;">⏱️ Time Complexity</h2>
+  <pre><code>
+Splitting the string → O(n)
+Filtering words      → O(n)
+Reversing array      → O(n)
+Joining result       → O(n)
+
+➡️ Overall Time Complexity: O(n)
+  </code></pre>
+<a href="https://www.geeksforgeeks.org/reverse-words-in-a-given-string/" style="color: white;">Go to Practice</a>
+  <script>
+    function reverseWords() {
+      const input = document.getElementById("input-str").value.trim();
+      const resultDiv = document.getElementById("result");
+      const finalDiv = document.getElementById("final-output");
+
+      resultDiv.innerHTML = "";
+      finalDiv.innerHTML = "";
+
+      if (!input) {
+        resultDiv.innerText = "❌ Please enter a valid string.";
+        return;
+      }
+
+      // Step 1: Split string by '.'
+      let words = input.split(".");
+      showStep("Step 1: Split by dot", words);
+
+      // Step 2: Remove empty strings (due to multiple/leading/trailing dots)
+      let filtered = words.filter(word => word.length > 0);
+      showStep("Step 2: Remove empty entries", filtered);
+
+      // Step 3: Reverse the array
+      let reversed = [...filtered].reverse();
+      showStep("Step 3: Reverse the array", reversed);
+
+      // Step 4: Join by dot
+      let finalStr = reversed.join(".");
+      showStep("Step 4: Join using dot", [finalStr]);
+
+      // Final Output
+      finalDiv.innerHTML = `✅ <span class="highlight">Reversed Output:</span> ${finalStr}`;
+    }
+
+    function showStep(label, wordsArray) {
+      const resultDiv = document.getElementById("result");
+
+      const stepDiv = document.createElement("div");
+      stepDiv.classList.add("step");
+
+      const labelEl = document.createElement("div");
+      labelEl.classList.add("highlight");
+      labelEl.textContent = label;
+      stepDiv.appendChild(labelEl);
+
+      wordsArray.forEach(word => {
+        const wordSpan = document.createElement("span");
+        wordSpan.classList.add("word");
+        wordSpan.textContent = word;
+        stepDiv.appendChild(wordSpan);
+      });
+
+      resultDiv.appendChild(stepDiv);
+    }
+  </script>
+
+</body>
+</html>

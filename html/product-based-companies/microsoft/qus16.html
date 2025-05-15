@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microsoft DSA - Best Time to Buy and Sell Stock</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧩 Microsoft Interview Question</h2>
+    <div class="desc">
+      <strong>Best Time to Buy and Sell Stock</strong><br />
+      Given an array of prices where `prices[i]` is the price of a given stock on the `i-th` day, determine the maximum profit you can achieve by buying and selling one share of the stock.<br />
+      <a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" style="color: #e8eaed;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="pricesInput" placeholder="Enter stock prices as array: [7,1,5,3,6,4]" />
+    <button onclick="maxProfit()">🔍 Find Maximum Profit</button>
+
+    <div id="result" class="output"></div>
+
+    <h3>Time Complexity:</h3>
+    <p>Time Complexity: <strong>O(n)</strong> where `n` is the number of days (length of the array). We go through the array once to find the minimum price and calculate the maximum profit.</p>
+
+    <h3>Pseudo Code:</h3>
+    <pre>
+    function maxProfit(prices):
+        Initialize minPrice = Infinity
+        Initialize maxProfit = 0
+        for price in prices:
+            if price < minPrice:
+                minPrice = price
+            else:
+                maxProfit = max(maxProfit, price - minPrice)
+        return maxProfit
+    </pre>
+  </div>
+
+  <script>
+    function maxProfit() {
+      const input = document.getElementById('pricesInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let prices;
+      try {
+        prices = JSON.parse(input);
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid array of prices like: [7,1,5,3,6,4]</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let minPrice = Infinity;
+      let maxProfit = 0;
+
+      for (let i = 0; i < prices.length; i++) {
+        if (prices[i] < minPrice) {
+          minPrice = prices[i];
+        } else {
+          maxProfit = Math.max(maxProfit, prices[i] - minPrice);
+        }
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Maximum Profit: ${maxProfit}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

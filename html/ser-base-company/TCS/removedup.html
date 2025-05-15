@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../../11zon_cropped.png">
+    <title>Remove Duplicates - Party Guest List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1E293B; /* Dark background color */
+            color: #e0e0e0; /* Light text color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            overscroll-behavior: none;
+
+        }
+
+        .title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #64b5f6; /* Cyan color for title */
+        }
+
+        .guest-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .guest {
+            font-size: 22px;
+            padding: 10px 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            background-color: #fff;
+            color: #4CAF50;
+            transition: transform 0.3s ease, opacity 0.5s ease;
+        }
+
+        .removed {
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .distinct {
+            color: #2196F3; /* Blue color for distinct elements */
+            background-color: #e0f7fa;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .input-container {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            padding: 10px;
+            font-size: 18px;
+            width: 70vw;
+            max-width: 400px;
+            border-radius: 8px;
+            border: 2px solid #64b5f6;
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            margin-top: 30px;
+        }
+
+        .btn {
+            background-color: #64b5f6;
+            color: #fff;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1976d2;
+        }
+
+        .emoji {
+            font-size: 28px;
+            margin: 10px;
+        }
+
+        .process-step {
+            font-size: 18px;
+            margin-top: 15px;
+            color: #FFEB3B; /* Yellow for process steps */
+            font-weight: bold;
+        }
+        h2{
+            color: cyan;
+        }
+        a{
+  color : #e0e0e0;
+}
+    </style>
+</head>
+<body>
+    <h2>Removing Duplicates in array with Real World example</h2>
+    <div class="title">🎉 Party Guest List - Removing Duplicates 🎉</div>
+
+    <div class="input-container">
+        <input type="text" id="guestInput" class="input-field" placeholder="Enter guest names separated by commas (e.g. Alice, Bob, Alice)">
+    </div>
+
+    <div class="guest-list" id="guestList"></div>
+    
+    <div class="result" id="result">Unique Guests: </div>
+
+    <div id="processSteps" class="process-step"></div>
+
+    <div class="btn-container">
+        <button class="btn" id="startBtn">Start Animation</button>
+        <button class="btn" id="resetBtn">Reset List</button>
+    </div>
+
+    <div class="emoji">
+        <span>👥</span> <span>✨</span> <span>✅</span>
+    </div>
+    <a href="https://www.geeksforgeeks.org/remove-duplicates-sorted-array/">Go to practice</a>
+    <script>
+        let guests = [];
+        const uniqueGuests = [];
+
+        const guestListContainer = document.getElementById("guestList");
+        const resultContainer = document.getElementById("result");
+        const processStepsContainer = document.getElementById("processSteps");
+
+        // Function to display the list of guests on screen
+        function displayGuestList(arr) {
+            guestListContainer.innerHTML = '';
+            arr.forEach(item => {
+                const guestElement = document.createElement('div');
+                guestElement.classList.add('guest');
+                guestElement.textContent = item;
+                guestListContainer.appendChild(guestElement);
+            });
+        }
+
+        // Function to remove duplicates and animate the process
+        function removeDuplicates() {
+            let idx = 0; // index for unique guests
+            let currentStep = 1;
+
+            processStepsContainer.textContent = `Step ${currentStep}: Checking Guests...`;
+
+            guests.forEach((guest, i) => {
+                setTimeout(() => {
+                    if (i === 0 || guest !== guests[i - 1]) {
+                        uniqueGuests.push(guest);
+                        guestListContainer.children[idx].classList.add('distinct'); // Mark it as distinct
+                        processStepsContainer.textContent = `Step ${++currentStep}: "${guest}" is a unique guest.`;
+                        idx++;
+                    } else {
+                        guestListContainer.children[i].classList.add('removed'); // Fade out duplicates
+                        processStepsContainer.textContent = `Step ${++currentStep}: "${guest}" is a duplicate.`;
+                    }
+                }, i * 1000); // Delay for each guest
+            });
+
+            setTimeout(() => {
+                resultContainer.textContent = `Unique Guests: [${uniqueGuests.join(', ')}]`; // Show unique list after animation
+            }, guests.length * 1000); // Wait until all guests have been processed
+        }
+
+        // Event listeners for buttons
+        document.getElementById("startBtn").addEventListener("click", function() {
+            const input = document.getElementById("guestInput").value;
+            guests = input.split(',').map(name => name.trim());
+            displayGuestList(guests); // Show the initial list
+            processStepsContainer.textContent = "Step 1: Starting process...";
+
+            setTimeout(removeDuplicates, 2000); // Animation starts after 2 seconds
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", function() {
+            uniqueGuests.length = 0; // Reset the unique list
+            guestListContainer.innerHTML = ''; // Clear the guest list
+            resultContainer.textContent = "Unique Guests: "; // Reset the result
+            processStepsContainer.textContent = ""; // Reset the process steps
+            document.getElementById("guestInput").value = ''; // Clear input field
+        });
+
+    </script>
+
+</body>
+</html>

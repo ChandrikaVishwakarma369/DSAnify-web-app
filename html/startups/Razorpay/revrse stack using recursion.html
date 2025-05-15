@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reverse Stack Using Recursion</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .stack-container {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      margin-top: 20px;
+      min-height: 240px;
+    }
+
+    .stack-item {
+      width: 80px;
+      height: 50px;
+      background-color: #1e1e1e;
+      color: #4ec9b0;
+      border: 2px solid #3c3c3c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin: 6px 0;
+      border-radius: 6px;
+      transition: all 0.4s ease;
+    }
+
+    .highlight {
+      background-color: #f57c00 !important;
+      color: #000 !important;
+    }
+
+    .result {
+      font-size: 18px;
+      color: #4ec9b0;
+      text-align: center;
+      margin-top: 20px;
+      animation: fadeIn 1s forwards;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 20px auto;
+      display: block;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #378cfb;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      background-color: #1e1e1e;
+      padding: 16px;
+      border-radius: 10px;
+      color: #d4d4d4;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔁 Reverse Stack Using Recursion</h2>
+    <div class="desc">
+      Reverse a given stack of <code>N</code> integers using recursion.<br/>
+      No extra space is allowed except recursion stack.
+      <br><br>
+      <strong>Example:</strong><br/>
+      Input: [1, 2, 3, 4, 5] → Output: [5, 4, 3, 2, 1]
+    </div>
+
+    <div class="stack-container" id="stackContainer"></div>
+
+    <button onclick="startReverse()">▶️ Start Animation</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br/>
+      <p><code>O(N^2)</code> in the worst case due to inserting at bottom in each recursion</p>
+
+      <strong>Pseudo Code:</strong>
+      <pre>
+function reverse(stack):
+    if stack is empty:
+        return
+    temp = pop(stack)
+    reverse(stack)
+    insertAtBottom(stack, temp)
+
+function insertAtBottom(stack, value):
+    if stack is empty:
+        push(value)
+        return
+    temp = pop(stack)
+    insertAtBottom(stack, value)
+    push(temp)
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    let stack = [1, 2, 3, 4, 5];  // You can change initial stack here
+    const stackContainer = document.getElementById("stackContainer");
+    const resultDiv = document.getElementById("result");
+
+    function renderStack() {
+      stackContainer.innerHTML = "";
+      for (let val of stack) {
+        const div = document.createElement("div");
+        div.className = "stack-item";
+        div.textContent = val;
+        stackContainer.appendChild(div);
+      }
+    }
+
+    async function insertAtBottom(val) {
+      if (stack.length === 0) {
+        stack.push(val);
+        renderStack();
+        await delay(500);
+        return;
+      }
+
+      let temp = stack.pop();
+      renderStack();
+      await delay(500);
+
+      await insertAtBottom(val);
+
+      stack.push(temp);
+      renderStack();
+      await delay(500);
+    }
+
+    async function reverseStack() {
+      if (stack.length === 0) return;
+
+      let temp = stack.pop();
+      renderStack();
+      await delay(500);
+
+      await reverseStack();
+      await insertAtBottom(temp);
+    }
+
+    async function startReverse() {
+      resultDiv.textContent = "";
+      renderStack();
+      await delay(500);
+
+      await reverseStack();
+
+      resultDiv.textContent = `✅ Output: [${stack.join(", ")}]`;
+    }
+
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    renderStack(); // Initial stack rendering
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Majority Element</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📊 Majority Element</h2>
+    <div class="desc">
+      Find the element that appears more than ⌊n/2⌋ times in the array using Boyer-Moore Voting Algorithm.
+    </div>
+
+    <input type="text" id="arrInput" placeholder="Enter numbers (comma separated)" />
+    <button onclick="findMajority()">🔍 Find Majority Element</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>O(n), with O(1) space using Boyer-Moore Voting Algorithm.</p>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function majorityElement(nums):
+    count = 0
+    candidate = None
+
+    for num in nums:
+        if count == 0:
+            candidate = num
+        if num == candidate:
+            count += 1
+        else:
+            count -= 1
+
+    return candidate
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findMajority() {
+      const input = document.getElementById('arrInput').value;
+      const nums = input.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n));
+      const resultDiv = document.getElementById('result');
+
+      if (nums.length === 0) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ <span>Please enter valid numbers.</span>';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let count = 0;
+      let candidate = null;
+
+      for (const num of nums) {
+        if (count === 0) candidate = num;
+        count += (num === candidate) ? 1 : -1;
+      }
+
+      // Optional verification (if needed)
+      const frequency = nums.filter(n => n === candidate).length;
+      const majority = frequency > Math.floor(nums.length / 2) ? candidate : "❌ No Majority Element";
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = `✅ <span>Majority Element: ${majority}</span>`;
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

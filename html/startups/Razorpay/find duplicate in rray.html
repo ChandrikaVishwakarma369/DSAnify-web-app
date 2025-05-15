@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find Duplicates in Array</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔁 Find Duplicates in Array</h2>
+    <div class="desc">
+      Enter an array of integers to find all elements that appear more than once.
+    </div>
+
+    <input type="text" id="array" placeholder="Enter array (comma separated)" />
+    <button onclick="findDuplicates()">🔍 Find Duplicates</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>O(n), using a frequency map to count elements.</p>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function findDuplicates(arr):
+    freq = {}
+    for num in arr:
+        freq[num] = freq.get(num, 0) + 1
+    return [key for key, val in freq.items() if val > 1]
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findDuplicates() {
+      const input = document.getElementById('array').value;
+      const arr = input.split(',').map(num => parseInt(num.trim())).filter(n => !isNaN(n));
+      const resultDiv = document.getElementById('result');
+
+      if (arr.length === 0) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ <span>Please enter a valid array.</span>';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const freq = {};
+      for (const num of arr) {
+        freq[num] = (freq[num] || 0) + 1;
+      }
+
+      const duplicates = Object.keys(freq)
+        .filter(key => freq[key] > 1)
+        .map(Number);
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = duplicates.length > 0
+        ? `✅ <span>Duplicates Found: ${duplicates.join(', ')}</span>`
+        : '✅ <span>No duplicates found!</span>';
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

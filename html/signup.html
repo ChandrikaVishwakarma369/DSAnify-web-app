@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup to DSAnify</title>
+    <link rel="icon" href="./../11zon_cropped.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        :root{
+            --accent-color :#1e293b;
+            --text-color : #172033;
+            --input-color : #f3f0ff;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        html{
+            font-family: poppins,sans-serif;
+            text-align: center;
+        }
+        body{
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .wrapper{
+            box-sizing: border-box;
+            background-color: var(--accent-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        h1{
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: cyan;
+        }
+        form{
+            width: min(400px,100%);
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        form > div{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        form label {
+            flex-shrink: 0;
+            height: 50px;
+            width: 50px;
+            background-color: cyan;
+            border-radius: 10px 0 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        form input{
+            box-sizing: border-box;
+            flex-grow: 1;
+            min-width: 0;
+            height: 50px;
+            padding: 1em;
+            font: inherit;
+            border-radius: 0 10px 10px 0;
+            border: 2px solid rgb(211, 255, 255);
+            border-left: none;
+            background-color: rgb(211, 255, 255);
+            transition: 150ms ease;
+        }
+        form input:hover{
+            border: 2px solid cyan;
+            border-left: none;
+        }
+        form button{
+            margin-top: 10px;
+            border: none;
+            padding: .65em 3em;
+            border-radius: 1000px;
+            background-color: cyan;
+            color: black;
+            font: inherit;
+            cursor: pointer;
+            transition: 150ms ease;
+        }
+        @media(max-width:1100px){
+            .wrapper{
+                width: min(600px, 100%);
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>signup</h1>
+        <form id="form">
+            <div class="incorrect">
+                <label for="firstNameInput">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/></svg>
+                </label>
+                <input type="text " name="firstName" id="firstNameInput" placeholder="First Name">
+            </div>
+            <div>
+                <label for="emailInput">
+                    <span>@</span>
+                </label>
+                <input type="email" name="email" id="emailInput" placeholder="Email">
+            </div>
+            <div>
+                <label for="passwordInput">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>
+                </label>
+                <input type="password" name="password" id="passwordInput" placeholder="Password">
+            </div>
+            <div>
+                <label for="repeatPasswordInput">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>
+                </label>
+                <input type="password" name="repeatPassword" id="repeatPasswordInput" placeholder="Repeat Password">
+            </div>
+            <button type="submit">Signup</button>
+        </form>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("form");
+        const firstNameInput = document.getElementById("firstNameInput");
+        const emailInput = document.getElementById("emailInput");
+        const passwordInput = document.getElementById("passwordInput");
+        const repeatPasswordInput = document.getElementById("repeatPasswordInput");
+        const wrapper = document.querySelector(".wrapper");
+
+        const errorContainer = document.createElement("div");
+        errorContainer.id = "errorContainer";
+        errorContainer.style.padding = "10px";
+        errorContainer.style.marginTop = "10px";
+        errorContainer.style.borderRadius = "5px";
+        errorContainer.style.fontSize = "0.9rem";
+        errorContainer.style.display = "none"; // Hide initially
+        wrapper.insertBefore(errorContainer, form);
+
+        form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearErrors();
+        let errors = [];
+        let errorColor = "#ff6b6b";
+
+        if (firstNameInput.value.trim() === "") {
+            errors.push("First name is required");
+            firstNameInput.style.border = `2px solid ${errorColor}`;
+        }
+        if (emailInput.value.trim() === "") {
+            errors.push("Email is required");
+            emailInput.style.border = `2px solid ${errorColor}`;
+        } else if (!validateEmail(emailInput.value)) {
+            errors.push("Invalid email format");
+            emailInput.style.border = `2px solid ${errorColor}`;
+        }
+        if (passwordInput.value.trim() === "") {
+            errors.push("Password is required");
+            passwordInput.style.border = `2px solid ${errorColor}`;
+        }
+        if (repeatPasswordInput.value.trim() === "") {
+            errors.push("Please confirm your password");
+            repeatPasswordInput.style.border = `2px solid ${errorColor}`;
+        } else if (passwordInput.value !== repeatPasswordInput.value) {
+            errors.push("Passwords do not match");
+            repeatPasswordInput.style.border = `2px solid ${errorColor}`;
+        }
+
+        if (errors.length > 0) {
+            errorContainer.style.display = "block";
+            errorContainer.style.color = errorColor; // Setting text color same as border color
+            errorContainer.innerHTML = errors.join("<br>");
+        } else {
+            errorContainer.style.display = "none";
+            alert("Signup successful!");
+            form.submit();
+        }
+        });
+
+        function clearErrors() {
+        errorContainer.style.display = "none";
+        errorContainer.innerHTML = "";
+        document.querySelectorAll("input").forEach(input => input.style.border = "");
+        }
+
+        function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+        }
+        });
+    </script>
+</body>
+</html>

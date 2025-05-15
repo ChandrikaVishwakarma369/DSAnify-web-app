@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rotate Image by 90 Degrees</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      background-color: #202124;
+      font-family: 'Segoe UI', sans-serif;
+      color: #f1f1f1;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background-color: #2a2a3b;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 200, 255, 0.25);
+    }
+    h2 {
+      text-align: center;
+      color: #61dafb;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+    }
+    input {
+      background-color: #3c4043;
+      color: white;
+    }
+    button {
+      background-color: #61dafb;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #40c4ff;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      animation: fadeIn 0.6s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    pre {
+      background-color: #1f1f2e;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 24px;
+      overflow-x: auto;
+    }
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 100%;
+      text-align: center;
+    }
+    td {
+      padding: 8px;
+      border: 1px solid #444;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔄 Rotate Image by 90 Degrees</h2>
+    <p>Enter an n x n matrix and rotate the image by 90 degrees in-place.</p>
+    <input type="text" id="matrixInput" placeholder="Enter a 2D matrix (e.g. [[1,2],[3,4]])" />
+    <button onclick="rotateImage()">Rotate Image</button>
+    <div id="result" class="output"></div>
+
+    <h3>Pseudo Code:</h3>
+    <pre>
+function rotateImage(matrix):
+    n = length of matrix
+    for i = 0 to n-1:
+        for j = i to n-1:
+            swap(matrix[i][j], matrix[j][i])
+    
+    for i = 0 to n-1:
+        reverse(matrix[i])
+
+    return matrix
+    </pre>
+  </div>
+
+  <script>
+    function rotateImage() {
+      const input = document.getElementById('matrixInput').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      try {
+        // Parse the input into a matrix
+        const matrix = JSON.parse(input);
+
+        if (matrix.length === 0 || matrix.some(row => row.length !== matrix.length)) {
+          resultDiv.innerHTML = "❌ Please enter a valid square matrix.";
+          return;
+        }
+
+        // Step 1: Transpose the matrix (swap matrix[i][j] with matrix[j][i])
+        const n = matrix.length;
+        for (let i = 0; i < n; i++) {
+          for (let j = i; j < n; j++) {
+            [matrix[i][j], matrix[j][i]] = [matrix[j][i], matrix[i][j]];
+          }
+        }
+
+        // Step 2: Reverse each row
+        for (let i = 0; i < n; i++) {
+          matrix[i].reverse();
+        }
+
+        // Display result
+        resultDiv.innerHTML = `✅ Rotated Matrix:<br><br>${matrixToString(matrix)}`;
+      } catch (error) {
+        resultDiv.innerHTML = "❌ Please enter a valid square matrix.";
+      }
+    }
+
+    function matrixToString(matrix) {
+      return matrix.map(row => `[${row.join(', ')}]`).join('<br>');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Longest Palindromic Substring Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: none;
+      width: 60%;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: cyan;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    #visualArea {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .char-box {
+      padding: 10px;
+      border: 2px solid '#e293b';
+      margin: 5px;
+      min-width: 30px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .highlight-center {
+      background-color: #00ffff88;
+      transform: scale(1.2);
+    }
+
+    .highlight-check {
+      background-color: #facc15aa;
+    }
+
+    .highlight-match {
+      background-color: #22c55eaa;
+    }
+
+    .result-box {
+      font-size: 1.4rem;
+      margin-top: 20px;
+      color: cyan;
+    }
+
+    .explanation {
+      text-align: left;
+      margin-top: 30px;
+      background-color: #334155;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .explanation h2{
+        color: cyan;
+    }
+    .step {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    pre {
+      background-color: #1E293B;
+      padding: 10px;
+      overflow-x: auto;
+      color: #e0e0e0;
+      border-left: 4px solid cyan;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Longest Palindromic Substring Visualizer</h1>
+    <input type="text" id="inputString" placeholder="Type your string here..." />
+    <button onclick="startVisualization()">Check</button>
+
+    <div id="visualArea"></div>
+
+    <div class="result-box" id="resultBox"></div>
+
+    <div class="explanation">
+      <h2>📘 Step-by-step Explanation</h2>
+      <div id="stepExplanation"></div>
+
+      <h2>🧠 Pseudocode</h2>
+      <pre>
+for each index i in string:
+    checkPalindrome(i, i)       // Odd length center
+    checkPalindrome(i, i + 1)   // Even length center
+
+function checkPalindrome(left, right):
+    while left >= 0 and right < n and s[left] == s[right]:
+        if (right - left + 1) > maxLength:
+            update longest substring
+        move left-- and right++
+      </pre>
+
+      <h2>⏱️ Time & Space Complexity</h2>
+      <ul>
+        <li><strong>Time Complexity:</strong> O(n²)</li>
+        <li><strong>Space Complexity:</strong> O(1)</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    async function startVisualization() {
+      const input = document.getElementById("inputString").value;
+      const visualArea = document.getElementById("visualArea");
+      const resultBox = document.getElementById("resultBox");
+      const explanation = document.getElementById("stepExplanation");
+
+      if (input === "") {
+        resultBox.innerText = "Please enter a string.";
+        return;
+      }
+
+      // Reset UI
+      visualArea.innerHTML = "";
+      resultBox.innerText = "";
+      explanation.innerHTML = "";
+
+      const chars = input.split("");
+      const spans = [];
+
+      chars.forEach((char) => {
+        const span = document.createElement("div");
+        span.className = "char-box";
+        span.textContent = char;
+        visualArea.appendChild(span);
+        spans.push(span);
+      });
+
+      let maxLen = 0;
+      let startIdx = 0;
+
+      async function expandAroundCenter(left, right, centerType) {
+        explanation.innerHTML += `<div class="step">🔹 Checking center at indices ${left} ${right !== left ? "and " + right : ""} (${centerType})</div>`;
+
+        while (left >= 0 && right < input.length && input[left] === input[right]) {
+          // Clear highlights
+          spans.forEach(span => span.classList.remove("highlight-center", "highlight-check"));
+
+          spans[Math.floor((left + right) / 2)].classList.add("highlight-center");
+          spans[left].classList.add("highlight-check");
+          spans[right].classList.add("highlight-check");
+
+          explanation.innerHTML += `<div class="step">🔄 Comparing "${input[left]}" and "${input[right]}" → ✅ Match</div>`;
+
+          if ((right - left + 1) > maxLen) {
+            maxLen = right - left + 1;
+            startIdx = left;
+
+            explanation.innerHTML += `<div class="step">✨ New Longest Palindrome Found: "${input.slice(startIdx, startIdx + maxLen)}"</div>`;
+            spans.forEach(span => span.classList.remove("highlight-match"));
+            for (let i = startIdx; i <= right; i++) {
+              spans[i].classList.add("highlight-match");
+            }
+          }
+
+          await new Promise(res => setTimeout(res, 600));
+          left--;
+          right++;
+        }
+      }
+
+      for (let i = 0; i < input.length; i++) {
+        await expandAroundCenter(i, i, "odd");
+        await expandAroundCenter(i, i + 1, "even");
+      }
+
+      resultBox.innerText = `✅ Longest Palindromic Substring: "${input.slice(startIdx, startIdx + maxLen)}"`;
+    }
+  </script>
+</body>
+</html>

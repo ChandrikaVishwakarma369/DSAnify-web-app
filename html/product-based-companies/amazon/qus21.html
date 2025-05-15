@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Linked List</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #334155;
+      color: white;
+    }
+    button {
+      background-color: #22d3ee;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #22d3ee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧩 Linked List Interview Question</h2>
+    <div class="desc">
+      <strong>Reverse a Linked List:</strong><br>
+      Reverse a singly linked list and return its head.<br>
+      <a href="https://leetcode.com/problems/reverse-linked-list/" style="color: #e0e0e0;">Go to solution</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(1)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function reverseLinkedList(head):
+    previous = null
+    current = head
+
+    while current is not null:
+        nextNode = current.next      // store next node
+        current.next = previous      // reverse current node's pointer
+        previous = current           // move previous and current one step forward
+        current = nextNode
+
+    return previous                    // previous is the new head
+      </pre>
+    </div>
+
+    <input type="text" id="linkedListInput" placeholder="Enter list like: [1, 2, 3, 4, 5]" />
+    <button onclick="reverseLinkedList()">✅ Reverse Linked List</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function reverseLinkedList() {
+      const input = document.getElementById('linkedListInput').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Parse input string into an array
+      let arr = [];
+      try {
+        arr = JSON.parse(input);
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid input format. Please enter an array of integers.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Function to reverse the list
+      function reverse(arr) {
+        let previous = null;
+        let current = arr;
+
+        while (current !== null) {
+          let nextNode = current.next;
+          current.next = previous;
+          previous = current;
+          current = nextNode;
+        }
+
+        return previous;
+      }
+
+      // Reverse the input linked list
+      let reversedList = reverse(arr);
+      
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Reversed List: ${JSON.stringify(reversedList)}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

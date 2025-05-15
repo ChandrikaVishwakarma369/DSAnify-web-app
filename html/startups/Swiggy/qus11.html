@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Palindrome Check</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #ff5722;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - Palindrome Check</h2>
+    <div class="desc">
+      <strong>Check if a String is a Palindrome:</strong><br>
+      Given a string, check if it is a palindrome (it reads the same backward as forward).<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(1)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function isPalindrome(s):
+    clean the string (remove non-alphanumeric, make lowercase)
+    left = 0, right = length of string - 1
+
+    while left < right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+
+    return True
+      </pre>
+    </div>
+
+    <input type="text" id="stringInput" placeholder="Enter string like: A man a plan a canal Panama" />
+    <button onclick="checkPalindrome()">✅ Check Palindrome</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkPalindrome() {
+      const input = document.getElementById('stringInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (input === "") {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid string.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Function to check if the string is a palindrome
+      function isPalindrome(s) {
+        // Clean the string (remove non-alphanumeric characters and make lowercase)
+        s = s.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        
+        let left = 0;
+        let right = s.length - 1;
+
+        // Compare characters from both ends
+        while (left < right) {
+          if (s[left] !== s[right]) {
+            return false; // Not a palindrome
+          }
+          left++;
+          right--;
+        }
+
+        return true; // It's a palindrome
+      }
+
+      // Check if the input string is a palindrome
+      const isPal = isPalindrome(input);
+
+      if (isPal) {
+        result.className = 'output valid';
+        result.innerHTML = `✅ <span class="valid">Yes, the string is a palindrome!</span>`;
+      } else {
+        result.className = 'output invalid';
+        result.innerHTML = `❌ <span class="invalid">No, the string is not a palindrome.</span>`;
+      }
+
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>
+

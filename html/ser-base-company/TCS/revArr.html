@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Array Reversal with Animation 📚</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      margin: 0;
+      overscroll-behavior: none;
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .container {
+      max-width: 100%;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    .array-display {
+      display: flex;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .array-element {
+      background-color: #334155;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 60px;
+      font-size: 20px;
+      color: #f87171;
+      transition: transform 1s ease-in-out;
+      margin: 10px;
+    }
+    .highlight {
+      color: #22d3ee;
+    }
+    .moving {
+      transform: translateX(100px);
+    }
+    a{
+  color : #e0e0e0;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Reverse Array real world example :</h2>
+    <h2>🔄 Reverse Books 📚 with Animation</h2>
+    <p class="desc">
+      Imagine you have a shelf full of books 📚, and you need to rearrange them in reverse order 🌀.<br />
+      Watch how the books (array elements) are moved one by one to their new place 🏠!
+    </p>
+
+    <input type="text" id="arrayInput" placeholder="Enter array like: 1,4,3,2,6,5" />
+    <button onclick="reverseArray()">Reverse Books</button>
+
+    <div class="array-display" id="visualArea"></div>
+    <div id="stepsArea"></div>
+    <a href="https://www.geeksforgeeks.org/program-to-reverse-an-arra">Go for practice</a>
+  </div>
+
+  <script>
+    function reverseArray() {
+      const input = document.getElementById("arrayInput").value;
+      const arr = input.split(",").map(Number);
+      const visual = document.getElementById("visualArea");
+      const steps = document.getElementById("stepsArea");
+      visual.innerHTML = "";
+      steps.innerHTML = "";
+
+      // Display initial array
+      arr.forEach(value => {
+        const element = document.createElement("div");
+        element.className = "array-element";
+        element.innerHTML = value;
+        visual.appendChild(element);
+      });
+
+      let elements = document.querySelectorAll(".array-element");
+      let tempArray = [];
+      let stepCounter = 0;
+      let currentIndex = 0;
+
+      // Animation for reversing array
+      const interval = setInterval(() => {
+        if (currentIndex < arr.length) {
+          // Show current step of adding elements to the reversed array
+          let element = arr[currentIndex];
+          tempArray.push(element);
+
+          // Animate the element moving to its new position
+          elements[currentIndex].classList.add("moving");
+
+          // Show the reversal step in the steps area
+          steps.innerHTML += `<div>Step ${stepCounter + 1}: Moved book 📚 ${element} to reversed shelf 🌀</div>`;
+          stepCounter++;
+
+          // Update index to next element
+          currentIndex++;
+        } else {
+          clearInterval(interval);
+
+          // Once reversal is complete, show the reversed array
+          steps.innerHTML += "<div class='highlight'>✅ Books are now in reversed order! 🎉</div>";
+          setTimeout(() => {
+            steps.innerHTML += `<div>Reversed Books: [${tempArray.reverse().join(", ")}]</div>`;
+          }, 1000);
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

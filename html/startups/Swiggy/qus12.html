@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Fibonacci Sequence</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - Fibonacci Sequence</h2>
+    <div class="desc">
+      <strong>Generate Fibonacci Sequence:</strong><br>
+      Given a number `n`, generate the Fibonacci sequence up to that number.<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(n)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function generateFibonacci(n):
+    fib = [0, 1]
+    for i from 2 to n:
+        fib[i] = fib[i-1] + fib[i-2]
+    return fib
+      </pre>
+    </div>
+
+    <input type="number" id="fibonacciInput" placeholder="Enter a number n (e.g., 10)" />
+    <button onclick="generateFibonacciSequence()">✅ Generate Fibonacci</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function generateFibonacciSequence() {
+      const input = document.getElementById('fibonacciInput').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Check if input is a valid number
+      const n = parseInt(input);
+      if (isNaN(n) || n < 1) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid positive number.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Function to generate Fibonacci sequence up to n
+      function generateFibonacci(n) {
+        const fib = [0, 1];
+        for (let i = 2; i <= n; i++) {
+          fib[i] = fib[i - 1] + fib[i - 2];
+        }
+        return fib;
+      }
+
+      // Generate the Fibonacci sequence
+      const fibonacci = generateFibonacci(n);
+
+      // Display the result
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Fibonacci Sequence up to ${n}: ${fibonacci.join(', ')}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

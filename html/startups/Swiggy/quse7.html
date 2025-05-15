@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swiggy DSA - Longest Unique Substring</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(255, 122, 0, 0.2); /* Swiggy orange tint */
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #ffa726; /* Swiggy orange */
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #ffa726;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #fb8c00;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy Interview Question</h2>
+    <div class="desc">
+      <strong>Longest Substring Without Repeating Characters</strong><br />
+      Enter a string to find the longest substring without repeating characters.<br />
+      <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" style="color: #ffa726;">LeetCode Problem</a>
+    </div>
+
+    <input type="text" id="inputString" placeholder="Enter a string like: abcabcbb" />
+    <button onclick="findLongestSubstring()">🔍 Find Length</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p><code>O(n)</code> - Efficient with sliding window and set.</p>
+
+      <strong>Pseudocode:</strong>
+      <pre>
+function lengthOfLongestSubstring(s):
+    set = empty set
+    left = 0, maxLen = 0
+    for right from 0 to length of s:
+        while s[right] in set:
+            remove s[left]
+            left += 1
+        add s[right]
+        maxLen = max(maxLen, right - left + 1)
+    return maxLen
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findLongestSubstring() {
+      const input = document.getElementById('inputString').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a valid string.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let set = new Set();
+      let left = 0;
+      let maxLen = 0;
+
+      for (let right = 0; right < input.length; right++) {
+        while (set.has(input[right])) {
+          set.delete(input[left]);
+          left++;
+        }
+        set.add(input[right]);
+        maxLen = Math.max(maxLen, right - left + 1);
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Longest unique substring length: ${maxLen}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

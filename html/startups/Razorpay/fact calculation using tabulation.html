@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factorial Calculation using Tabulation</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    table {
+      margin: auto;
+      border-collapse: collapse;
+    }
+    td {
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      border: 1px solid #555;
+      font-size: 14px;
+    }
+    .highlight {
+      background-color: #fbbc05;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📏 Factorial Calculation using Tabulation</h2>
+    <div class="desc">
+      Given an integer, find the factorial of the number using dynamic programming tabulation.<br>
+      Tabulation builds up a table to store intermediate factorial results.
+    </div>
+
+    <input type="number" id="n" placeholder="Enter a number" />
+    <button onclick="calculateFactorial()">🔍 Calculate Factorial</button>
+
+    <div id="result" class="output"></div>
+    <div id="tableContainer" style="overflow-x: auto; margin-top: 20px;"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> <br />
+      <p>O(n), since we iterate from 2 to n to compute the factorial.</p>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function factorial(n):
+    if n == 0:
+        return 1
+    dp = Array of size (n+1)
+    dp[0] = 1
+    for i from 1 to n:
+        dp[i] = i * dp[i-1]
+    return dp[n]
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    async function calculateFactorial() {
+      const n = parseInt(document.getElementById('n').value.trim());
+      const resultDiv = document.getElementById('result');
+      const tableDiv = document.getElementById('tableContainer');
+
+      if (isNaN(n) || n < 0) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ <span>Please enter a valid non-negative integer.</span>';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        tableDiv.innerHTML = '';
+        return;
+      }
+
+      const dp = Array(n+1).fill(0);
+      dp[0] = 1;
+
+      for (let i = 1; i <= n; i++) {
+        dp[i] = i * dp[i-1];
+      }
+
+      const table = document.createElement('table');
+      const row = document.createElement('tr');
+      for (let i = 0; i <= n; i++) {
+        const cell = document.createElement('td');
+        cell.textContent = dp[i];
+        if (i === n) cell.classList.add('highlight');
+        row.appendChild(cell);
+      }
+      table.appendChild(row);
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = `✅ <span>Factorial of ${n} is: ${dp[n]}</span>`;
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+
+      tableDiv.innerHTML = '';
+      tableDiv.appendChild(table);
+    }
+  </script>
+</body>
+</html>

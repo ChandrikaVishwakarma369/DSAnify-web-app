@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Check Anagram Strings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      margin: 0;
+      overscroll-behavior: none;
+    }
+
+    .container {
+      background-color: #2c3e50;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      width: 380px;
+      margin-bottom: 30px;
+    }
+    h1{
+      color: #00ffff;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    p.definition {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #cbd5e1;
+    }
+
+    input {
+      padding: 10px;
+      width: 100%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+      background-color: #334155;
+      color: #e0e0e0;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #06b6d4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0891b2;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    .explanation {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .pseudocode-box {
+      background-color: #334155;
+      padding: 20px;
+      border-radius: 10px;
+      width: 380px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .pseudocode-box h3 {
+      color: #00ffff;
+      margin-top: 0;
+    }
+
+    .pseudocode-box pre {
+      text-align: left;
+      overflow-x: auto;
+      font-size: 14px;
+      color: #e0e0e0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1> Two Strings are Anagrams of each other</h1>
+  <!-- Main Anagram Checker Box -->
+  <div class="container">
+    <h2>Anagram Checker</h2>
+    <p class="definition">
+      Anagrams are words or phrases formed by rearranging the letters of another.
+      For example, <strong>"listen"</strong> and <strong>"silent"</strong> are anagrams.
+    </p>
+    <input type="text" id="string1" placeholder="Enter first string" />
+    <input type="text" id="string2" placeholder="Enter second string" />
+    <button onclick="checkAnagram()">Check Anagram</button>
+    <h3 id="result"></h3>
+    <div class="explanation" id="explanation"></div>
+  </div>
+
+  <!-- Pseudocode Box -->
+  <div class="pseudocode-box">
+    <h3>Pseudocode</h3>
+    <pre>
+FUNCTION areAnagrams(str1, str2):
+    SET str1 = lowercase and trim(str1)
+    SET str2 = lowercase and trim(str2)
+
+    IF length of str1 ≠ length of str2:
+        RETURN false
+
+    SORT characters of str1 → sortedStr1
+    SORT characters of str2 → sortedStr2
+
+    IF sortedStr1 = sortedStr2:
+        RETURN true
+    ELSE:
+        RETURN false
+    </pre>
+    <h3>Time complexity : O(n log n)</h3>
+  </div>
+  <a href="https://www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/" style="color: white;"> Go to Practice</a>
+
+  <script>
+    function checkAnagram() {
+      const s1 = document.getElementById("string1").value.trim().toLowerCase();
+      const s2 = document.getElementById("string2").value.trim().toLowerCase();
+      const result = document.getElementById("result");
+      const explanation = document.getElementById("explanation");
+
+      if (s1.length === 0 || s2.length === 0) {
+        result.textContent = "Please enter both strings.";
+        result.style.color = "orange";
+        explanation.textContent = "";
+        return;
+      }
+
+      if (s1.length !== s2.length) {
+        result.textContent = "❌ Not anagrams: Lengths don't match.";
+        result.style.color = "red";
+        explanation.textContent = `Length of "${s1}" is ${s1.length} and "${s2}" is ${s2.length}.`;
+        return;
+      }
+
+      const sortedS1 = s1.split("").sort().join("");
+      const sortedS2 = s2.split("").sort().join("");
+
+      explanation.innerHTML = `
+        Sorted "${s1}" → <code>${sortedS1}</code><br>
+        Sorted "${s2}" → <code>${sortedS2}</code>
+      `;
+
+      if (sortedS1 === sortedS2) {
+        result.textContent = "✅ The strings are anagrams!";
+        result.style.color = "lightgreen";
+      } else {
+        result.textContent = "❌ The strings are not anagrams.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

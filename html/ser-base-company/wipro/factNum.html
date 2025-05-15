@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Factorial of a Number</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      overscroll-behavior: none;
+    }
+
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background-color: #334155;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    h1, h2 {
+      color: cyan;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    input {
+      background-color: #1e293b;
+      color: #e0e0e0;
+    }
+
+    button {
+      background-color: cyan;
+      color: #1E293B;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00ffffaa;
+    }
+
+    .output, .code-block {
+      margin-top: 1rem;
+      background-color: #1e293b;
+      padding: 1rem;
+      border-left: 5px solid cyan;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Factorial of a Number</h1>
+
+    <h2>📋 Problem:</h2>
+    <div class="code-block">
+Given an integer n (n ≥ 0), compute n!.
+Factorial of n is the product of all positive integers from 1 to n.
+By definition, 0! = 1.
+    </div>
+
+    <h2>🔢 Enter a Number:</h2>
+    <input type="number" id="numberInput" min="0" placeholder="Enter a non-negative integer">
+    <button onclick="calculateFactorial()">Calculate Factorial</button>
+
+    <div class="output" id="result"></div>
+
+    <h2>🧠 Pseudocode (Iterative):</h2>
+    <div class="code-block">
+function factorial(n):
+    if n is 0 or 1:
+        return 1
+    result = 1
+    for i from 2 to n:
+        result = result * i
+    return result
+    </div>
+
+    <h2>⏱️ Time & Space Complexity:</h2>
+    <div class="code-block">
+Time Complexity:  O(n)  
+Space Complexity: O(1) (iterative)
+    </div>
+  </div>
+<a href="https://www.geeksforgeeks.org/program-for-factorial-of-a-number/" style="color:white">Go to Practice</a>
+  <script>
+    function calculateFactorial() {
+      const n = parseInt(document.getElementById("numberInput").value);
+      let resultArea = document.getElementById("result");
+
+      if (isNaN(n) || n < 0) {
+        resultArea.innerHTML = "❌ Please enter a non-negative integer.";
+        return;
+      }
+
+      let result = 1;
+      let steps = `Steps:\n`;
+
+      if (n === 0 || n === 1) {
+        steps += `${n}! = 1 (Base case)\n`;
+      } else {
+        for (let i = 2; i <= n; i++) {
+          result *= i;
+          steps += `Multiply by ${i}: ${result}\n`;
+        }
+      }
+
+      resultArea.innerHTML = `<h3>✅ Result: ${n}! = ${result}</h3><pre>${steps}</pre>`;
+    }
+  </script>
+</body>
+</html>

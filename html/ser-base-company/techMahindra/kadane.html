@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kadane’s Algorithm – Max Profit Tracker</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    .day-boxes {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .day {
+      width: 60px;
+      margin: 5px;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: #334155;
+      border: 2px solid #94a3b8;
+      transition: transform 0.2s ease;
+    }
+
+    .highlight {
+      background-color: #22d3ee;
+      color: #000;
+      transform: scale(1.1);
+      border-color: #0ea5e9;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      background-color: #22d3ee;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #4ade80;
+    }
+
+    .step-explanation {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #fbbf24;
+      background-color: #0f172a;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid #334155;
+    }
+
+    .explanation {
+      margin-top: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #0f172a;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .day-title {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📈 Kadane’s Algorithm – Shopkeeper Profit Tracker</h1>
+  <div class="day-boxes" id="dayContainer"></div>
+  <button onclick="nextStep()">Next Step</button>
+  <div class="result" id="resultText"></div>
+  <div class="step-explanation" id="stepExplanation"></div>
+
+  <div class="explanation">
+    <h3>🧠 Kadane’s Logic:</h3>
+    <p>
+      At each day, calculate:<br>
+      <strong>maxEndingHere = max(arr[i], maxEndingHere + arr[i])</strong><br>
+      Then update:<br>
+      <strong>maxSoFar = max(maxSoFar, maxEndingHere)</strong>
+    </p>
+    <p>
+      This gives us the best time period with max profit — even if some losses were there!
+      ⏱️ Time Complexity: O(n)
+    </p>
+  </div>
+  <a href="https://www.geeksforgeeks.org/largest-sum-contiguous-subarray/" style="color: white;">Go to Practice</a>
+
+  <script>
+    const arr = [2, 3, -8, 7, -1, 2, 3];
+    let index = 0;
+    let maxSoFar = arr[0];
+    let maxEndingHere = arr[0];
+    let start = 0, end = 0, tempStart = 0;
+
+    const container = document.getElementById('dayContainer');
+    const resultText = document.getElementById('resultText');
+    const stepExplanation = document.getElementById('stepExplanation');
+
+    // Show all days initially
+    arr.forEach((val, i) => {
+      const box = document.createElement('div');
+      box.className = 'day';
+      box.id = 'day-' + i;
+      box.innerHTML = `<div class="day-title">Day ${i + 1}</div>${val}`;
+      container.appendChild(box);
+    });
+
+    function nextStep() {
+      if (index >= arr.length) {
+        resultText.innerHTML = `✅ Max Profit Subarray Sum: <strong>${maxSoFar}</strong><br>From Day ${start + 1} to Day ${end + 1}`;
+        stepExplanation.innerHTML = `🔚 <strong>Algorithm completed.</strong>`;
+        highlightRange(start, end);
+        return;
+      }
+
+      const current = arr[index];
+      const prevMaxEnding = maxEndingHere;
+      const newMax = Math.max(current, maxEndingHere + current);
+
+      let explanation = `<strong>Step ${index + 1}</strong><br>`;
+      explanation += `📍 Current Day ${index + 1}, Value = <strong>${current}</strong><br>`;
+      explanation += `🧮 maxEndingHere = max(${current}, ${prevMaxEnding} + ${current}) = <strong>${newMax}</strong><br>`;
+
+      if (current > maxEndingHere + current) {
+        tempStart = index;
+        explanation += `🔁 Starting new subarray from <strong>Day ${tempStart + 1}</strong><br>`;
+      }
+
+      maxEndingHere = newMax;
+
+      if (maxEndingHere > maxSoFar) {
+        maxSoFar = maxEndingHere;
+        start = tempStart;
+        end = index;
+        explanation += `✅ maxSoFar updated to <strong>${maxSoFar}</strong><br>`;
+        explanation += `📌 Current best subarray: Day ${start + 1} to Day ${end + 1}`;
+      }
+
+      stepExplanation.innerHTML = explanation;
+      highlightRange(tempStart, index);
+      index++;
+    }
+
+    function highlightRange(s, e) {
+      arr.forEach((_, i) => {
+        document.getElementById('day-' + i).classList.remove('highlight');
+      });
+
+      for (let i = s; i <= e; i++) {
+        document.getElementById('day-' + i).classList.add('highlight');
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon Interview Question: Equilibrium Index Visualizer</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      transition: background-color 0.5s ease;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+      transition: transform 0.5s ease-in-out;
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .box-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+      transition: all 0.3s ease-in-out;
+    }
+    .box {
+      background-color: #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 60px;
+      font-size: 18px;
+      transition: transform 0.3s ease-in-out;
+      transform: scale(1);
+    }
+    .box:hover {
+      transform: scale(1.1);
+    }
+    .equilibrium {
+      background-color: #16a34a;
+      color: white;
+      font-weight: bold;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    .step-log {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #e0e0e0;
+    }
+    .step-log span {
+      color: #22d3ee;
+    }
+    .highlight {
+      color: #f87171;
+    }
+    a {
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎯 Amazon Interview Question: Equilibrium Index Visualizer</h2>
+
+    <div class="desc">
+      <strong>📘 Problem Statement:</strong><br />
+      Given an array of integers, find the equilibrium index. An index is considered an equilibrium index if the sum of elements to the left is equal to the sum of elements to the right.
+      <br />
+      <a href="https://www.geeksforgeeks.org/equilibrium-index-of-an-array/" style="color: #e0e0e0;">Go for solution
+       
+      </a>
+    </div>
+
+    <div class="desc">
+      <strong>🔧 Input Format:</strong><br />
+      Enter a comma-separated list of integers (e.g., <code>1, 2, 3, 4, 5</code>).
+    </div>
+
+    <div class="desc">
+      <strong>🧪 Example:</strong><br />
+      For the input <code>1, 2, 3, 4, 6</code>, the equilibrium index is <code>3</code>.
+    </div>
+
+    <input type="text" id="inputArray" placeholder="Enter array elements" />
+    <button onclick="visualizeEquilibrium()">Visualize Equilibrium</button>
+
+    <div class="box-container" id="boxContainer"></div>
+
+    <div class="step-log" id="stepLog"></div>
+  </div>
+
+  <script>
+    function visualizeEquilibrium() {
+      const input = document.getElementById('inputArray').value;
+      const arr = input.split(',').map(Number);
+      const boxContainer = document.getElementById('boxContainer');
+      const stepLog = document.getElementById('stepLog');
+
+      boxContainer.innerHTML = '';
+      stepLog.innerHTML = '';
+
+      let leftSum = 0;
+      let rightSum = arr.reduce((acc, val) => acc + val, 0);
+      let equilibriumIndices = [];
+
+      arr.forEach((num, index) => {
+        rightSum -= num;
+
+        const box = document.createElement('div');
+        box.classList.add('box');
+        box.textContent = num;
+        if (leftSum === rightSum) {
+          box.classList.add('equilibrium');
+          equilibriumIndices.push(index);
+        }
+        boxContainer.appendChild(box);
+
+        leftSum += num;
+      });
+
+      if (equilibriumIndices.length > 0) {
+        stepLog.innerHTML = `Equilibrium indices: <span class="highlight">${equilibriumIndices.join(', ')}</span>`;
+      } else {
+        stepLog.innerHTML = 'No equilibrium index found.';
+      }
+            
+    }
+  </script>
+</body>
+</html> 
+
+
+ 

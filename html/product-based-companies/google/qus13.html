@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google DSA - Valid Parentheses</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #8ab4f8;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    .desc a {
+      color: #e8eaed;
+    }
+    .code-block {
+      background-color: #202124;
+      border: 1px solid #5f6368;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      color: #e8eaed;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #8ab4f8;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #669df6;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧠 Google Interview Question</h2>
+    <div class="desc">
+      <strong>Valid Parentheses</strong><br />
+      Determine if the input string has valid opening and closing brackets.<br />
+      <a href="https://leetcode.com/problems/valid-parentheses/" style="color: #e8eaed;">Go to solution</a>
+
+      <br><br><strong>📈 Time Complexity:</strong> O(n) where n is the length of the string.<br>
+      <strong>📦 Space Complexity:</strong> O(n), since we're using a stack to store the parentheses.<br>
+
+      <br><strong>🧠 Pseudocode:</strong>
+      <div class="code-block">
+function isValidParentheses(string):
+    create an empty stack
+    create a map with closing parentheses as keys and opening parentheses as values
+    for each character in string:
+        if the character is an opening parenthesis, push it to the stack
+        else if it's a closing parenthesis:
+            if the stack is empty or the top of the stack is not the corresponding opening parenthesis, return false
+            otherwise, pop the stack
+    return true if the stack is empty, otherwise false
+      </div>
+    </div>
+
+    <input type="text" id="stringInput" placeholder="Enter a string like: ()[]{}}" />
+    <button onclick="isValidParentheses()">🧩 Check Validity</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function isValidParentheses() {
+      const input = document.getElementById('stringInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a string.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const stack = [];
+      const map = {
+        ')': '(',
+        ']': '[',
+        '}': '{'
+      };
+
+      for (let char of input) {
+        if (['(', '[', '{'].includes(char)) {
+          stack.push(char);
+        } else if ([')', ']', '}'].includes(char)) {
+          if (stack.length === 0 || stack[stack.length - 1] !== map[char]) {
+            result.className = 'output invalid';
+            result.innerHTML = `❌ <span class="invalid">Invalid parentheses pattern.</span>`;
+            result.style.animation = 'fadeIn 1s forwards';
+            return;
+          }
+          stack.pop();
+        }
+      }
+
+      if (stack.length === 0) {
+        result.className = 'output valid';
+        result.innerHTML = `✅ <span class="valid">Parentheses are valid!</span>`;
+      } else {
+        result.className = 'output invalid';
+        result.innerHTML = `❌ <span class="invalid">Unmatched parentheses detected.</span>`;
+      }
+
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

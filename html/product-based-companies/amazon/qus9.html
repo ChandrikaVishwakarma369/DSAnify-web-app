@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon DSA Interview - Find the Middle Element of a Linked List</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-direction: column;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .highlight {
+      color: #f87171;
+      font-weight: bold;
+      animation: pulse 1.5s infinite;
+    }
+    a {
+      color: #22d3ee;
+      text-decoration: underline;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📌 Amazon Interview Practical Question</h2>
+    <div class="desc">
+      <strong>Find the Middle Element of a Linked List</strong><br />
+      Given a singly linked list, find the middle element of the list. If the list has an even number of elements, return the second middle element.<br />
+      <a href="https://www.geeksforgeeks.org/finding-middle-element-in-a-linked-list/" style="color: #e0e0e0;">Go to solution</a>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="list" placeholder="Enter linked list (comma separated)" />
+      <button onclick="findMiddle()">✅ Find Middle Element</button>
+    </div>
+
+    <div class="output" id="outputResult"></div>
+  </div>
+
+  <script>
+    // Function to create a linked list from an array
+    function createLinkedList(arr) {
+      let head = null;
+      let tail = null;
+      for (let value of arr) {
+        const newNode = { value: parseInt(value), next: null };
+        if (!head) {
+          head = newNode;
+          tail = head;
+        } else {
+          tail.next = newNode;
+          tail = tail.next;
+        }
+      }
+      return head;
+    }
+
+    // Function to find the middle element of a linked list
+    function findMiddle() {
+      const listInput = document.getElementById('list').value.trim();
+      const outputResult = document.getElementById('outputResult');
+      outputResult.innerHTML = '';
+
+      if (!listInput) {
+        alert('Please enter a valid linked list!');
+        return;
+      }
+
+      // Convert input string to array
+      const listArr = listInput.split(',').map(x => x.trim());
+
+      const listHead = createLinkedList(listArr);
+
+      // Find the middle element
+      const middle = getMiddle(listHead);
+
+      // Display the result
+      outputResult.innerHTML = `<span class="highlight">Middle Element: ${middle.value}</span>`;
+    }
+
+    // Function to find the middle element using the slow and fast pointer approach
+    function getMiddle(head) {
+      if (!head) return null;
+
+      let slow = head;
+      let fast = head;
+
+      while (fast !== null && fast.next !== null) {
+        slow = slow.next;
+        fast = fast.next.next;
+      }
+
+      return slow; // Slow pointer will point to the middle element
+    }
+  </script>
+</body>
+</html>

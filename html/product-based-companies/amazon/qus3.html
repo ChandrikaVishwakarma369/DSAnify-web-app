@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Amazon DSA Interview Visualizer</title>
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      overscroll-behavior: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .desc {
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-direction: column;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #22d3ee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+      display: block;
+      margin: auto;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .highlight {
+      color: #f87171;
+      font-weight: bold;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    a {
+      color: #22d3ee;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📌 Amazon Interview Practical Question</h2>
+    <div class="desc">
+      <strong>Find the Largest Sum Subarray (Kadane's Algorithm)</strong><br />
+      Given an array of integers, find the subarray with the largest sum.<br />
+      The solution should use Kadane's Algorithm to solve this in O(n) time.<br />
+      <a href="https://www.geeksforgeeks.org/largest-sum-contiguous-subarray/" style="color: #e0e0e0;">Go to solution
+        
+      </a>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="inputArray" placeholder="Enter array elements (comma separated)" />
+      <button onclick="findLargestSum()">✅ Find Largest Sum Subarray</button>
+    </div>
+
+    <div class="output" id="outputResult"></div>
+  </div>
+
+  <script>
+    // Function to find the largest sum subarray using Kadane's Algorithm
+    function findLargestSum() {
+      const inputArray = document.getElementById('inputArray').value.trim();
+      const outputResult = document.getElementById('outputResult');
+      outputResult.innerHTML = '';
+
+      if (!inputArray) {
+        alert('Please enter a valid array!');
+        return;
+      }
+
+      const arr = inputArray.split(',').map(x => parseInt(x.trim())).filter(n => !isNaN(n));
+
+      if (arr.length === 0) {
+        alert('Please enter valid integers!');
+        return;
+      }
+
+      let maxSoFar = arr[0];
+      let maxEndingHere = arr[0];
+
+      for (let i = 1; i < arr.length; i++) {
+        maxEndingHere = Math.max(arr[i], maxEndingHere + arr[i]);
+        maxSoFar = Math.max(maxSoFar, maxEndingHere);
+      }
+
+      outputResult.innerHTML = `<span class="highlight">Largest Sum Subarray: ${maxSoFar}</span>`;
+    }
+  </script>
+</body>
+</html>

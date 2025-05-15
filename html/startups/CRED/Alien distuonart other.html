@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alien Dictionary</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+      color: #f1f1f1;
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #2a2a40;
+      padding: 20px 25px;
+      border-radius: 14px;
+      box-shadow: 0 0 18px rgba(0, 200, 255, 0.3);
+    }
+    h2 {
+      text-align: center;
+      color: #4fc3f7;
+    }
+    textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+    textarea {
+      background-color: #3a3a5a;
+      color: white;
+      resize: vertical;
+    }
+    button {
+      background: #4fc3f7;
+      color: #121222;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #29b6f6;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 16px;
+      word-wrap: break-word;
+    }
+    pre {
+      background: #1c1c2e;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>👽 Alien Dictionary</h2>
+    <p>Enter a list of words in sorted alien dictionary order (comma-separated):</p>
+    <textarea id="wordInput" rows="4" placeholder="e.g. [baa, abcd, abca, cab, cad]"></textarea>
+    <button onclick="findOrder()">🔍 Find Character Order</button>
+
+    <div class="output" id="result"></div>
+
+    <h3>Pseudo Code:</h3>
+    <pre>
+Build graph from word order:
+  Compare adjacent words and identify the first differing character
+  Create directed edge: char1 → char2
+
+Apply topological sort (Kahn’s algorithm):
+  Queue all nodes with in-degree 0
+  While queue not empty:
+    Pop node, add to result
+    Decrease in-degree of neighbors
+
+If result length < total unique characters → Cycle (invalid order)
+    </pre>
+  </div>
+
+  <script>
+    function findOrder() {
+      const input = document.getElementById("wordInput").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      try {
+        const words = JSON.parse(input.replace(/'/g, '"'));
+
+        // Build graph
+        const graph = {};
+        const inDegree = {};
+
+        for (const word of words) {
+          for (const ch of word) {
+            graph[ch] = graph[ch] || new Set();
+            inDegree[ch] = inDegree[ch] || 0;
+          }
+        }
+
+        for (let i = 0; i < words.length - 1; i++) {
+          const [w1, w2] = [words[i], words[i + 1]];
+          const minLen = Math.min(w1.length, w2.length);
+          for (let j = 0; j < minLen; j++) {
+            if (w1[j] !== w2[j]) {
+              if (!graph[w1[j]].has(w2[j])) {
+                graph[w1[j]].add(w2[j]);
+                inDegree[w2[j]]++;
+              }
+              break;
+            }
+          }
+        }
+
+        // Kahn's Algorithm (BFS)
+        const queue = [];
+        for (const char in inDegree) {
+          if (inDegree[char] === 0) queue.push(char);
+        }
+
+        const order = [];
+        while (queue.length) {
+          const ch = queue.shift();
+          order.push(ch);
+          for (const neighbor of graph[ch]) {
+            inDegree[neighbor]--;
+            if (inDegree[neighbor] === 0) queue.push(neighbor);
+          }
+        }
+
+        if (order.length < Object.keys(graph).length) {
+          resultDiv.innerHTML = "❌ Invalid input — cycle detected.";
+        } else {
+          resultDiv.innerHTML = `✅ Character Order: <strong>${order.join('')}</strong>`;
+        }
+      } catch (e) {
+        resultDiv.innerHTML = "❌ Please enter a valid array of strings.";
+      }
+    }
+  </script>
+</body>
+</html>

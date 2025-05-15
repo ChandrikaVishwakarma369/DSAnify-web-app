@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Maximum Path Sum in Matrix</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    textarea {
+      background-color: #3c4043;
+      color: #e8eaed;
+      resize: vertical;
+      height: 120px;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧮 Microsoft Interview Question</h2>
+    <div class="desc">
+      <strong>Maximum Path Sum in Matrix</strong><br />
+      Given an NxM matrix, find the maximum sum path from the top to bottom where you can move: down, down-left, or down-right.<br />
+      Input matrix should be in row-wise JSON format. Example:<br />
+      <code>[[10,10,2,0,20,4],[1,0,0,30,2,5],[0,10,4,0,2,0],[1,0,2,20,0,4]]</code>
+    </div>
+
+    <textarea id="matrixInput" placeholder="Enter matrix in JSON format..."></textarea>
+    <button onclick="calculateMaxPath()">📈 Calculate Max Path Sum</button>
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p><code>O(N × M)</code> where <code>N</code> is the number of rows and <code>M</code> is the number of columns. Dynamic programming is used to compute the result efficiently by updating values in-place.</p>
+
+      <strong>Pseudo Code:</strong><br />
+      <pre>
+function getMaxPath(matrix):
+    rows = number of rows in matrix
+    cols = number of columns in matrix
+
+    for i = 1 to rows - 1:
+        for j = 0 to cols - 1:
+            fromLeft = matrix[i-1][j-1] if j > 0 else 0
+            fromUp   = matrix[i-1][j]
+            fromRight= matrix[i-1][j+1] if j < cols-1 else 0
+            matrix[i][j] += max(fromLeft, fromUp, fromRight)
+
+    return max value in last row
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function calculateMaxPath() {
+      const input = document.getElementById('matrixInput').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      let matrix;
+      try {
+        matrix = JSON.parse(input);
+        if (!Array.isArray(matrix) || !Array.isArray(matrix[0])) throw 'Invalid matrix';
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid input. Please enter a valid 2D array in JSON format.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const rows = matrix.length;
+      const cols = matrix[0].length;
+
+      // DP Calculation
+      for (let i = 1; i < rows; i++) {
+        for (let j = 0; j < cols; j++) {
+          const left = j > 0 ? matrix[i - 1][j - 1] : 0;
+          const up = matrix[i - 1][j];
+          const right = j < cols - 1 ? matrix[i - 1][j + 1] : 0;
+          matrix[i][j] += Math.max(left, up, right);
+        }
+      }
+
+      const maxVal = Math.max(...matrix[rows - 1]);
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Maximum Path Sum: ${maxVal}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

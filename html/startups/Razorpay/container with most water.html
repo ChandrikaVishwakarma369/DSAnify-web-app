@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Container With Most Water</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid { color: #34a853; }
+    .invalid { color: #ea4335; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧊 Container With Most Water</h2>
+    <div class="desc">
+      Enter heights of lines to find the maximum water container between any two lines.
+    </div>
+
+    <input type="text" id="heights" placeholder="Enter heights (comma separated)" />
+    <button onclick="findMaxWater()">💧 Calculate Max Water</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>O(n), using two-pointer technique.</p>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function maxArea(height):
+    left = 0, right = height.length - 1
+    maxWater = 0
+
+    while left < right:
+        water = min(height[left], height[right]) * (right - left)
+        maxWater = max(maxWater, water)
+
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+
+    return maxWater
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function findMaxWater() {
+      const input = document.getElementById('heights').value;
+      const height = input.split(',').map(h => parseInt(h.trim())).filter(n => !isNaN(n));
+      const resultDiv = document.getElementById('result');
+
+      if (height.length < 2) {
+        resultDiv.className = 'output invalid';
+        resultDiv.innerHTML = '❌ <span>Please enter at least 2 heights.</span>';
+        resultDiv.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let left = 0, right = height.length - 1;
+      let maxWater = 0;
+
+      while (left < right) {
+        const h = Math.min(height[left], height[right]);
+        const w = right - left;
+        const currentWater = h * w;
+        maxWater = Math.max(maxWater, currentWater);
+
+        if (height[left] < height[right]) {
+          left++;
+        } else {
+          right--;
+        }
+      }
+
+      resultDiv.className = 'output valid';
+      resultDiv.innerHTML = `✅ <span>Maximum Water Container: ${maxWater}</span>`;
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

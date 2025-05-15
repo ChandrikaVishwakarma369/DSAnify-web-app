@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google DSA - Longest Palindromic Substring</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #8ab4f8;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    .desc a {
+      color: #e8eaed;
+    }
+    .code-block {
+      background-color: #202124;
+      border: 1px solid #5f6368;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      color: #e8eaed;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #8ab4f8;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #669df6;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧠 Google Interview Question</h2>
+    <div class="desc">
+      <strong>Longest Palindromic Substring</strong><br />
+      Return the longest palindromic substring in a given string.<br />
+      <a href="https://leetcode.com/problems/longest-palindromic-substring/" style="color: #e8eaed;">Go to solution</a>
+
+      <br><br><strong>📈 Time Complexity:</strong> O(n^2) where `n` is the length of the string.<br>
+      <strong>📦 Space Complexity:</strong> O(1), since we're only using a few extra variables for tracking the substring.<br>
+
+      <br><strong>🧠 Pseudocode:</strong>
+      <div class="code-block">
+function longestPalindrome(s):
+    if s is empty, return empty string
+    set start to 0
+    set end to 0
+    for i from 0 to length of s - 1:
+        len1 = expandAroundCenter(s, i, i)  // odd length palindrome
+        len2 = expandAroundCenter(s, i, i + 1)  // even length palindrome
+        len = max(len1, len2)
+        if len > end - start:
+            start = i - (len - 1) // 2
+            end = i + len // 2
+    return substring of s from start to end + 1
+
+function expandAroundCenter(s, left, right):
+    while left >= 0 and right < length of s and s[left] == s[right]:
+        decrement left
+        increment right
+    return right - left - 1
+      </div>
+    </div>
+
+    <input type="text" id="stringInput" placeholder="Enter a string like: babad" />
+    <button onclick="longestPalindrome()">🔍 Find Palindromic Substring</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function longestPalindrome() {
+      const input = document.getElementById('stringInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter a string.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      let start = 0, end = 0;
+
+      for (let i = 0; i < input.length; i++) {
+        const len1 = expandAroundCenter(input, i, i);
+        const len2 = expandAroundCenter(input, i, i + 1);
+        const len = Math.max(len1, len2);
+        if (len > end - start) {
+          start = i - Math.floor((len - 1) / 2);
+          end = i + Math.floor(len / 2);
+        }
+      }
+
+      const longestPalin = input.substring(start, end + 1);
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Longest palindromic substring: "${longestPalin}"</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+
+    function expandAroundCenter(s, left, right) {
+      while (left >= 0 && right < s.length && s[left] === s[right]) {
+        left--;
+        right++;
+      }
+      return right - left - 1;
+    }
+  </script>
+</body>
+</html>

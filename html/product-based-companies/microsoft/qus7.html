@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microsoft DSA - Valid Anagram</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔠 Microsoft Interview Question</h2>
+    <div class="desc">
+      <strong>Valid Anagram</strong><br />
+      Given two strings, return `true` if one is an anagram of the other.<br />
+      <a href="https://leetcode.com/problems/valid-anagram/" style="color: #e8eaed;">Go to solution on LeetCode</a>
+    </div>
+
+    <input type="text" id="str1Input" placeholder="Enter first string (s)" />
+    <input type="text" id="str2Input" placeholder="Enter second string (t)" />
+    <button onclick="checkAnagram()">🔍 Check Anagram</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkAnagram() {
+      const str1 = document.getElementById('str1Input').value.trim();
+      const str2 = document.getElementById('str2Input').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (str1.length !== str2.length) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Strings are of different lengths. Not an anagram.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const sortedStr1 = str1.split('').sort().join('');
+      const sortedStr2 = str2.split('').sort().join('');
+
+      if (sortedStr1 === sortedStr2) {
+        result.className = 'output valid';
+        result.innerHTML = `✅ <span class="valid">Anagram: True</span>`;
+      } else {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Not an anagram.</span>';
+      }
+
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

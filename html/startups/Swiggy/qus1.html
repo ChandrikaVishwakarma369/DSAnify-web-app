@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Reverse Orders List</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #ff5722;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - Reverse Orders List</h2>
+    <div class="desc">
+      <strong>Reverse the Incoming Orders:</strong><br>
+      Reverse the list of incoming restaurant orders.<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(1)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function reverseOrders(orders):
+    previous = null
+    current = orders
+
+    while current is not null:
+        nextOrder = current.next      // store next order
+        current.next = previous      // reverse the order's pointer
+        previous = current           // move previous and current one step forward
+        current = nextOrder
+
+    return previous                    // 'previous' is the new head
+      </pre>
+    </div>
+
+    <input type="text" id="ordersInput" placeholder="Enter order list like: [101, 102, 103, 104, 105]" />
+    <button onclick="reverseOrdersList()">✅ Reverse Orders</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function reverseOrdersList() {
+      const input = document.getElementById('ordersInput').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Parse input string into an array
+      let orders = [];
+      try {
+        orders = JSON.parse(input);
+      } catch (e) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Invalid input format. Please enter an array of order IDs.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      // Function to reverse the order list
+      function reverse(orders) {
+        let previous = null;
+        let current = orders;
+
+        while (current !== null) {
+          let nextOrder = current.next;
+          current.next = previous;
+          previous = current;
+          current = nextOrder;
+        }
+
+        return previous;
+      }
+
+      // Reverse the input orders list
+      let reversedOrders = reverse(orders);
+      
+      result.className = 'output valid';
+      result.innerHTML = `✅ <span class="valid">Reversed Orders: ${JSON.stringify(reversedOrders)}</span>`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

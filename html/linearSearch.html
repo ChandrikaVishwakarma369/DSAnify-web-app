@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./../11zon_cropped.png">
+    <title>Linear Search Animation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #1E293B;
+            color: #e0e0e0;
+            overscroll-behavior: none;
+        }
+        .bar-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 200px;
+            margin: 20px 0;
+        }
+        .bar {
+            width: 40px;
+            margin: 5px;
+            background-color: cyan;
+            text-align: center;
+            color: black;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .highlight {
+            background-color: lightgray !important;
+        }
+        .found {
+            background-color: lightgray !important;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #1E293B;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            box-shadow: 0px 2px 2px cyan;
+        }
+        #steps {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+            margin: 10px;
+            text-align: center;
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Linear Search Animation</h2>
+    <input type="number" id="searchValue" placeholder="Enter value">
+    <button onclick="startSearch()">Start Search</button>
+    <div class="bar-container" id="barContainer"></div>
+    <div id="steps">Enter a value and press "Start Search".</div>
+
+    <script>
+        let array = [5, 9, 3, 1, 2, 8, 4, 7, 6];
+        let searchIndex = 0;
+        let searchValue = null;
+        let found = false;
+
+        function createBars() {
+            const container = document.getElementById("barContainer");
+            container.innerHTML = "";
+            array.forEach((val, index) => {
+                const bar = document.createElement("div");
+                bar.classList.add("bar");
+                bar.style.height = val * 20 + "px";
+                bar.textContent = val;
+                bar.id = `bar-${index}`;
+                container.appendChild(bar);
+            });
+        }
+
+        function startSearch() {
+            searchValue = parseInt(document.getElementById("searchValue").value);
+            searchIndex = 0;
+            found = false;
+            document.getElementById("steps").innerText = "Searching...";
+            highlightNext();
+        }
+
+        function highlightNext() {
+            if (searchIndex < array.length) {
+                let currentBar = document.getElementById(`bar-${searchIndex}`);
+                currentBar.classList.add("highlight");
+
+                setTimeout(() => {
+                    if (array[searchIndex] === searchValue) {
+                        currentBar.classList.remove("highlight");
+                        currentBar.classList.add("found");
+                        document.getElementById("steps").innerText = `Step ${searchIndex + 1}: Found ${searchValue} at index ${searchIndex}`;
+                        found = true;
+                    } else {
+                        currentBar.classList.remove("highlight");
+                        document.getElementById("steps").innerText = `Step ${searchIndex + 1}: ${searchValue} ≠ ${array[searchIndex]}, moving to next.`;
+                        searchIndex++;
+                        highlightNext();
+                    }
+                }, 1000);
+            } else {
+                if (!found) {
+                    document.getElementById("steps").innerText = `${searchValue} not found in the array.`;
+                }
+            }
+        }
+
+        createBars();
+    </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+/* for phones */
+@media only screen and (min-width:200px) and (max-width:575px){
+    .head{
+        box-shadow:none;
+        border: none;
+        height: 1vw;
+    }
+    .headLeft{
+        font-size: 2.8vh;
+    }
+    .head .headLeft img{
+        height: 10vw;
+        width: 10vw;
+    }
+    .headMiddle p{
+        font-size: 3.2vw;
+    }
+    /* .headRight button{
+        font-size: 1.6vh;
+        margin: 3px;
+    } */
+    .navbar h3{
+        display: none;
+    }
+    .navbar div a {
+        display: none;
+    }
+    .navAndContent .navbar{
+        border-style: none;
+        background-color: transparent;
+        box-shadow: none;
+    }
+    .practiceNav i{
+        display: initial;
+        font-size: 4vh;
+        justify-items: start;
+    }
+    .learningContentContainer{
+        max-width: 100%;
+        margin-top: 9vh;
+    }
+    .navAndContent h3{
+        font-size : 2vh;
+        padding-bottom: 0.5rem;
+    }
+    .learning h2{
+        font-size: 5vw;
+        font-weight: 500;
+    }
+    .sort{
+        justify-content:center;
+    }
+    .sort div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: center;
+        
+    }
+    .sort div h4{
+        font-size: 1.7vh;
+    }
+    .ListSearch {
+        justify-content: center;
+    }
+    .ListSearch div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: center;
+    }
+    .ListSearch div h4{
+        font-size: 1.7vh;
+    }
+    .GraphSearch {
+        justify-content: center;
+    }
+    .GraphSearch div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: center;
+    }
+    .GraphSearch div h4{
+        font-size: 1.7vh;
+    }
+    .DataStructures{
+        justify-content:center;
+    }
+    .DataStructures div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: center;
+    }
+    .DataStructures div h4 {
+        font-size: 1.7vh;
+    }
+    .Recursion{
+        justify-content:center;
+    }
+    .Recursion div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: flex-start;
+    }
+    .Recursion div h4 {
+        font-size: 1.7vh;
+    }
+    .Quiz{
+        justify-content: flex-start;
+    }
+    .Quiz div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: flex-start;
+    }
+    .Quiz div h4 {
+        font-size: 1.7vh;
+    }
+    .frequentlyQue{
+        justify-content:center;
+    }
+    .frequentlyQue div{
+        width: 25vw;
+        height: 10vh;
+        margin: 0.5vw 0.4vw 0.5vw 0.4vw;
+        align-items: flex-start;
+    }
+    .frequentlyQue div h4 {
+        font-size: 1vh;
+    }
+}
+
+/* for tabs */
+@media only screen and (min-width:576px) and (max-width:991px){
+    .head{
+        height: 40vw;
+        box-shadow: 0px 1px 1px  #e0e0e0;
+    }
+    .headLeft{
+        font-size: 4vh;
+    }
+    .head .headLeft img{
+        height: 10vw;
+        width: 10vw;
+    }
+    .headMiddle p{
+        font-size: 4vh;
+    }
+    /* .headRight button{
+        font-size: 2vh;
+        margin: 3px;
+    } */
+    .navAndContent .navbar{
+        box-shadow: 0px 3px 3px 1px #e0e0e0;
+    }
+    .navbar h3{
+        font-size: 3vh;
+    }
+    .navbar a{
+        font-size: 2.3vh;
+    }
+    .learning h2{
+        padding-bottom: 0;
+    }
+    .learningContentContainer{
+        margin-left: 0.5%;
+        margin-top: 4.5vh;
+    }
+    .navAndContent h3{
+        font-size : 2vw;
+        padding-bottom: 0.5rem;
+    }
+    .learning h3{
+        font-size: 1.7vw;
+    }
+    .sort{
+        justify-content: space-evenly;
+    }
+    .sort div{
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw;
+    }
+    .ListSearch{
+        justify-content: space-evenly;
+    }
+    .ListSearch div{
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw;
+    }
+    .GraphSearch{
+        justify-content: space-evenly;
+    }
+    .GraphSearch div{
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw;
+    }
+    .DataStructures{
+        justify-content: space-evenly;
+    }
+    .DataStructures div{
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw;
+    }
+    .Recursion{
+        justify-content: space-evenly;
+    }
+    .Recursion div{
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw;
+    }
+    .Quiz{
+        justify-content: space-evenly;
+    }
+    .Quiz div {
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw;
+        
+    }
+   
+    .frequentlyQue{
+        justify-content: space-evenly;
+    }
+    .frequentlyQue div{
+        width: 18vw;
+        height: 15vh;
+        margin: 1vw 2vw 1.5vw 2vw; 
+    }
+    .frequentlyQue div h4{
+        font-size: 11px;
+    }
+}
+/* for desktops */
+@media only screen and (min-width:992px) and (max-width:1199px){
+    .head{
+        height: 55px;
+    }
+    .headLeft{
+        font-size: 4.5vh;
+    }
+    .headMiddle p{
+        font-size: 4.5vh;
+    }
+    .headRight button{
+        font-size: 1.4vw;
+        margin: 3px;
+    }
+    .navAndContent .navbar{
+        box-shadow: 0px 3px 3px 1px #e0e0e0;
+    }
+    .navbar h3{
+        font-size: 3vh;
+    }
+    .navbar a{
+        font-size: 2.3vh;
+    }
+    .navAndContent h3{
+        font-size : 2.2vw;
+        padding-bottom: 0.5rem;
+    }
+    .learning h2{
+        font-size: 3vw;
+        padding-bottom: 0;
+    }
+    .learningContentContainer{
+        margin-top: 1.4vw;
+    }
+    .navAndContent h3{
+        font-size: 2vw;
+    }
+    .sort{
+        justify-content: space-evenly;
+    }
+    .sort div{
+        margin: 2vw 2vw 2vw 2vw;
+        height: 18vh;
+    }
+    .ListSearch{
+        justify-content: space-evenly;
+    }
+    .ListSearch div{
+        margin: 2vw 2vw 2vw 2vw;
+        height: 18vh;
+    }
+    .GraphSearch{
+        justify-content: space-evenly;
+    }
+    .GraphSearch div{
+        margin: 2vw 2vw 2vw 2vw;
+        height: 18vh;
+    }
+    .DataStructures{
+        justify-content: space-evenly;
+    }
+    .DataStructures div{
+        margin: 2vw 2vw 2vw 2vw;
+        height: 18vh;
+    }
+    .Recursion{
+        justify-content: space-evenly;
+    }
+    .Recursion div{
+        margin: 2vw 2vw 2vw 2vw;
+        height: 18vh;
+    }
+}

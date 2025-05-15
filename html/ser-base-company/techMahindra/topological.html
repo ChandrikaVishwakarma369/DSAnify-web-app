@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Topological Sort Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    html, body {
+      overscroll-behavior: none;
+      margin: 0;
+      padding: 0;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      padding: 20px;
+    }
+
+    h1, h3 {
+      color: cyan;
+    }
+
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background-color: cyan;
+      color: #1E293B;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .output, .pseudocode {
+      background-color: #0f172a;
+      padding: 20px;
+      border: 2px solid cyan;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .highlight {
+      background-color: #e293b0;
+      color: #ffffff;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    pre {
+      white-space: pre-wrap;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Topological Sort Visualizer</h1>
+
+  <label>Enter graph (edges as u→v, comma-separated, e.g. 5→0, 4→0, 5→2, 2→3):</label><br>
+  <input type="text" id="edgeInput" value="5→0, 4→0, 5→2, 2→3, 3→1, 4→1" size="80">
+  <button onclick="topoSort()">Perform Sort</button>
+
+  <div class="pseudocode">
+    <h3>🧠 Pseudocode:</h3>
+    <pre>
+1. Build the graph and calculate in-degrees.
+2. Add all 0 in-degree nodes to queue.
+3. While queue not empty:
+   a. Pop node and add to result.
+   b. Reduce in-degree of neighbors.
+   c. If neighbor's in-degree becomes 0 → add to queue.
+4. If result contains all nodes → valid topological order
+   Else → graph has a cycle (not a DAG).
+    </pre>
+    <strong>⏱️ Time Complexity:</strong> <span class="highlight">O(V + E)</span>
+  </div>
+
+  <div class="output" id="output">
+    <h3>📤 Output:</h3>
+    <p>Waiting for input...</p>
+  </div>
+<a href="https://www.geeksforgeeks.org/topological-sorting/" style="color: white;">Go to Practice</a>
+  <script>
+    function topoSort() {
+      const input = document.getElementById("edgeInput").value;
+      const edges = input.split(",").map(e => e.trim().split("→").map(Number));
+      
+      const graph = {};
+      const inDegree = {};
+
+      // Build graph and in-degree
+      for (let [u, v] of edges) {
+        if (!graph[u]) graph[u] = [];
+        if (!graph[v]) graph[v] = [];
+
+        graph[u].push(v);
+        inDegree[v] = (inDegree[v] || 0) + 1;
+        if (inDegree[u] === undefined) inDegree[u] = 0;
+      }
+
+      // Find all vertices
+      const allNodes = new Set();
+      edges.forEach(([u, v]) => {
+        allNodes.add(u);
+        allNodes.add(v);
+      });
+
+      const queue = [];
+      const result = [];
+
+      // Push all 0 in-degree nodes
+      for (let node of allNodes) {
+        if (inDegree[node] === 0) {
+          queue.push(node);
+        }
+      }
+
+      let steps = `<ul>`;
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        result.push(curr);
+        steps += `<li>Process <span class='highlight'>${curr}</span></li>`;
+
+        for (let neighbor of graph[curr]) {
+          inDegree[neighbor]--;
+          if (inDegree[neighbor] === 0) {
+            queue.push(neighbor);
+          }
+        }
+      }
+      steps += `</ul>`;
+
+      const outputDiv = document.getElementById("output");
+
+      if (result.length !== allNodes.size) {
+        outputDiv.innerHTML = `<h3>📤 Output:</h3><span class='highlight'>Cycle Detected – Not a DAG</span>`;
+      } else {
+        outputDiv.innerHTML = `<h3>📤 Output:</h3>${steps}<p><strong>Topological Order:</strong> <span class="highlight">${result.join(" → ")}</span></p>`;
+      }
+    }
+  </script>
+
+</body>
+</html>

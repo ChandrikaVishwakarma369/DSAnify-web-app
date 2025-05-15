@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Traveling Salesman Problem Visualizer</title>
+   <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    h1 {
+      color: cyan;
+      text-align: center;
+    }
+
+    .matrix-display, .pseudocode, .complexity, .explanation, .step-box {
+      background-color: #334155;
+      padding: 16px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: cyan;
+      color: #1E293B;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .visualization {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .city {
+      width: 60px;
+      height: 60px;
+      background: #334155;
+      color: #fff;
+      line-height: 60px;
+      border-radius: 50%;
+      font-weight: bold;
+      border: 3px solid transparent;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .visited {
+      background: #06b6d4;
+      border-color: '#e293b';
+      transform: scale(1.2);
+    }
+
+    .result {
+      text-align: center;
+      font-size: 1.4rem;
+      margin-top: 20px;
+      color: '#e293b';
+    }
+
+    .step-box {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #e293b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧭 Traveling Salesman Problem (TSP) Visualizer</h1>
+
+  <div class="matrix-display">
+    <h3>📊 Cost Matrix:</h3>
+    <pre>
+[
+  [0, 1000, 5000],
+  [5000, 0, 1000],
+  [1000, 5000, 0]
+]
+    </pre>
+  </div>
+
+  <div class="explanation">
+    <h3>📘 Real-World Explanation:</h3>
+    Imagine a salesman starting from city 0. They want to visit every other city exactly once and return back to city 0, while minimizing travel cost.
+    This is a classic optimization problem where we must find the minimum cost Hamiltonian cycle.
+  </div>
+
+  <div class="pseudocode">
+    <h3>🧾 Pseudocode:</h3>
+    <pre>
+function tsp(mask, pos):
+    if all cities visited:
+        return cost to go back to 0
+    if dp[mask][pos] is not -1:
+        return dp[mask][pos]
+
+    minCost = ∞
+    for each unvisited city:
+        cost = cost[pos][city] + tsp(mask | (1 << city), city)
+        minCost = min(minCost, cost)
+
+    dp[mask][pos] = minCost
+    return minCost
+    </pre>
+  </div>
+
+  <div class="complexity">
+    <h3>⏱️ Time & Space Complexity:</h3>
+    <ul>
+      <li><span class="highlight">Time:</span> O(n² × 2ⁿ)</li>
+      <li><span class="highlight">Space:</span> O(n × 2ⁿ)</li>
+      <li>Where <code>n</code> is number of cities</li>
+    </ul>
+  </div>
+
+  <button onclick="startTSP()">🚀 Start TSP Visualization</button>
+
+  <div class="visualization" id="animationArea"></div>
+  <div class="result" id="resultArea"></div>
+
+  <div class="step-box" id="stepBox"></div>
+<a href="https://www.geeksforgeeks.org/traveling-salesman-problem-tsp-implementation/" style="color: white;">Go to Practice</a>
+  <script>
+    const cost = [
+      [0, 1000, 5000],
+      [5000, 0, 1000],
+      [1000, 5000, 0]
+    ];
+
+    const n = cost.length;
+    let dp;
+    const cityDivs = [];
+
+    function createCities() {
+      const container = document.getElementById("animationArea");
+      container.innerHTML = "";
+      cityDivs.length = 0;
+
+      for (let i = 0; i < n; i++) {
+        const city = document.createElement("div");
+        city.className = "city";
+        city.textContent = i;
+        city.id = `city-${i}`;
+        container.appendChild(city);
+        cityDivs.push(city);
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function tsp(mask, pos, path = []) {
+      path.push(pos);
+
+      updateSteps(path, mask);
+
+      if (mask === (1 << n) - 1) {
+        highlight(pos, 0, true);
+        await sleep(800);
+        return cost[pos][0];
+      }
+
+      if (dp[mask][pos] !== -1) return dp[mask][pos];
+
+      let ans = Infinity;
+
+      for (let city = 0; city < n; city++) {
+        if ((mask & (1 << city)) === 0) {
+          highlight(pos, city);
+          await sleep(800);
+          const newAns = cost[pos][city] + await tsp(mask | (1 << city), city, [...path]);
+          ans = Math.min(ans, newAns);
+        }
+      }
+
+      dp[mask][pos] = ans;
+      return ans;
+    }
+
+    function highlight(from, to, final = false) {
+      cityDivs.forEach(div => div.classList.remove("visited"));
+      document.getElementById(`city-${from}`).classList.add("visited");
+      if (!final) {
+        document.getElementById(`city-${to}`).classList.add("visited");
+      }
+    }
+
+    function updateSteps(path, mask) {
+      const visited = path.join(" → ");
+      const binMask = mask.toString(2).padStart(n, '0');
+      document.getElementById("stepBox").innerHTML = `
+        <h3>🔄 Step-by-Step:</h3>
+        <div><strong>Visited Cities:</strong> ${visited}</div>
+        <div><strong>Mask:</strong> ${binMask} (binary)</div>
+      `;
+    }
+
+    async function startTSP() {
+      dp = Array(1 << n).fill(null).map(() => Array(n).fill(-1));
+      createCities();
+      document.getElementById("resultArea").textContent = "⏳ Calculating...";
+      document.getElementById("stepBox").innerHTML = "";
+      const minCost = await tsp(1, 0, []);
+      document.getElementById("resultArea").textContent = `✅ Minimum Cost = ${minCost}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Permutations Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1f1f2e;
+      color: #e8eaed;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #2c2c3e;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 14px rgba(0, 150, 255, 0.3);
+    }
+    h2 {
+      color: #4fc3f7;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c3c50;
+      color: #eaeaea;
+    }
+    button {
+      background-color: #4fc3f7;
+      color: #1e1e2f;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #29b6f6;
+    }
+    .output {
+      font-size: 17px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .valid { color: #00e676; }
+    .invalid { color: #ff5252; }
+    .perms {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding: 10px;
+      background: #1a1a2e;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    pre {
+      background: #1a1a2e;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔁 All Permutations of String/Array</h2>
+    <div class="desc">
+      Enter a string or comma-separated array (e.g., "abc" or "1,2,3") to view all permutations.
+    </div>
+
+    <input type="text" id="inputValue" placeholder="Enter string or array (e.g., abc or 1,2,3)" />
+    <button onclick="generatePermutations()">🔄 Generate Permutations</button>
+
+    <div id="result" class="output"></div>
+    <div id="permList" class="perms"></div>
+
+    <div class="desc">
+      <strong>Time Complexity:</strong> O(n × n!)<br/>
+      <strong>Space Complexity:</strong> O(n!)<br/>
+      <strong>Pseudo Code:</strong>
+      <pre>
+function permute(arr, l, r):
+    if l == r:
+        print arr
+    else:
+        for i from l to r:
+            swap(arr[l], arr[i])
+            permute(arr, l+1, r)
+            swap(arr[l], arr[i])  // backtrack
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function generatePermutations() {
+      const input = document.getElementById("inputValue").value.trim();
+      const resultDiv = document.getElementById("result");
+      const permDiv = document.getElementById("permList");
+      permDiv.innerHTML = '';
+
+      if (!input) {
+        resultDiv.className = "output invalid";
+        resultDiv.innerHTML = "❌ Please enter a valid string or array.";
+        return;
+      }
+
+      const isArray = input.includes(',');
+      const data = isArray ? input.split(',').map(e => e.trim()) : input.split('');
+      const results = new Set();
+
+      function permute(arr, l, r) {
+        if (l === r) {
+          results.add(arr.join(isArray ? ', ' : ''));
+        } else {
+          for (let i = l; i <= r; i++) {
+            [arr[l], arr[i]] = [arr[i], arr[l]];
+            permute(arr, l + 1, r);
+            [arr[l], arr[i]] = [arr[i], arr[l]]; // backtrack
+          }
+        }
+      }
+
+      permute(data, 0, data.length - 1);
+
+      resultDiv.className = "output valid";
+      resultDiv.innerHTML = `✅ Total Permutations: ${results.size}`;
+      permDiv.innerHTML = [...results].sort().join("<br>");
+    }
+  </script>
+</body>
+</html>

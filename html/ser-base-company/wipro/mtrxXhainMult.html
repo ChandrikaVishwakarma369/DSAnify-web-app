@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matrix Chain Multiplication</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #334155;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: cyan;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: cyan;
+      color: #1E293B;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #00bcd4;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    pre, code {
+      background-color: #0f172a;
+      padding: 10px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 20px;
+    }
+
+    h3 {
+      color: cyan;
+      margin-top: 30px;
+    }
+
+    .step-log {
+      background-color: #1e1b4b;
+      padding: 10px;
+      margin-top: 10px;
+      border-left: 4px solid cyan;
+      border-radius: 6px;
+      font-size: 16px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Matrix Chain Multiplication</h2>
+    <p>Enter matrix dimensions as comma-separated values (e.g., 40,20,30,10,30):</p>
+    <input type="text" id="dimensions" placeholder="Enter dimensions...">
+    <button onclick="matrixChainOrder()">Calculate Minimum Multiplications</button>
+    
+    <div class="result" id="output"></div>
+    <div class="step-log" id="steps"></div>
+
+    <h3>Pseudocode:</h3>
+    <pre>
+MCM(arr[], n):
+  Let dp[n][n] be a 2D table filled with 0
+  for i = 1 to n:
+    dp[i][i] = 0
+
+  for L = 2 to n:
+    for i = 1 to n-L+1:
+      j = i + L - 1
+      dp[i][j] = ∞
+      for k = i to j-1:
+        cost = dp[i][k] + dp[k+1][j] + arr[i-1]*arr[k]*arr[j]
+        if cost < dp[i][j]:
+          dp[i][j] = cost
+
+  return dp[1][n-1]
+    </pre>
+
+    <h3>Time Complexity:</h3>
+    <p>O(N³), where N is the number of matrices (length of array - 1)</p>
+  </div>
+<a href="https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/" style="color: white;">Go to Practice</a>
+  <script>
+    function matrixChainOrder() {
+      const input = document.getElementById("dimensions").value.trim();
+      const arr = input.split(",").map(Number);
+      const n = arr.length;
+
+      const dp = Array.from({ length: n }, () => Array(n).fill(0));
+      let steps = "";
+
+      for (let L = 2; L < n; L++) {
+        for (let i = 1; i < n - L + 1; i++) {
+          let j = i + L - 1;
+          dp[i][j] = Infinity;
+
+          for (let k = i; k < j; k++) {
+            let cost = dp[i][k] + dp[k + 1][j] + arr[i - 1] * arr[k] * arr[j];
+            steps += `Calculating cost for multiplying A${i} to A${j}:\n`;
+            steps += `Split at k=${k} → Cost = dp[${i}][${k}] (${dp[i][k]}) + dp[${k+1}][${j}] (${dp[k+1][j]}) + ${arr[i - 1]}*${arr[k]}*${arr[j]} = ${cost}\n`;
+
+            if (cost < dp[i][j]) {
+              dp[i][j] = cost;
+              steps += `→ Update dp[${i}][${j}] = ${cost}\n\n`;
+            } else {
+              steps += `→ No update needed.\n\n`;
+            }
+          }
+        }
+      }
+
+      document.getElementById("output").innerText =
+        "Minimum number of multiplications: " + dp[1][n - 1];
+      document.getElementById("steps").innerText = steps;
+    }
+  </script>
+</body>
+</html>

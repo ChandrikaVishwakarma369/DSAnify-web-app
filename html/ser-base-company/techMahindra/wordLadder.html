@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Word Ladder Visualizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+
+    h1 {
+      color: #00bcd4;
+    }
+
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    input {
+      width: 200px;
+    }
+
+    button {
+      background-color: #00bcd4;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #007b7f;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+
+    .highlight {
+      color: #ff6347;
+      font-weight: bold;
+    }
+
+    .word {
+      padding: 5px 10px;
+      display: inline-block;
+      margin: 5px;
+      border-radius: 5px;
+      background-color: #333;
+      animation: fadeIn 0.4s ease-in;
+    }
+
+    #pseudocode, #explanation {
+      text-align: left;
+      background-color: #334155;
+      padding: 15px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 10px;
+    }
+
+    code {
+      color: '#e293b';
+      display: block;
+      white-space: pre-wrap;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Word Ladder Visualizer</h1>
+
+  <label for="start-word">Start Word: </label>
+  <input type="text" id="start-word" value="toon" />
+  
+  <label for="target-word">Target Word: </label>
+  <input type="text" id="target-word" value="plea" />
+  <br /><br />
+
+  <label for="word-array">Word Array (comma separated): </label>
+  <input type="text" id="word-array" value="poon,plee,same,poie,plea,plie,poin" />
+  <br /><br />
+
+  <button onclick="findShortestChain()">Find Shortest Chain</button>
+  <button onclick="resetVisualizer()">Reset</button>
+
+  <div id="result"></div>
+
+  <div id="explanation">
+    <h3>📘 Explanation:</h3>
+    <p>We convert one word to another by changing one letter at a time such that each intermediate word exists in the given word array.</p>
+    <p>We use BFS (Breadth-First Search) to find the shortest transformation path from <span class="highlight">Start Word</span> to <span class="highlight">Target Word</span>.</p>
+  </div>
+
+  <div id="pseudocode">
+    <h3>🧠 Pseudocode:</h3>
+    <code>
+      1. Add start word to queue (word, level)<br>
+      2. While queue not empty:<br>
+      &nbsp;&nbsp;a. Dequeue current word<br>
+      &nbsp;&nbsp;b. If current word == target, return level<br>
+      &nbsp;&nbsp;c. For each word in word list:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;→ If one-letter difference and not visited:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Add to queue with level+1<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Mark as visited<br>
+    </code>
+    <p><strong>Time Complexity:</strong> O(N * L), where N is number of words and L is length of each word.</p>
+  </div>
+  <a href="https://www.geeksforgeeks.org/word-ladder-length-of-shortest-chain-to-reach-a-target-word/" style="color: white;">Go to Practice</a>
+  <script>
+    function resetVisualizer() {
+      document.getElementById("result").innerHTML = "";
+    }
+
+    function findShortestChain() {
+      resetVisualizer(); // Clear previous results
+
+      const startWord = document.getElementById("start-word").value.trim().toLowerCase();
+      const targetWord = document.getElementById("target-word").value.trim().toLowerCase();
+      const wordArray = document.getElementById("word-array").value.split(',').map(word => word.trim().toLowerCase());
+
+      const resultDiv = document.getElementById("result");
+
+      if (!wordArray.includes(targetWord)) {
+        resultDiv.innerHTML = "❌ <span class='highlight'>Target word not found in word array!</span>";
+        return;
+      }
+
+      let queue = [[startWord, 1]];
+      let visited = new Set([startWord]);
+
+      while (queue.length > 0) {
+        const [currentWord, level] = queue.shift();
+
+        if (currentWord === targetWord) {
+          const doneMsg = document.createElement("div");
+          doneMsg.innerHTML = `✅ <span class='highlight'>Shortest chain length: ${level}</span>`;
+          resultDiv.appendChild(doneMsg);
+          return;
+        }
+
+        for (let word of wordArray) {
+          if (!visited.has(word) && isOneLetterDifference(currentWord, word)) {
+            visited.add(word);
+            queue.push([word, level + 1]);
+
+            // Visualize this transformation step
+            visualizeStep(currentWord, word, level);
+          }
+        }
+      }
+
+      const failMsg = document.createElement("div");
+      failMsg.innerHTML = "❌ <span class='highlight'>No valid chain found!</span>";
+      resultDiv.appendChild(failMsg);
+    }
+
+    function isOneLetterDifference(word1, word2) {
+      let diffCount = 0;
+      for (let i = 0; i < word1.length; i++) {
+        if (word1[i] !== word2[i]) diffCount++;
+        if (diffCount > 1) return false;
+      }
+      return diffCount === 1;
+    }
+
+    function visualizeStep(currentWord, newWord, level) {
+      const resultDiv = document.getElementById("result");
+
+      const wordDiv = document.createElement("div");
+      wordDiv.classList.add("word");
+      wordDiv.innerHTML = `🔁 Step ${level}: <span class="highlight">${currentWord}</span> → <span class="highlight">${newWord}</span>`;
+
+      resultDiv.appendChild(wordDiv);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - Check Balanced Parentheses</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #ff5722;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - Check Balanced Parentheses</h2>
+    <div class="desc">
+      <strong>Check if Parentheses are Balanced:</strong><br>
+      Given a string with various types of parentheses (`()`, `{}`, `[]`), determine if the string has balanced parentheses.<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(n)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function checkBalancedParentheses(str):
+    stack = empty stack
+
+    for char in str:
+        if char is one of '({[':
+            push char to stack
+        else if char is one of ')}]':
+            if stack is empty or top of stack does not match the current closing parenthesis:
+                return false
+            pop the top of stack
+    return stack is empty
+      </pre>
+    </div>
+
+    <input type="text" id="parenthesesInput" placeholder="Enter parentheses string like: ()[]{[]}" />
+    <button onclick="checkBalancedParentheses()">✅ Check Balanced Parentheses</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function checkBalancedParentheses() {
+      const input = document.getElementById('parenthesesInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Function to check if parentheses are balanced
+      function isBalanced(str) {
+        const stack = [];
+        const matchingParentheses = { '(': ')', '{': '}', '[': ']' };
+
+        for (let char of str) {
+          if (char === '(' || char === '{' || char === '[') {
+            stack.push(char);
+          } else if (char === ')' || char === '}' || char === ']') {
+            if (stack.length === 0 || matchingParentheses[stack.pop()] !== char) {
+              return false;
+            }
+          }
+        }
+
+        return stack.length === 0;
+      }
+
+      // Check if the input string has balanced parentheses
+      const balanced = isBalanced(input);
+
+      result.className = 'output ' + (balanced ? 'valid' : 'invalid');
+      result.innerHTML = balanced
+        ? '✅ <span class="valid">The parentheses are balanced.</span>'
+        : '❌ <span class="invalid">The parentheses are not balanced.</span>';
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

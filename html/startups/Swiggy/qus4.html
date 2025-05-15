@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy - First Non-Repeating Character</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #2d2f33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #fff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #4a4a4a;
+      color: white;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #f87171;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #ff5722;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍔 Swiggy - First Non-Repeating Character</h2>
+    <div class="desc">
+      <strong>Find the first non-repeating character:</strong><br>
+      Given a string, find the first non-repeating character and return its index.<br>
+      <a href="https://www.swiggy.com" style="color: #fff;">Visit Swiggy</a>
+      <p><strong>Time Complexity:</strong> O(n)</p>
+      <p><strong>Space Complexity:</strong> O(n)</p>
+      <p><strong>Pseudocode:</strong></p>
+      <pre>
+function firstUniqChar(str):
+    frequencyMap = empty map
+
+    for each character in str:
+        increment its frequency in frequencyMap
+
+    for each character in str:
+        if frequencyMap[character] is 1:
+            return index of character
+
+    return -1
+      </pre>
+    </div>
+
+    <input type="text" id="charInput" placeholder="Enter string like: leetcode" />
+    <button onclick="findFirstNonRepeating()">✅ Find First Non-Repeating Character</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function findFirstNonRepeating() {
+      const input = document.getElementById('charInput').value.trim();
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      // Function to find the first non-repeating character's index
+      function firstUniqChar(str) {
+        const frequencyMap = new Map();
+
+        // Count frequency of each character
+        for (let char of str) {
+          frequencyMap.set(char, (frequencyMap.get(char) || 0) + 1);
+        }
+
+        // Find the first character with frequency 1
+        for (let i = 0; i < str.length; i++) {
+          if (frequencyMap.get(str[i]) === 1) {
+            return i; // return the index of the first non-repeating character
+          }
+        }
+
+        return -1; // return -1 if no non-repeating character is found
+      }
+
+      // Find the first non-repeating character's index
+      const index = firstUniqChar(input);
+
+      result.className = 'output ' + (index !== -1 ? 'valid' : 'invalid');
+      result.innerHTML = index !== -1
+        ? `✅ <span class="valid">First non-repeating character index: ${index}</span>`
+        : '❌ <span class="invalid">No non-repeating character found</span>';
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

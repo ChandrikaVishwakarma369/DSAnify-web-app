@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stack with getMin()</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #202124;
+      color: #e8eaed;
+      font-family: 'Roboto', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #303134;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0, 120, 215, 0.2);
+      animation: scaleIn 0.6s ease-in-out;
+    }
+    h2 {
+      color: #61a4ff;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #3c4043;
+      color: #e8eaed;
+    }
+    button {
+      background-color: #61a4ff;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #378cfb;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      white-space: pre-line;
+    }
+    .valid {
+      color: #34a853;
+    }
+    .invalid {
+      color: #ea4335;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📦 Microsoft Interview Question</h2>
+    <div class="desc">
+      <strong>Stack with getMin() in O(1)</strong><br />
+      Design a stack with <code>push()</code>, <code>pop()</code>, <code>top()</code>, and <code>getMin()</code> in constant time.
+    </div>
+
+    <input type="text" id="queryInput" placeholder="Enter queries (e.g. 1 13,1 47,3,1 8,2,4)" />
+    <button onclick="runStackOperations()">🧪 Run Stack Operations</button>
+
+    <div id="result" class="output"></div>
+
+    <!-- Time Complexity and Pseudocode -->
+    <div class="desc">
+      <strong>Time Complexity:</strong><br />
+      <p>Each operation (push, pop, top, getMin) runs in <strong>O(1)</strong> time.</p>
+
+      <strong>Pseudo Code:</strong><br />
+      <pre>
+Initialize mainStack = [], minStack = []
+
+function push(x):
+    mainStack.push(x)
+    if minStack is empty or x <= minStack.top():
+        minStack.push(x)
+
+function pop():
+    popped = mainStack.pop()
+    if popped == minStack.top():
+        minStack.pop()
+
+function top():
+    return mainStack.top()
+
+function getMin():
+    return minStack.top()
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function runStackOperations() {
+      const input = document.getElementById('queryInput').value;
+      const result = document.getElementById('result');
+      result.style.opacity = 0;
+
+      if (!input.trim()) {
+        result.className = 'output invalid';
+        result.innerHTML = '❌ <span class="invalid">Please enter at least one query.</span>';
+        result.style.animation = 'fadeIn 1s forwards';
+        return;
+      }
+
+      const queries = input.split(',').map(str => str.trim().split(' ').map(Number));
+      const stack = [];
+      const minStack = [];
+      let output = '';
+
+      for (let q of queries) {
+        const type = q[0];
+
+        if (type === 1) {
+          const data = q[1];
+          stack.push(data);
+          if (minStack.length === 0 || data <= minStack[minStack.length - 1]) {
+            minStack.push(data);
+          }
+
+        } else if (type === 2) {
+          const popped = stack.pop();
+          if (popped === minStack[minStack.length - 1]) {
+            minStack.pop();
+          }
+
+        } else if (type === 3) {
+          output += `🔝 Top: ${stack[stack.length - 1]}\n`;
+
+        } else if (type === 4) {
+          output += `📉 Min: ${minStack[minStack.length - 1]}\n`;
+
+        } else {
+          output += `❗ Invalid query: ${q.join(' ')}\n`;
+        }
+      }
+
+      result.className = 'output valid';
+      result.innerHTML = `✅ Results:\n${output.trim()}`;
+      result.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

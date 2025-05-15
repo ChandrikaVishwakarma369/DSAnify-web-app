@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Serialize & Deserialize Binary Tree</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      background: #1e1e2f;
+      color: #f1f1f1;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #2a2a40;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 16px rgba(0, 200, 255, 0.25);
+    }
+    h2 {
+      text-align: center;
+      color: #4fc3f7;
+    }
+    .desc {
+      font-size: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      font-size: 15px;
+      border: none;
+    }
+    textarea {
+      background-color: #3a3a5a;
+      color: white;
+    }
+    button {
+      background: #4fc3f7;
+      color: #121222;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #29b6f6;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 16px;
+      word-wrap: break-word;
+    }
+    pre {
+      background: #1c1c2e;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌳 Serialize & Deserialize Binary Tree</h2>
+    <div class="desc">
+      Enter a level-order array of a binary tree (use 'null' for empty children).<br/>
+      Example: <code>[1,2,3,null,null,4,5]</code>
+    </div>
+
+    <textarea id="treeInput" placeholder="Enter tree array..."></textarea>
+    <button onclick="handleSerialize()">📦 Serialize Tree</button>
+    <button onclick="handleDeserialize()">📥 Deserialize Tree</button>
+
+    <div id="result" class="output"></div>
+
+    <div class="desc">
+      <strong>Pseudo Code:</strong>
+      <pre>
+function serialize(root):
+    if root is null: return "[]"
+    use queue for level-order traversal
+    return string of values (with nulls for missing nodes)
+
+function deserialize(data):
+    convert string to array
+    build tree level-wise using queue
+    return root of rebuilt tree
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    class TreeNode {
+      constructor(val) {
+        this.val = val;
+        this.left = this.right = null;
+      }
+    }
+
+    function serialize(root) {
+      if (!root) return "[]";
+      const queue = [root];
+      const res = [];
+      while (queue.length) {
+        const node = queue.shift();
+        if (node) {
+          res.push(node.val);
+          queue.push(node.left);
+          queue.push(node.right);
+        } else {
+          res.push(null);
+        }
+      }
+      while (res[res.length - 1] === null) res.pop(); // trim trailing nulls
+      return JSON.stringify(res);
+    }
+
+    function deserialize(data) {
+      if (!data || data === "[]") return null;
+      const values = JSON.parse(data);
+      const root = new TreeNode(values[0]);
+      const queue = [root];
+      let i = 1;
+      while (queue.length && i < values.length) {
+        const node = queue.shift();
+        if (values[i] != null) {
+          node.left = new TreeNode(values[i]);
+          queue.push(node.left);
+        }
+        i++;
+        if (i < values.length && values[i] != null) {
+          node.right = new TreeNode(values[i]);
+          queue.push(node.right);
+        }
+        i++;
+      }
+      return root;
+    }
+
+    let globalRoot = null;
+
+    function handleSerialize() {
+      const resDiv = document.getElementById("result");
+      if (!globalRoot) {
+        resDiv.innerHTML = "❌ First deserialize a tree!";
+        return;
+      }
+      const output = serialize(globalRoot);
+      resDiv.innerHTML = `✅ Serialized Output:<br/><code>${output}</code>`;
+    }
+
+    function handleDeserialize() {
+      const input = document.getElementById("treeInput").value.trim();
+      const resDiv = document.getElementById("result");
+
+      try {
+        globalRoot = deserialize(input);
+        resDiv.innerHTML = "✅ Tree deserialized successfully.";
+      } catch (e) {
+        resDiv.innerHTML = "❌ Invalid tree format.";
+      }
+    }
+  </script>
+</body>
+</html>

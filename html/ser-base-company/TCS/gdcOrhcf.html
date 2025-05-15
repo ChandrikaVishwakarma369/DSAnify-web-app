@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GCD/HCF Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+    h1 {
+      color: #00bcd4;
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    input {
+      width: 150px;
+    }
+    button {
+      background-color: #00bcd4;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #007b7f;
+    }
+    .step {
+      margin-top: 10px;
+      color: #ffa500;
+    }
+    .box {
+      background-color: #334155;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 15px auto;
+      width: 80%;
+    }
+    code {
+      color: #7dd3fc;
+      background-color: #0f172a;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #00ffae;
+    }
+  </style>
+</head>
+<body>
+  <h1>GCD / HCF Visualizer</h1>
+
+  <label>Enter first number (a):</label>
+  <input type="number" id="a" value="60"><br>
+
+  <label>Enter second number (b):</label>
+  <input type="number" id="b" value="36"><br>
+
+  <button onclick="calculateGCD()">Find GCD</button>
+
+  <div id="result"></div>
+
+  <div class="box">
+    <h3>📜 Pseudocode:</h3>
+    <code>
+      Function GCD(a, b):<br>
+      &nbsp;&nbsp;While b != 0:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;temp = b<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;b = a % b<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;a = temp<br>
+      &nbsp;&nbsp;Return a
+    </code>
+    <h3>⏱️ Time & Space Complexity:</h3>
+    <code>
+      Time: O(log(min(a, b)))<br>
+      Space: O(1)
+    </code>
+  </div>
+  <a href="https://www.geeksforgeeks.org/program-to-find-gcd-or-hcf-of-two-numbers/" style="color: white;">Go to Practice</a>
+  <script>
+    function calculateGCD() {
+      let a = parseInt(document.getElementById("a").value);
+      let b = parseInt(document.getElementById("b").value);
+      const steps = [];
+
+      steps.push(`🧮 Step 1: Start with a = ${a}, b = ${b}`);
+
+      while (b !== 0) {
+        let temp = b;
+        let remainder = a % b;
+        steps.push(`➡️ a = ${a}, b = ${b}, a % b = ${remainder}`);
+        a = temp;
+        b = remainder;
+      }
+
+      steps.push(`✅ GCD is ${a}`);
+
+      document.getElementById("result").innerHTML = steps.map(s => `<div class="step">${s}</div>`).join('') + `<br><strong>🔢 Final Answer: ${a}</strong>`;
+    }
+  </script>
+</body>
+</html>

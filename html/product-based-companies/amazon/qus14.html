@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amazon DSA - Two Sum</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      font-family: Arial, sans-serif;
+      color: #e0e0e0;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #273549;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    h2 {
+      color: #22d3ee;
+      text-align: center;
+    }
+    .desc {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #334155;
+      color: white;
+    }
+    button {
+      background-color: #22d3ee;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #06b6d4;
+    }
+    .output {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    .highlight {
+      color: #16a34a;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🧮 Amazon Interview Question</h2>
+    <div class="desc">
+      <strong>Two Sum:</strong> Find two indices such that their values add up to a given target.<br />
+      <a href="https://www.geeksforgeeks.org/two-sum-problem/" style="color: #e0e0e0;"> Go to solution</a>
+    </div>
+    
+    <input type="text" id="arrayInput" placeholder="Enter array (comma separated)" />
+    <input type="number" id="targetInput" placeholder="Enter target sum" />
+    <button onclick="solveTwoSum()">✅ Find Indices</button>
+
+    <div id="result" class="output"></div>
+  </div>
+
+  <script>
+    function solveTwoSum() {
+      const arrayStr = document.getElementById('arrayInput').value;
+      const target = parseInt(document.getElementById('targetInput').value);
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.opacity = 0;
+
+      if (!arrayStr || isNaN(target)) {
+        alert("Please enter both array and target value.");
+        return;
+      }
+
+      const nums = arrayStr.split(',').map(num => parseInt(num.trim()));
+      const map = new Map();
+
+      for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.has(complement)) {
+          resultDiv.innerHTML = `<span class="highlight">Indices: [${map.get(complement)}, ${i}]</span>`;
+          resultDiv.style.animation = 'fadeIn 1s forwards';
+          return;
+        }
+        map.set(nums[i], i);
+      }
+
+      resultDiv.innerHTML = `<span class="highlight">No valid pair found!</span>`;
+      resultDiv.style.animation = 'fadeIn 1s forwards';
+    }
+  </script>
+</body>
+</html>

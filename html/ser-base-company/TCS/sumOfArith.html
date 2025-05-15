@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arithmetic Series Sum Visualizer</title>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <style>
+    body {
+      background-color: #1E293B;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      overscroll-behavior: none;
+    }
+    h1 {
+      color: #00bcd4;
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    input {
+      width: 150px;
+    }
+    button {
+      background-color: #00bcd4;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #007b7f;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #00ffae;
+    }
+    .step {
+      margin-top: 10px;
+      color: #ffa500;
+    }
+    .box {
+      background-color: #334155;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 15px auto;
+      width: 80%;
+    }
+    code {
+      color: #7dd3fc;
+      background-color: #0f172a;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Arithmetic Series Sum Visualizer</h1>
+
+  <label>First Term (a):</label>
+  <input type="number" id="a" value="5"><br>
+
+  <label>Common Difference (d):</label>
+  <input type="number" id="d" value="2"><br>
+
+  <label>Number of Terms (n):</label>
+  <input type="number" id="n" value="10"><br>
+
+  <button onclick="calculateSum()">Calculate Sum</button>
+
+  <div id="result"></div>
+
+  <div class="box">
+    <h3>📌 Pseudocode:</h3>
+    <code>
+      Function arithmeticSeriesSum(a, d, n):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;sum = (n / 2) * (2 * a + (n - 1) * d)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;Return sum
+    </code>
+    <h3>⏱️ Time & Space Complexity:</h3>
+    <code>
+      Time Complexity: O(1)<br>
+      Space Complexity: O(1)
+    </code>
+  </div>
+<a href="https://www.geeksforgeeks.org/program-sum-arithmetic-series/" style="color: white;">Go to Practice</a>
+  <script>
+    function calculateSum() {
+      const a = parseInt(document.getElementById("a").value);
+      const d = parseInt(document.getElementById("d").value);
+      const n = parseInt(document.getElementById("n").value);
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "";
+
+      // Step-by-step breakdown
+      const step1 = `🧮 Step 1: First Term (a) = ${a}`;
+      const step2 = `🧮 Step 2: Common Difference (d) = ${d}`;
+      const step3 = `🧮 Step 3: Number of Terms (n) = ${n}`;
+      const step4 = `🧮 Step 4: Apply Formula: S = n/2 * [2a + (n-1)d]`;
+
+      // Calculation
+      const sum = (n / 2) * (2 * a + (n - 1) * d);
+      const step5 = `✅ Step 5: S = (${n}/2) * [2×${a} + (${n}-1)×${d}] = ${sum}`;
+
+      resultDiv.innerHTML = `
+        <div class="step">${step1}</div>
+        <div class="step">${step2}</div>
+        <div class="step">${step3}</div>
+        <div class="step">${step4}</div>
+        <div class="step">${step5}</div>
+        <br><strong>🔢 Total Sum of Series: ${sum}</strong>
+      `;
+    }
+  </script>
+
+</body>
+</html>

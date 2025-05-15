@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="../../../11zon_cropped.png">
+  <title>Count common subsequence in two strings</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #1E293B;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overscroll-behavior: none;
+    }
+    .card {
+      background-color: #2A3A4B;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      padding: 2rem;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+      color: #00FFFF;
+    }
+    .description {
+      font-size: 1rem;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      color: #aac2d1;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #00FFFF;
+      border-radius: 6px;
+      background: transparent;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+    input::placeholder {
+      color: #aac2d1;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #00FFFF;
+      color: #1E293B;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    .algorithm {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #AAC2D1;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Common Subsequence Counter</h1><br>
+  <div class="card">
+    
+    <p class="description">
+      This tool helps you count the common subsequences between two strings. In real-world applications, this can be used for tasks like DNA sequence matching or plagiarism detection.
+    </p>
+    
+    <label for="string1">Enter String S:</label>
+    <input id="string1" placeholder="Enter first string" />
+    
+    <label for="string2">Enter String T:</label>
+    <input id="string2" placeholder="Enter second string" />
+    
+    <button onclick="calculateCommonSubsequences()">Calculate Common Subsequences</button>
+    
+    <div id="result" class="result"></div>
+
+    <div class="algorithm">
+      <h3>Algorithm: Dynamic Programming Approach</h3>
+      <p>
+        1. Create a 2D DP table where dp[i][j] represents the number of common subsequences between the first i characters of string S and the first j characters of string T.<br>
+        2. If the characters at S[i-1] and T[j-1] are the same, then dp[i][j] = dp[i-1][j-1] + dp[i][j-1] + dp[i-1][j].<br>
+        3. Otherwise, dp[i][j] = dp[i-1][j] + dp[i][j-1] - dp[i-1][j-1].<br>
+        4. The answer will be stored in dp[n1][n2], where n1 is the length of S and n2 is the length of T.<br>
+      </p>
+    </div>
+    <a href="https://www.geeksforgeeks.org/count-common-subsequence-in-two-strings/" style="color: white;">Go to Practice</a>
+  </div>
+
+  <script>
+    function calculateCommonSubsequences() {
+      const s = document.getElementById('string1').value.trim();
+      const t = document.getElementById('string2').value.trim();
+      
+      if (!s || !t) {
+        document.getElementById('result').textContent = "Please enter both strings.";
+        return;
+      }
+
+      const n1 = s.length;
+      const n2 = t.length;
+
+      // Initialize dp table
+      let dp = Array.from(Array(n1 + 1), () => Array(n2 + 1).fill(0));
+
+      // DP calculation for common subsequences
+      for (let i = 1; i <= n1; i++) {
+        for (let j = 1; j <= n2; j++) {
+          if (s[i - 1] === t[j - 1]) {
+            dp[i][j] = 1 + dp[i][j - 1] + dp[i - 1][j];
+          } else {
+            dp[i][j] = dp[i][j - 1] + dp[i - 1][j] - dp[i - 1][j - 1];
+          }
+        }
+      }
+
+      document.getElementById('result').textContent = `Common Subsequences Count: ${dp[n1][n2]}`;
+    }
+  </script>
+</body>
+</html>
